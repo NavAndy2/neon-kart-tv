@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GRAND PRIX 3D TV — KART RACING</title>
+  <title>GRAND PRIX 3D TV — KART RACING DELUXE</title>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -32,8 +32,8 @@
     #tvView { display: none; width: 100%; height: 100%; position: relative; }
     #tvLobby {
       position: absolute; inset: 0; z-index: 20;
-      background: linear-gradient(160deg, rgba(17, 24, 39, 0.90) 0%, rgba(15, 23, 42, 0.94) 100%);
-      backdrop-filter: blur(6px);
+      background: linear-gradient(160deg, rgba(17, 24, 39, 0.88) 0%, rgba(15, 23, 42, 0.93) 100%);
+      backdrop-filter: blur(8px);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 18px; text-align: center;
     }
@@ -49,7 +49,7 @@
     }
     .lobby-grid {
       display: flex; gap: 24px; align-items: stretch; justify-content: center;
-      flex-wrap: wrap; max-width: 1180px; width: 100%;
+      flex-wrap: wrap; max-width: 1200px; width: 100%;
     }
     .qr-box {
       background: #ffffff; padding: 16px; border-radius: 22px;
@@ -62,7 +62,7 @@
     }
     .players-panel {
       background: var(--panel); border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 24px; padding: 20px; min-width: 380px; flex: 1;
+      border-radius: 24px; padding: 20px; min-width: 390px; flex: 1;
       display: flex; flex-direction: column; justify-content: space-between;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
     }
@@ -165,6 +165,16 @@
       font-size: 0.85rem;
       color: #ffffff;
     }
+    .vp-level-tag {
+      background: rgba(14, 165, 233, 0.9);
+      border: 1.5px solid #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      margin-left: 8px;
+      display: none;
+    }
     .vp-item-box {
       background: rgba(17, 24, 39, 0.88);
       border: 2.5px solid var(--gold);
@@ -175,7 +185,7 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.4);
     }
     .vp-minimap-box {
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.84);
       border: 2px solid rgba(255, 255, 255, 0.45);
       border-radius: 14px;
       padding: 4px;
@@ -437,7 +447,7 @@
   <!-- ==================== PANTALLA TV ==================== -->
   <div id="tvView">
     <div id="tvLobby">
-      <div class="brand-tag">VISION CORP // 3D KART RACING</div>
+      <div class="brand-tag">VISION CORP // 3D KART RACING HD</div>
       <h1>GRAND PRIX 3D</h1>
       <div class="lobby-grid">
         <div class="qr-box">
@@ -462,7 +472,7 @@
                   🏝️ Isla Crash Tropical
                 </div>
                 <div id="tvSelectedMapDesc" style="font-size:0.78rem; color:#cbd5e1;">
-                  Playas soleadas, palmeras, túnel de madera y rampas de salto.
+                  Doble horquilla costera, puente superior de madera sobre el mar y atajo por muelle.
                 </div>
               </div>
               <div id="tvSelectedMapIcon" style="font-size:2.3rem;">🏝️</div>
@@ -612,7 +622,7 @@
   ];
 
   // =========================================================================
-  // 8 CIRCUITOS 3D GIGANTES CON AMBIENTACIÓN NATURAL ESTILO CRASH + TÚNELES + RAMPAS
+  // 8 CIRCUITOS 3D GIGANTES CON DISEÑOS ÚNICOS, PISTAS ELEVADAS Y ATAJOS
   // =========================================================================
   const MAPS = [
     {
@@ -620,58 +630,85 @@
       icon: "🏝️",
       name: "Isla Crash Tropical",
       shortName: "Isla Crash",
-      desc: "Playas soleadas, palmeras, cabañas tiki, túnel de madera y rampas.",
-      roadHalf: 215,
+      desc: "Doble horquilla costera, puente superior de madera y atajo por muelle.",
+      roadHalf: 245,
       skyColor: 0x38bdf8,
       fogColor: 0x7dd3fc,
       groundColor: 0xfde047,
+      groundAccent: 0xf59e0b,
       hasOcean: true,
-      asphaltColor: 0x334155,
+      asphaltColor: 0x293548,
       curbA: 0xffffff,
       curbB: 0xea580c,
       tunnelColor: 0x78350f,
-      finishLine: { x: 2200, z: 460 },
-      checkpointZ: 2200,
-      finishMaxZ: 900,
+      deckColor: 0xb45309,
+      finishLine: { x: 2400, z: 520 },
+      checkpointZ: 2800,
+      finishMaxZ: 1050,
       startGrid: [
-        { x: 1920, z: 390, angle: 0 },
-        { x: 1920, z: 530, angle: 0 },
-        { x: 1760, z: 390, angle: 0 },
-        { x: 1760, z: 530, angle: 0 }
+        { x: 2080, z: 440, angle: 0 },
+        { x: 2080, z: 600, angle: 0 },
+        { x: 1900, z: 440, angle: 0 },
+        { x: 1900, z: 600, angle: 0 }
       ],
       controlPoints: [
-        { x: 950,  z: 460 },
-        { x: 4400, z: 460 },
-        { x: 4950, z: 1050 },
-        { x: 4600, z: 1850 },
-        { x: 3550, z: 1620 },
-        { x: 3050, z: 2150 },
-        { x: 4250, z: 2850 },
-        { x: 2400, z: 2950 },
-        { x: 1900, z: 2250 },
-        { x: 1120, z: 2900 },
-        { x: 500,  z: 2250 },
-        { x: 500,  z: 1020 }
+        { x: 950,  z: 520 },
+        { x: 5200, z: 520 },
+        { x: 6400, z: 1050 },
+        { x: 6500, z: 2250 },
+        { x: 5200, z: 2450 },
+        { x: 4650, z: 1650 },
+        { x: 3750, z: 1650 },
+        { x: 3750, z: 3250 },
+        { x: 5650, z: 3450 },
+        { x: 5400, z: 4250 },
+        { x: 2200, z: 4250 },
+        { x: 1850, z: 2700 },
+        { x: 800,  z: 3650 },
+        { x: 450,  z: 2250 },
+        { x: 550,  z: 1020 }
+      ],
+      // Pista superior elevada con rampa de subida, pasarela alta con barandas y bajada
+      upperDecks: [
+        {
+          height: 76,
+          halfWidth: 165,
+          rampUpStart: { x: 2750, z: 520 },
+          deckStart:   { x: 3250, z: 520 },
+          deckEnd:     { x: 4550, z: 520 },
+          rampDownEnd: { x: 5050, z: 520 }
+        }
+      ],
+      // Atajo de muelle de madera que recorta la curva sur-oeste
+      shortcuts: [
+        {
+          halfWidth: 135,
+          color: 0x92400e,
+          hasBoost: true,
+          points: [
+            { x: 2180, z: 4120 },
+            { x: 1450, z: 3500 },
+            { x: 820,  z: 3520 }
+          ]
+        }
       ],
       tunnels: [
-        { x: 3350, z: 460, angle: 0, length: 420 },
-        { x: 500,  z: 1620, angle: Math.PI / 2, length: 380 }
+        { x: 6450, z: 1650, angle: Math.PI / 2, length: 480 }
       ],
       ramps: [
-        { x: 2700, z: 460, angle: 0 },
-        { x: 3320, z: 2900, angle: Math.PI }
+        { x: 4650, z: 4250, angle: Math.PI }
       ],
       boosts: [
-        { x: 3950, z: 460, angle: 0 },
-        { x: 1520, z: 2580, angle: Math.PI }
+        { x: 3900, z: 520, angle: 0 },
+        { x: 3100, z: 4250, angle: Math.PI }
       ],
       boxes: [
-        { x: 2450, z: 460 },
-        { x: 4780, z: 1450 },
-        { x: 3300, z: 1880 },
-        { x: 2150, z: 2600 },
-        { x: 800,  z: 2580 },
-        { x: 500,  z: 1250 }
+        { x: 2550, z: 520 },
+        { x: 5800, z: 800 },
+        { x: 4200, z: 1650 },
+        { x: 4850, z: 3350 },
+        { x: 1850, z: 2700 },
+        { x: 500,  z: 1600 }
       ]
     },
     {
@@ -679,57 +716,81 @@
       icon: "🏜️",
       name: "Cañón del Desierto",
       shortName: "Desierto",
-      desc: "Mesetas rojizas, cactus gigantes, túnel minero de piedra y saltos.",
-      roadHalf: 215,
+      desc: "Cañón serpenteante en S, viaducto minero elevado y túnel secreto.",
+      roadHalf: 245,
       skyColor: 0xfb923c,
       fogColor: 0xfdba74,
       groundColor: 0xd97706,
-      asphaltColor: 0x44403c,
+      groundAccent: 0x9a3412,
+      asphaltColor: 0x3f3a36,
       curbA: 0xfef3c7,
       curbB: 0xb91c1c,
       tunnelColor: 0x57534e,
-      finishLine: { x: 2250, z: 460 },
-      checkpointZ: 2200,
-      finishMaxZ: 900,
+      deckColor: 0x78350f,
+      finishLine: { x: 2450, z: 520 },
+      checkpointZ: 2900,
+      finishMaxZ: 1050,
       startGrid: [
-        { x: 1960, z: 390, angle: 0 },
-        { x: 1960, z: 530, angle: 0 },
-        { x: 1800, z: 390, angle: 0 },
-        { x: 1800, z: 530, angle: 0 }
+        { x: 2120, z: 440, angle: 0 },
+        { x: 2120, z: 600, angle: 0 },
+        { x: 1940, z: 440, angle: 0 },
+        { x: 1940, z: 600, angle: 0 }
       ],
       controlPoints: [
-        { x: 1050, z: 460 },
-        { x: 4250, z: 460 },
-        { x: 4950, z: 950 },
-        { x: 4950, z: 1950 },
-        { x: 4100, z: 2350 },
-        { x: 4650, z: 2920 },
-        { x: 3200, z: 2980 },
-        { x: 2650, z: 2350 },
-        { x: 1950, z: 2980 },
-        { x: 620,  z: 2850 },
-        { x: 480,  z: 1650 },
-        { x: 680,  z: 780 }
+        { x: 900,  z: 520 },
+        { x: 5600, z: 520 },
+        { x: 6450, z: 1200 },
+        { x: 5500, z: 1950 },
+        { x: 2650, z: 1750 },
+        { x: 2100, z: 2450 },
+        { x: 5850, z: 2750 },
+        { x: 6350, z: 3650 },
+        { x: 4950, z: 4300 },
+        { x: 3250, z: 3650 },
+        { x: 1850, z: 4300 },
+        { x: 580,  z: 3750 },
+        { x: 550,  z: 1450 }
+      ],
+      upperDecks: [
+        {
+          height: 80,
+          halfWidth: 165,
+          rampUpStart: { x: 3000, z: 520 },
+          deckStart:   { x: 3550, z: 520 },
+          deckEnd:     { x: 4850, z: 520 },
+          rampDownEnd: { x: 5400, z: 520 }
+        }
+      ],
+      shortcuts: [
+        {
+          halfWidth: 130,
+          color: 0x57534e,
+          hasBoost: true,
+          points: [
+            { x: 5450, z: 1950 },
+            { x: 5650, z: 2350 },
+            { x: 5800, z: 2750 }
+          ]
+        }
       ],
       tunnels: [
-        { x: 4950, z: 1450, angle: Math.PI / 2, length: 440 },
-        { x: 1280, z: 2920, angle: 0, length: 380 }
+        { x: 4100, z: 1850, angle: 0, length: 520 },
+        { x: 550,  z: 2550, angle: Math.PI / 2, length: 480 }
       ],
       ramps: [
-        { x: 3150, z: 460, angle: 0 },
-        { x: 3920, z: 2950, angle: Math.PI }
+        { x: 4100, z: 3980, angle: Math.PI }
       ],
       boosts: [
-        { x: 3750, z: 460, angle: 0 },
-        { x: 550,  z: 2250, angle: -Math.PI / 2 }
+        { x: 4200, z: 520, angle: 0 },
+        { x: 3950, z: 2600, angle: 0 }
       ],
       boxes: [
-        { x: 2800, z: 460 },
-        { x: 4950, z: 1180 },
-        { x: 4380, z: 2640 },
-        { x: 2650, z: 2350 },
-        { x: 550,  z: 2100 },
-        { x: 580,  z: 1150 }
+        { x: 2750, z: 520 },
+        { x: 6150, z: 1550 },
+        { x: 3200, z: 1800 },
+        { x: 4500, z: 2680 },
+        { x: 2550, z: 3980 },
+        { x: 550,  z: 1900 }
       ]
     },
     {
@@ -737,57 +798,83 @@
       icon: "🌲",
       name: "Bosque Esmeralda",
       shortName: "Bosque",
-      desc: "Pinos frondosos, cabañas de madera, túnel rústico y curvas rápidas.",
-      roadHalf: 220,
+      desc: "Pista en ocho cruzado con puente de troncos elevado y sendero oculto.",
+      roadHalf: 245,
       skyColor: 0x60a5fa,
       fogColor: 0x93c5fd,
       groundColor: 0x15803d,
-      asphaltColor: 0x292524,
+      groundAccent: 0x166534,
+      asphaltColor: 0x262626,
       curbA: 0xffffff,
-      curbB: 0x16a34a,
+      curbB: 0x22c55e,
       tunnelColor: 0x451a03,
-      finishLine: { x: 2200, z: 460 },
-      checkpointZ: 2200,
-      finishMaxZ: 900,
+      deckColor: 0x713f12,
+      finishLine: { x: 2400, z: 520 },
+      checkpointZ: 2850,
+      finishMaxZ: 1050,
       startGrid: [
-        { x: 1920, z: 390, angle: 0 },
-        { x: 1920, z: 530, angle: 0 },
-        { x: 1760, z: 390, angle: 0 },
-        { x: 1760, z: 530, angle: 0 }
+        { x: 2080, z: 440, angle: 0 },
+        { x: 2080, z: 600, angle: 0 },
+        { x: 1900, z: 440, angle: 0 },
+        { x: 1900, z: 600, angle: 0 }
       ],
       controlPoints: [
-        { x: 1000, z: 460 },
-        { x: 4350, z: 460 },
-        { x: 4950, z: 1080 },
-        { x: 4050, z: 1580 },
-        { x: 4950, z: 2180 },
-        { x: 4400, z: 2920 },
-        { x: 2900, z: 2920 },
-        { x: 2900, z: 1950 },
-        { x: 2050, z: 1950 },
-        { x: 2050, z: 2920 },
-        { x: 580,  z: 2920 },
-        { x: 520,  z: 1150 }
+        { x: 950,  z: 520 },
+        { x: 5300, z: 520 },
+        { x: 6400, z: 1150 },
+        { x: 6200, z: 2350 },
+        { x: 4500, z: 2650 },
+        { x: 3400, z: 3950 },
+        { x: 1650, z: 4250 },
+        { x: 550,  z: 3500 },
+        { x: 950,  z: 2450 },
+        { x: 2550, z: 2450 },
+        { x: 2450, z: 3350 },
+        { x: 5450, z: 4150 },
+        { x: 6350, z: 3350 },
+        { x: 4950, z: 1650 },
+        { x: 1650, z: 1550 },
+        { x: 550,  z: 1050 }
+      ],
+      upperDecks: [
+        {
+          height: 78,
+          halfWidth: 165,
+          rampUpStart: { x: 2800, z: 520 },
+          deckStart:   { x: 3350, z: 520 },
+          deckEnd:     { x: 4650, z: 520 },
+          rampDownEnd: { x: 5200, z: 520 }
+        }
+      ],
+      shortcuts: [
+        {
+          halfWidth: 130,
+          color: 0x3f6212,
+          hasBoost: true,
+          points: [
+            { x: 1650, z: 1550 },
+            { x: 1200, z: 2000 },
+            { x: 950,  z: 2450 }
+          ]
+        }
       ],
       tunnels: [
-        { x: 3450, z: 460, angle: 0, length: 420 },
-        { x: 2480, z: 1950, angle: 0, length: 360 }
+        { x: 3300, z: 1600, angle: 0, length: 500 }
       ],
       ramps: [
-        { x: 2800, z: 460, angle: 0 },
-        { x: 3650, z: 2920, angle: Math.PI }
+        { x: 4100, z: 3750, angle: 0 }
       ],
       boosts: [
-        { x: 3950, z: 460, angle: 0 },
-        { x: 550,  z: 2000, angle: -Math.PI / 2 }
+        { x: 4000, z: 520, angle: 0 },
+        { x: 1750, z: 2450, angle: 0 }
       ],
       boxes: [
-        { x: 2550, z: 460 },
-        { x: 4500, z: 1330 },
-        { x: 4680, z: 2550 },
-        { x: 2480, z: 1950 },
-        { x: 1300, z: 2920 },
-        { x: 550,  z: 1580 }
+        { x: 2600, z: 520 },
+        { x: 6300, z: 1750 },
+        { x: 2550, z: 4100 },
+        { x: 1750, z: 2450 },
+        { x: 5900, z: 3750 },
+        { x: 3300, z: 1600 }
       ]
     },
     {
@@ -795,57 +882,82 @@
       icon: "❄️",
       name: "Glaciar Ártico",
       shortName: "Glaciar",
-      desc: "Montañas nevadas, pinos blancos, iglús y túnel de hielo cristalino.",
-      roadHalf: 225,
+      desc: "Pista ancha de hielo con puente glaciar elevado, túnel cristalino y atajo nevado.",
+      roadHalf: 255,
       skyColor: 0x7dd3fc,
       fogColor: 0xbae6fd,
       groundColor: 0xf1f5f9,
+      groundAccent: 0xcbd5e1,
       asphaltColor: 0x1e3a5f,
       curbA: 0xffffff,
       curbB: 0x0284c7,
       tunnelColor: 0x38bdf8,
-      finishLine: { x: 2300, z: 460 },
-      checkpointZ: 2200,
-      finishMaxZ: 900,
+      deckColor: 0x0ea5e9,
+      finishLine: { x: 2450, z: 520 },
+      checkpointZ: 2850,
+      finishMaxZ: 1050,
       startGrid: [
-        { x: 2020, z: 390, angle: 0 },
-        { x: 2020, z: 530, angle: 0 },
-        { x: 1860, z: 390, angle: 0 },
-        { x: 1860, z: 530, angle: 0 }
+        { x: 2120, z: 440, angle: 0 },
+        { x: 2120, z: 600, angle: 0 },
+        { x: 1940, z: 440, angle: 0 },
+        { x: 1940, z: 600, angle: 0 }
       ],
       controlPoints: [
-        { x: 980,  z: 460 },
-        { x: 3900, z: 460 },
-        { x: 4880, z: 850 },
-        { x: 4920, z: 1700 },
-        { x: 3780, z: 1780 },
-        { x: 3650, z: 2450 },
-        { x: 4750, z: 2880 },
-        { x: 2750, z: 2950 },
-        { x: 2280, z: 2320 },
-        { x: 1450, z: 2900 },
-        { x: 540,  z: 2420 },
-        { x: 540,  z: 1050 }
+        { x: 950,  z: 520 },
+        { x: 5400, z: 520 },
+        { x: 6450, z: 1150 },
+        { x: 6450, z: 2450 },
+        { x: 5150, z: 2550 },
+        { x: 4950, z: 3350 },
+        { x: 6250, z: 3850 },
+        { x: 4650, z: 4350 },
+        { x: 3550, z: 3250 },
+        { x: 2750, z: 4350 },
+        { x: 850,  z: 4250 },
+        { x: 520,  z: 3150 },
+        { x: 1350, z: 2450 },
+        { x: 520,  z: 1750 },
+        { x: 580,  z: 950 }
+      ],
+      upperDecks: [
+        {
+          height: 76,
+          halfWidth: 170,
+          rampUpStart: { x: 2850, z: 520 },
+          deckStart:   { x: 3400, z: 520 },
+          deckEnd:     { x: 4700, z: 520 },
+          rampDownEnd: { x: 5250, z: 520 }
+        }
+      ],
+      shortcuts: [
+        {
+          halfWidth: 140,
+          color: 0x38bdf8,
+          hasBoost: true,
+          points: [
+            { x: 4650, z: 4350 },
+            { x: 3550, z: 4350 },
+            { x: 2750, z: 4350 }
+          ]
+        }
       ],
       tunnels: [
-        { x: 3250, z: 460, angle: 0, length: 400 },
-        { x: 540,  z: 1720, angle: Math.PI / 2, length: 420 }
+        { x: 6450, z: 1800, angle: Math.PI / 2, length: 520 }
       ],
       ramps: [
-        { x: 2750, z: 460, angle: 0 },
-        { x: 3750, z: 2920, angle: Math.PI }
+        { x: 1850, z: 4300, angle: Math.PI }
       ],
       boosts: [
-        { x: 3650, z: 460, angle: 0 },
-        { x: 1850, z: 2620, angle: Math.PI }
+        { x: 4050, z: 520, angle: 0 },
+        { x: 5500, z: 4100, angle: Math.PI }
       ],
       boxes: [
-        { x: 2980, z: 460 },
-        { x: 4900, z: 1280 },
-        { x: 3715, z: 2110 },
-        { x: 2280, z: 2320 },
-        { x: 980,  z: 2660 },
-        { x: 540,  z: 1450 }
+        { x: 2650, z: 520 },
+        { x: 5800, z: 2500 },
+        { x: 5600, z: 3600 },
+        { x: 3550, z: 3250 },
+        { x: 950,  z: 3700 },
+        { x: 920,  z: 2100 }
       ]
     },
     {
@@ -853,57 +965,80 @@
       icon: "🌋",
       name: "Volcán Inferno",
       shortName: "Volcán",
-      desc: "Volcanes humeantes, lava ardiente, túnel de obsidiana y saltos.",
-      roadHalf: 215,
+      desc: "Cráter volcánico con puente de hierro sobre lava y atajo incandescente.",
+      roadHalf: 245,
       skyColor: 0x7c2d12,
       fogColor: 0x9a3412,
       groundColor: 0x291714,
+      groundAccent: 0x451a03,
       asphaltColor: 0x1c1917,
       curbA: 0xfbbf24,
       curbB: 0xdc2626,
       tunnelColor: 0x292524,
-      finishLine: { x: 2250, z: 460 },
-      checkpointZ: 2200,
-      finishMaxZ: 900,
+      deckColor: 0x991b1b,
+      finishLine: { x: 2450, z: 520 },
+      checkpointZ: 2850,
+      finishMaxZ: 1050,
       startGrid: [
-        { x: 1960, z: 390, angle: 0 },
-        { x: 1960, z: 530, angle: 0 },
-        { x: 1800, z: 390, angle: 0 },
-        { x: 1800, z: 530, angle: 0 }
+        { x: 2120, z: 440, angle: 0 },
+        { x: 2120, z: 600, angle: 0 },
+        { x: 1940, z: 440, angle: 0 },
+        { x: 1940, z: 600, angle: 0 }
       ],
       controlPoints: [
-        { x: 1050, z: 460 },
-        { x: 4300, z: 460 },
-        { x: 4950, z: 1050 },
-        { x: 4050, z: 1550 },
-        { x: 4950, z: 2150 },
-        { x: 4400, z: 2900 },
-        { x: 2850, z: 2900 },
-        { x: 2850, z: 1950 },
-        { x: 2050, z: 1950 },
-        { x: 2050, z: 2900 },
-        { x: 580,  z: 2900 },
-        { x: 520,  z: 1120 }
+        { x: 950,  z: 520 },
+        { x: 5450, z: 520 },
+        { x: 6450, z: 1200 },
+        { x: 6350, z: 2700 },
+        { x: 5200, z: 2950 },
+        { x: 4650, z: 1950 },
+        { x: 3350, z: 1950 },
+        { x: 2950, z: 2950 },
+        { x: 4750, z: 3550 },
+        { x: 4550, z: 4300 },
+        { x: 1650, z: 4300 },
+        { x: 650,  z: 3650 },
+        { x: 550,  z: 1200 }
+      ],
+      upperDecks: [
+        {
+          height: 82,
+          halfWidth: 165,
+          rampUpStart: { x: 2850, z: 520 },
+          deckStart:   { x: 3400, z: 520 },
+          deckEnd:     { x: 4750, z: 520 },
+          rampDownEnd: { x: 5300, z: 520 }
+        }
+      ],
+      shortcuts: [
+        {
+          halfWidth: 130,
+          color: 0xdc2626,
+          hasBoost: true,
+          points: [
+            { x: 2950, z: 2950 },
+            { x: 2250, z: 3600 },
+            { x: 1650, z: 4300 }
+          ]
+        }
       ],
       tunnels: [
-        { x: 3500, z: 460, angle: 0, length: 420 },
-        { x: 1320, z: 2900, angle: 0, length: 400 }
+        { x: 4000, z: 1950, angle: 0, length: 500 }
       ],
       ramps: [
-        { x: 2850, z: 460, angle: 0 },
-        { x: 3620, z: 2900, angle: Math.PI }
+        { x: 3100, z: 4300, angle: Math.PI }
       ],
       boosts: [
-        { x: 3980, z: 460, angle: 0 },
-        { x: 550,  z: 2020, angle: -Math.PI / 2 }
+        { x: 4050, z: 520, angle: 0 },
+        { x: 600,  z: 2450, angle: -Math.PI / 2 }
       ],
       boxes: [
-        { x: 2650, z: 460 },
-        { x: 4500, z: 1300 },
-        { x: 4680, z: 2520 },
-        { x: 2450, z: 1950 },
-        { x: 1050, z: 2900 },
-        { x: 550,  z: 1580 }
+        { x: 2650, z: 520 },
+        { x: 6400, z: 1950 },
+        { x: 4000, z: 1950 },
+        { x: 3850, z: 3250 },
+        { x: 2350, z: 4300 },
+        { x: 600,  z: 1850 }
       ]
     },
     {
@@ -911,57 +1046,78 @@
       icon: "🏛️",
       name: "Templo Ruinas",
       shortName: "Templo",
-      desc: "Pirámides antiguas, columnas de piedra, túnel templo y rectas rápidas.",
-      roadHalf: 218,
+      desc: "Trazado en estrella maya, acueducto superior de piedra y pasadizo secreto.",
+      roadHalf: 245,
       skyColor: 0x34d399,
       fogColor: 0x6ee7b7,
       groundColor: 0x3f6212,
+      groundAccent: 0x365314,
       asphaltColor: 0x57534e,
       curbA: 0xfde68a,
       curbB: 0x92400e,
       tunnelColor: 0x78716c,
-      finishLine: { x: 2250, z: 460 },
-      checkpointZ: 2200,
-      finishMaxZ: 900,
+      deckColor: 0xa8a29e,
+      finishLine: { x: 2450, z: 520 },
+      checkpointZ: 2850,
+      finishMaxZ: 1050,
       startGrid: [
-        { x: 1960, z: 390, angle: 0 },
-        { x: 1960, z: 530, angle: 0 },
-        { x: 1800, z: 390, angle: 0 },
-        { x: 1800, z: 530, angle: 0 }
+        { x: 2120, z: 440, angle: 0 },
+        { x: 2120, z: 600, angle: 0 },
+        { x: 1940, z: 440, angle: 0 },
+        { x: 1940, z: 600, angle: 0 }
       ],
       controlPoints: [
-        { x: 980,  z: 460 },
-        { x: 4400, z: 460 },
-        { x: 4950, z: 950 },
-        { x: 4950, z: 2100 },
-        { x: 4100, z: 2900 },
-        { x: 2950, z: 2900 },
-        { x: 2500, z: 2150 },
-        { x: 2050, z: 2900 },
-        { x: 650,  z: 2900 },
-        { x: 480,  z: 1950 },
-        { x: 950,  z: 1450 },
-        { x: 520,  z: 880 }
+        { x: 950,  z: 520 },
+        { x: 5450, z: 520 },
+        { x: 6450, z: 1100 },
+        { x: 5150, z: 2150 },
+        { x: 6450, z: 3250 },
+        { x: 5350, z: 4300 },
+        { x: 3650, z: 3250 },
+        { x: 2150, z: 4300 },
+        { x: 650,  z: 3650 },
+        { x: 1650, z: 2450 },
+        { x: 550,  z: 1350 }
+      ],
+      upperDecks: [
+        {
+          height: 78,
+          halfWidth: 165,
+          rampUpStart: { x: 2850, z: 520 },
+          deckStart:   { x: 3400, z: 520 },
+          deckEnd:     { x: 4750, z: 520 },
+          rampDownEnd: { x: 5300, z: 520 }
+        }
+      ],
+      shortcuts: [
+        {
+          halfWidth: 130,
+          color: 0xd97706,
+          hasBoost: true,
+          points: [
+            { x: 5150, z: 2150 },
+            { x: 4400, z: 2700 },
+            { x: 3650, z: 3250 }
+          ]
+        }
       ],
       tunnels: [
-        { x: 3450, z: 460, angle: 0, length: 450 },
-        { x: 4950, z: 1520, angle: Math.PI / 2, length: 420 }
+        { x: 5900, z: 3780, angle: -0.75, length: 480 }
       ],
       ramps: [
-        { x: 2800, z: 460, angle: 0 },
-        { x: 3520, z: 2900, angle: Math.PI }
+        { x: 2900, z: 3780, angle: Math.PI }
       ],
       boosts: [
-        { x: 3950, z: 460, angle: 0 },
-        { x: 1350, z: 2900, angle: Math.PI }
+        { x: 4050, z: 520, angle: 0 },
+        { x: 1100, z: 3050, angle: -0.9 }
       ],
       boxes: [
-        { x: 2600, z: 460 },
-        { x: 4950, z: 1200 },
-        { x: 4520, z: 2500 },
-        { x: 2500, z: 2150 },
-        { x: 1350, z: 2900 },
-        { x: 720,  z: 1180 }
+        { x: 2650, z: 520 },
+        { x: 5800, z: 1620 },
+        { x: 5900, z: 3780 },
+        { x: 3650, z: 3250 },
+        { x: 1400, z: 3980 },
+        { x: 1100, z: 1900 }
       ]
     },
     {
@@ -969,56 +1125,80 @@
       icon: "🏙️",
       name: "Metrópoli Central",
       shortName: "Ciudad",
-      desc: "Avenidas amplias de día, rascacielos modernos, parques y túnel vial.",
-      roadHalf: 225,
+      desc: "Autopista elevada de dos pisos, avenidas urbanas y túnel subterráneo.",
+      roadHalf: 255,
       skyColor: 0x3b82f6,
       fogColor: 0x93c5fd,
       groundColor: 0x475569,
+      groundAccent: 0x334155,
       asphaltColor: 0x1e293b,
       curbA: 0xffffff,
       curbB: 0xfacc15,
       tunnelColor: 0x334155,
-      finishLine: { x: 2250, z: 460 },
-      checkpointZ: 2200,
-      finishMaxZ: 900,
+      deckColor: 0x0284c7,
+      finishLine: { x: 2450, z: 520 },
+      checkpointZ: 2850,
+      finishMaxZ: 1050,
       startGrid: [
-        { x: 1960, z: 390, angle: 0 },
-        { x: 1960, z: 530, angle: 0 },
-        { x: 1800, z: 390, angle: 0 },
-        { x: 1800, z: 530, angle: 0 }
+        { x: 2120, z: 440, angle: 0 },
+        { x: 2120, z: 600, angle: 0 },
+        { x: 1940, z: 440, angle: 0 },
+        { x: 1940, z: 600, angle: 0 }
       ],
       controlPoints: [
-        { x: 900,  z: 460 },
-        { x: 4500, z: 460 },
-        { x: 4950, z: 900 },
-        { x: 4950, z: 2450 },
-        { x: 4500, z: 2920 },
-        { x: 3100, z: 2920 },
-        { x: 2700, z: 2100 },
-        { x: 2300, z: 2920 },
-        { x: 900,  z: 2920 },
-        { x: 480,  z: 2450 },
-        { x: 480,  z: 900 }
+        { x: 850,  z: 520 },
+        { x: 5750, z: 520 },
+        { x: 6450, z: 1150 },
+        { x: 6450, z: 3650 },
+        { x: 5750, z: 4300 },
+        { x: 4250, z: 4300 },
+        { x: 4250, z: 2450 },
+        { x: 2750, z: 2450 },
+        { x: 2750, z: 4300 },
+        { x: 850,  z: 4300 },
+        { x: 520,  z: 3650 },
+        { x: 520,  z: 1150 }
+      ],
+      upperDecks: [
+        {
+          height: 84,
+          halfWidth: 175,
+          rampUpStart: { x: 2900, z: 520 },
+          deckStart:   { x: 3500, z: 520 },
+          deckEnd:     { x: 5000, z: 520 },
+          rampDownEnd: { x: 5600, z: 520 }
+        }
+      ],
+      shortcuts: [
+        {
+          halfWidth: 140,
+          color: 0x0ea5e9,
+          hasBoost: true,
+          points: [
+            { x: 4250, z: 4300 },
+            { x: 3500, z: 4300 },
+            { x: 2750, z: 4300 }
+          ]
+        }
       ],
       tunnels: [
-        { x: 3550, z: 460, angle: 0, length: 460 },
-        { x: 1600, z: 2920, angle: 0, length: 440 }
+        { x: 6450, z: 2400, angle: Math.PI / 2, length: 580 },
+        { x: 520,  z: 2400, angle: Math.PI / 2, length: 580 }
       ],
       ramps: [
-        { x: 2850, z: 460, angle: 0 },
-        { x: 3800, z: 2920, angle: Math.PI }
+        { x: 3500, z: 2450, angle: Math.PI }
       ],
       boosts: [
-        { x: 4100, z: 460, angle: 0 },
-        { x: 480,  z: 1680, angle: -Math.PI / 2 }
+        { x: 4250, z: 520, angle: 0 },
+        { x: 1800, z: 4300, angle: Math.PI }
       ],
       boxes: [
-        { x: 2650, z: 460 },
-        { x: 4950, z: 1680 },
-        { x: 3800, z: 2920 },
-        { x: 2700, z: 2100 },
-        { x: 1200, z: 2920 },
-        { x: 480,  z: 1450 }
+        { x: 2700, z: 520 },
+        { x: 6450, z: 1650 },
+        { x: 5000, z: 4300 },
+        { x: 3500, z: 2450 },
+        { x: 1800, z: 4300 },
+        { x: 520,  z: 1650 }
       ]
     },
     {
@@ -1026,67 +1206,99 @@
       icon: "🏁",
       name: "Autódromo Grand Prix",
       shortName: "Autódromo",
-      desc: "Pista profesional de campeonato con tribunas, boxes y alta velocidad.",
-      roadHalf: 230,
+      desc: "Super-circuito F1 con recta principal gigantesca, paso elevado VIP y chicanes.",
+      roadHalf: 260,
       skyColor: 0x0ea5e9,
       fogColor: 0x7dd3fc,
       groundColor: 0x22c55e,
+      groundAccent: 0x16a34a,
       asphaltColor: 0x1f2937,
       curbA: 0xffffff,
       curbB: 0xef4444,
       tunnelColor: 0x1d4ed8,
-      finishLine: { x: 2300, z: 460 },
-      checkpointZ: 2200,
-      finishMaxZ: 900,
+      deckColor: 0x2563eb,
+      finishLine: { x: 2500, z: 520 },
+      checkpointZ: 2850,
+      finishMaxZ: 1050,
       startGrid: [
-        { x: 2020, z: 390, angle: 0 },
-        { x: 2020, z: 530, angle: 0 },
-        { x: 1860, z: 390, angle: 0 },
-        { x: 1860, z: 530, angle: 0 }
+        { x: 2150, z: 430, angle: 0 },
+        { x: 2150, z: 610, angle: 0 },
+        { x: 1950, z: 430, angle: 0 },
+        { x: 1950, z: 610, angle: 0 }
       ],
       controlPoints: [
-        { x: 950,  z: 460 },
-        { x: 4550, z: 460 },
-        { x: 4980, z: 1050 },
-        { x: 4600, z: 1750 },
-        { x: 3650, z: 1550 },
-        { x: 3350, z: 2150 },
-        { x: 4550, z: 2880 },
-        { x: 2650, z: 2940 },
-        { x: 2150, z: 2300 },
-        { x: 1550, z: 2940 },
-        { x: 520,  z: 2550 },
-        { x: 520,  z: 980 }
+        { x: 850,  z: 520 },
+        { x: 5900, z: 520 },
+        { x: 6550, z: 1150 },
+        { x: 6250, z: 2150 },
+        { x: 4750, z: 1950 },
+        { x: 4450, z: 2850 },
+        { x: 6150, z: 3650 },
+        { x: 5650, z: 4350 },
+        { x: 3350, z: 4350 },
+        { x: 2850, z: 3250 },
+        { x: 2150, z: 4350 },
+        { x: 750,  z: 4150 },
+        { x: 520,  z: 2450 },
+        { x: 580,  z: 1050 }
+      ],
+      upperDecks: [
+        {
+          height: 80,
+          halfWidth: 175,
+          rampUpStart: { x: 2950, z: 520 },
+          deckStart:   { x: 3550, z: 520 },
+          deckEnd:     { x: 5050, z: 520 },
+          rampDownEnd: { x: 5650, z: 520 }
+        }
+      ],
+      shortcuts: [
+        {
+          halfWidth: 145,
+          color: 0x3b82f6,
+          hasBoost: true,
+          points: [
+            { x: 3350, z: 4350 },
+            { x: 2750, z: 4350 },
+            { x: 2150, z: 4350 }
+          ]
+        }
       ],
       tunnels: [
-        { x: 3550, z: 460, angle: 0, length: 420 },
-        { x: 520,  z: 1750, angle: Math.PI / 2, length: 400 }
+        { x: 520, z: 1750, angle: Math.PI / 2, length: 540 }
       ],
       ramps: [
-        { x: 2900, z: 460, angle: 0 },
-        { x: 3550, z: 2910, angle: Math.PI }
+        { x: 4500, z: 4350, angle: Math.PI }
       ],
       boosts: [
-        { x: 4050, z: 460, angle: 0 },
-        { x: 2150, z: 2300, angle: Math.PI }
+        { x: 4300, z: 520, angle: 0 },
+        { x: 1450, z: 4250, angle: Math.PI }
       ],
       boxes: [
-        { x: 2700, z: 460 },
-        { x: 4790, z: 1400 },
-        { x: 3500, z: 1850 },
-        { x: 3950, z: 2910 },
-        { x: 1050, z: 2750 },
-        { x: 520,  z: 1350 }
+        { x: 2750, z: 520 },
+        { x: 6400, z: 1650 },
+        { x: 4600, z: 2400 },
+        { x: 4500, z: 4350 },
+        { x: 1450, z: 4250 },
+        { x: 550,  z: 2950 }
       ]
     }
   ];
 
-  // Suavizar cada pista con Catmull-Rom
+  // Suavizar cada pista y sus atajos con Catmull-Rom de alta densidad (320 segmentos)
   MAPS.forEach(m => {
     const vectors = m.controlPoints.map(p => new THREE.Vector3(p.x, 0, p.z));
     const curve = new THREE.CatmullRomCurve3(vectors, true, "catmullrom", 0.35);
-    const sampled = curve.getSpacedPoints(220);
+    const sampled = curve.getSpacedPoints(320);
     m.points = sampled.map(v => ({ x: v.x, z: v.z }));
+
+    if (m.shortcuts) {
+      m.shortcuts.forEach(sc => {
+        const scVecs = sc.points.map(p => new THREE.Vector3(p.x, 0, p.z));
+        const scCurve = new THREE.CatmullRomCurve3(scVecs, false, "catmullrom", 0.3);
+        sc.sampledPoints = scCurve.getSpacedPoints(45).map(v => ({ x: v.x, z: v.z }));
+      });
+    }
   });
 
   const params = new URLSearchParams(window.location.search);
@@ -1299,7 +1511,6 @@
       }
     };
 
-    // Botón exclusivo del Líder para volver al Menú Principal desde la carrera
     const btnLeaderMenu = document.getElementById("btnLeaderMenu");
     btnLeaderMenu.onclick = () => {
       if (!isLeader) return;
@@ -1320,7 +1531,6 @@
       }
     };
 
-    // Joystick táctil
     const joyZone = document.getElementById("joystickZone");
     const joyBase = document.getElementById("joystickBase");
     const joyKnob = document.getElementById("joystickKnob");
@@ -1439,7 +1649,7 @@
   }
 
   // =========================================================================
-  // MODO 2: TELEVISIÓN (MOTOR 3D THREE.JS + TÚNELES + RAMPAS + 8 MAPAS)
+  // MODO 2: TELEVISIÓN (MOTOR 3D HD + PISTAS SUPERIORES + ATAJOS + SOMBRAS)
   // =========================================================================
   else {
     document.getElementById("tvView").style.display = "block";
@@ -1458,22 +1668,150 @@
     let canDrive = false;
     let hazards = [];
     let itemBoxes = [];
+    let particles = [];
 
     const canvas = document.getElementById("raceCanvas3D");
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2.5));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setScissorTest(true);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+
+    const maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+    // Generadores de Texturas Procedurales HD
+    function makeAsphaltTexture(baseHex) {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext("2d");
+      const baseColor = new THREE.Color(baseHex);
+      ctx.fillStyle = `#${baseColor.getHexString()}`;
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Granulado fino de asfalto realista
+      for (let i = 0; i < 14000; i++) {
+        const x = Math.random() * 512;
+        const y = Math.random() * 512;
+        const v = Math.random() > 0.5 ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.14)";
+        ctx.fillStyle = v;
+        ctx.fillRect(x, y, 2, 2);
+      }
+      // Líneas blancas laterales y doble línea amarilla central
+      ctx.fillStyle = "rgba(255,255,255,0.75)";
+      ctx.fillRect(18, 0, 10, 512);
+      ctx.fillRect(484, 0, 10, 512);
+
+      ctx.fillStyle = "rgba(250,204,21,0.85)";
+      for (let y = 0; y < 512; y += 64) {
+        ctx.fillRect(246, y + 8, 7, 36);
+        ctx.fillRect(259, y + 8, 7, 36);
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.anisotropy = maxAniso;
+      return tex;
+    }
+
+    function makeGroundTexture(colorA, colorB) {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext("2d");
+      const col1 = new THREE.Color(colorA);
+      const col2 = new THREE.Color(colorB || colorA);
+      ctx.fillStyle = `#${col1.getHexString()}`;
+      ctx.fillRect(0, 0, 512, 512);
+
+      ctx.fillStyle = `#${col2.getHexString()}`;
+      for (let i = 0; i < 450; i++) {
+        ctx.globalAlpha = 0.16;
+        ctx.beginPath();
+        ctx.arc(Math.random() * 512, Math.random() * 512, 6 + Math.random() * 22, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(42, 42);
+      tex.anisotropy = maxAniso;
+      return tex;
+    }
+
+    function makeCheckerTexture() {
+      const c = document.createElement("canvas");
+      c.width = 256; c.height = 64;
+      const ctx = c.getContext("2d");
+      const size = 16;
+      for (let y = 0; y < 64; y += size) {
+        for (let x = 0; x < 256; x += size) {
+          ctx.fillStyle = ((x / size + y / size) % 2 === 0) ? "#ffffff" : "#111827";
+          ctx.fillRect(x, y, size, size);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = maxAniso;
+      return tex;
+    }
+
+    function makeDeckTexture(hexColor) {
+      const c = document.createElement("canvas");
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext("2d");
+      const col = new THREE.Color(hexColor);
+      ctx.fillStyle = `#${col.getHexString()}`;
+      ctx.fillRect(0, 0, 256, 256);
+
+      // Tablones / placas metálicas + flechas cian brillantes
+      ctx.fillStyle = "rgba(0,0,0,0.22)";
+      for (let y = 0; y < 256; y += 32) {
+        ctx.fillRect(0, y, 256, 3);
+      }
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath();
+      ctx.moveTo(128, 40);
+      ctx.lineTo(185, 110);
+      ctx.lineTo(152, 110);
+      ctx.lineTo(152, 200);
+      ctx.lineTo(104, 200);
+      ctx.lineTo(104, 110);
+      ctx.lineTo(71, 110);
+      ctx.closePath();
+      ctx.fill();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.anisotropy = maxAniso;
+      return tex;
+    }
+
+    const checkerTex = makeCheckerTexture();
 
     const scene = new THREE.Scene();
     const worldGroup = new THREE.Group();
     scene.add(worldGroup);
 
-    // Iluminación diurna estilo Crash Team Racing (natural y vibrante)
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x444444, 0.85);
+    // Iluminación HD con sombras dinámicas
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x334155, 0.85);
     scene.add(hemiLight);
-    const sunLight = new THREE.DirectionalLight(0xfffbeb, 0.95);
-    sunLight.position.set(2200, 3200, 1600);
+
+    const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.05);
+    sunLight.position.set(3200, 4200, 2200);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.width = 2048;
+    sunLight.shadow.mapSize.height = 2048;
+    sunLight.shadow.camera.near = 500;
+    sunLight.shadow.camera.far = 11000;
+    const dCam = 4800;
+    sunLight.shadow.camera.left = -dCam;
+    sunLight.shadow.camera.right = dCam;
+    sunLight.shadow.camera.top = dCam;
+    sunLight.shadow.camera.bottom = -dCam;
     scene.add(sunLight);
 
     window.addEventListener("resize", () => {
@@ -1484,98 +1822,100 @@
       return MAPS.find(m => m.id === selectedMapId) || MAPS[0];
     }
 
-    // Construir Kart 3D mejorado (carrocería esculpida, faros, escapes, volante, piloto y suspensión)
+    // Construir Kart 3D de alta calidad con sombras y detalle
     function createKartMesh3D(hexColor) {
       const group = new THREE.Group();
       const bodyTilt = new THREE.Group();
       group.add(bodyTilt);
 
-      const paintMat = new THREE.MeshStandardMaterial({ color: hexColor, roughness: 0.3, metalness: 0.2 });
-      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35 });
-      const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.2, metalness: 0.85 });
+      const paintMat = new THREE.MeshStandardMaterial({ color: hexColor, roughness: 0.25, metalness: 0.28 });
+      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
+      const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.18, metalness: 0.9 });
       const rubberMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.85 });
       const headlightMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
 
-      // Piso y faldones laterales
-      const floorPan = new THREE.Mesh(new THREE.BoxGeometry(32, 4, 46), rubberMat);
+      const floorPan = new THREE.Mesh(new THREE.BoxGeometry(34, 4, 48), rubberMat);
       floorPan.position.y = 5.5;
+      floorPan.castShadow = true;
       bodyTilt.add(floorPan);
 
-      // Cuerpo central del kart
-      const mainBody = new THREE.Mesh(new THREE.BoxGeometry(26, 10, 38), paintMat);
+      const mainBody = new THREE.Mesh(new THREE.BoxGeometry(28, 10, 40), paintMat);
       mainBody.position.set(0, 10, -2);
+      mainBody.castShadow = true;
       bodyTilt.add(mainBody);
 
-      // Franja deportiva blanca
-      const stripe = new THREE.Mesh(new THREE.BoxGeometry(8, 10.4, 52), whiteMat);
+      const sidePodL = new THREE.Mesh(new THREE.BoxGeometry(6, 7, 26), paintMat);
+      sidePodL.position.set(-16, 9, 0);
+      const sidePodR = sidePodL.clone();
+      sidePodR.position.x = 16;
+      bodyTilt.add(sidePodL, sidePodR);
+
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(8, 10.4, 54), whiteMat);
       stripe.position.set(0, 10.1, 4);
       bodyTilt.add(stripe);
 
-      // Trompa delantera aerodinámica + Parachoques
       const nose = new THREE.Mesh(new THREE.BoxGeometry(20, 8, 18), paintMat);
-      nose.position.set(0, 8.5, 24);
-      const bumper = new THREE.Mesh(new THREE.BoxGeometry(30, 5, 6), whiteMat);
-      bumper.position.set(0, 6.5, 32);
+      nose.position.set(0, 8.5, 25);
+      nose.castShadow = true;
+      const bumper = new THREE.Mesh(new THREE.BoxGeometry(32, 5, 6), whiteMat);
+      bumper.position.set(0, 6.5, 33);
       bodyTilt.add(nose, bumper);
 
-      // Faros delanteros
-      const lampL = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, 3, 12), headlightMat);
+      const lampL = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 3, 14), headlightMat);
       lampL.rotation.x = Math.PI / 2;
-      lampL.position.set(-8, 11, 29);
+      lampL.position.set(-8, 11, 30);
       const lampR = lampL.clone();
       lampR.position.x = 8;
       bodyTilt.add(lampL, lampR);
 
-      // Volante
-      const steeringWheel = new THREE.Mesh(new THREE.TorusGeometry(4, 1, 8, 16), rubberMat);
+      const steeringWheel = new THREE.Mesh(new THREE.TorusGeometry(4.2, 1, 10, 18), rubberMat);
       steeringWheel.position.set(0, 17, 10);
       steeringWheel.rotation.x = -0.4;
       bodyTilt.add(steeringWheel);
 
-      // Alerón trasero doble con soportes
-      const wingMain = new THREE.Mesh(new THREE.BoxGeometry(34, 3.5, 11), paintMat);
-      wingMain.position.set(0, 22, -21);
-      const wingEndL = new THREE.Mesh(new THREE.BoxGeometry(2, 8, 12), whiteMat);
-      wingEndL.position.set(-17, 22, -21);
+      const wingMain = new THREE.Mesh(new THREE.BoxGeometry(36, 3.5, 11), paintMat);
+      wingMain.position.set(0, 23, -22);
+      wingMain.castShadow = true;
+      const wingEndL = new THREE.Mesh(new THREE.BoxGeometry(2, 8.5, 12), whiteMat);
+      wingEndL.position.set(-18, 23, -22);
       const wingEndR = wingEndL.clone();
-      wingEndR.position.x = 17;
-      const postL = new THREE.Mesh(new THREE.BoxGeometry(3, 9, 4), chromeMat);
-      postL.position.set(-9, 17, -20);
+      wingEndR.position.x = 18;
+      const postL = new THREE.Mesh(new THREE.BoxGeometry(3, 10, 4), chromeMat);
+      postL.position.set(-9, 17.5, -21);
       const postR = postL.clone();
       postR.position.x = 9;
       bodyTilt.add(wingMain, wingEndL, wingEndR, postL, postR);
 
-      // Doble tubo de escape cromado trasero
-      const pipeGeo = new THREE.CylinderGeometry(2.2, 2.8, 14, 12);
+      const pipeGeo = new THREE.CylinderGeometry(2.3, 3, 15, 14);
       pipeGeo.rotateX(Math.PI / 2.4);
       const pipeL = new THREE.Mesh(pipeGeo, chromeMat);
-      pipeL.position.set(-7, 13, -24);
+      pipeL.position.set(-7.5, 13.5, -25);
       const pipeR = pipeL.clone();
-      pipeR.position.x = 7;
+      pipeR.position.x = 7.5;
       bodyTilt.add(pipeL, pipeR);
 
-      // Piloto con torso, casco y visor
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(6.5, 7.5, 10, 12), whiteMat);
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 7.8, 10, 14), whiteMat);
       torso.position.set(0, 15, -2);
-      const helmet = new THREE.Mesh(new THREE.SphereGeometry(8, 18, 18), paintMat);
-      helmet.position.set(0, 23, -1);
-      const visor = new THREE.Mesh(new THREE.BoxGeometry(12, 4.5, 6), rubberMat);
-      visor.position.set(0, 23.5, 5.5);
+      const helmet = new THREE.Mesh(new THREE.SphereGeometry(8.2, 22, 22), paintMat);
+      helmet.position.set(0, 23.5, -1);
+      helmet.castShadow = true;
+      const visor = new THREE.Mesh(new THREE.BoxGeometry(12.5, 4.5, 6), rubberMat);
+      visor.position.set(0, 24, 5.8);
       bodyTilt.add(torso, helmet, visor);
 
-      // 4 Ruedas anchas con rines metálicos
-      const tireGeo = new THREE.CylinderGeometry(7.5, 7.5, 6.5, 16);
+      const tireGeo = new THREE.CylinderGeometry(7.8, 7.8, 7, 20);
       tireGeo.rotateZ(Math.PI / 2);
-      const rimGeo = new THREE.CylinderGeometry(4, 4, 7, 12);
+      const rimGeo = new THREE.CylinderGeometry(4.2, 4.2, 7.4, 14);
       rimGeo.rotateZ(Math.PI / 2);
 
       const wheels = [];
       [
-        [-17, 7.5, 17], [17, 7.5, 17],
-        [-18, 7.5, -16], [18, 7.5, -16]
+        [-18, 7.8, 18], [18, 7.8, 18],
+        [-19, 7.8, -17], [19, 7.8, -17]
       ].forEach(([wx, wy, wz]) => {
         const wGroup = new THREE.Group();
         const tire = new THREE.Mesh(tireGeo, rubberMat);
+        tire.castShadow = true;
         const rim = new THREE.Mesh(rimGeo, chromeMat);
         wGroup.add(tire, rim);
         wGroup.position.set(wx, wy, wz);
@@ -1583,20 +1923,18 @@
         wheels.push(wGroup);
       });
 
-      // Llamas gemelas de Turbo
       const flameMat = new THREE.MeshBasicMaterial({ color: 0xf97316 });
-      const flameL = new THREE.Mesh(new THREE.ConeGeometry(4.5, 24, 10), flameMat);
+      const flameL = new THREE.Mesh(new THREE.ConeGeometry(4.8, 26, 12), flameMat);
       flameL.rotation.x = -Math.PI / 2;
-      flameL.position.set(-7, 14, -36);
+      flameL.position.set(-7.5, 14.5, -37);
       const flameR = flameL.clone();
-      flameR.position.x = 7;
+      flameR.position.x = 7.5;
       flameL.visible = false;
       flameR.visible = false;
       bodyTilt.add(flameL, flameR);
 
-      // Escudo Protector
       const shield = new THREE.Mesh(
-        new THREE.SphereGeometry(34, 18, 18),
+        new THREE.SphereGeometry(36, 20, 20),
         new THREE.MeshBasicMaterial({ color: 0x22c55e, wireframe: true, transparent: true, opacity: 0.45 })
       );
       shield.position.y = 14;
@@ -1607,34 +1945,131 @@
       return group;
     }
 
+    // Construir Pistas Superiores / Pasos Elevados con rampas de subida, pilares y barandillas
+    function buildUpperDecks3D(m) {
+      if (!m.upperDecks) return;
+      const deckTex = makeDeckTexture(m.deckColor || 0x2563eb);
+      const deckMat = new THREE.MeshStandardMaterial({ map: deckTex, roughness: 0.45, metalness: 0.2 });
+      const railMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.35, metalness: 0.5 });
+      const pillarMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7 });
+
+      m.upperDecks.forEach(d => {
+        const w = d.halfWidth * 2;
+        const h = d.height;
+
+        // Helper para crear un tramo inclinado u horizontal entre 2 puntos (x,y,z)
+        const addSpan = (x1, y1, z1, x2, y2, z2, addRails = true) => {
+          const dx = x2 - x1;
+          const dy = y2 - y1;
+          const dz = z2 - z1;
+          const horizLen = Math.hypot(dx, dz);
+          const fullLen = Math.hypot(horizLen, dy);
+          const yaw = Math.atan2(dx, dz);
+          const pitch = -Math.atan2(dy, horizLen);
+
+          const spanGroup = new THREE.Group();
+          spanGroup.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
+          spanGroup.rotation.y = yaw;
+          spanGroup.rotation.x = pitch;
+
+          const slab = new THREE.Mesh(new THREE.BoxGeometry(w, 10, fullLen + 8), deckMat);
+          slab.castShadow = true;
+          slab.receiveShadow = true;
+          spanGroup.add(slab);
+
+          if (addRails) {
+            const railL = new THREE.Mesh(new THREE.BoxGeometry(10, 22, fullLen), railMat);
+            railL.position.set(-d.halfWidth + 5, 14, 0);
+            const railR = railL.clone();
+            railR.position.x = d.halfWidth - 5;
+            spanGroup.add(railL, railR);
+          }
+
+          worldGroup.add(spanGroup);
+        };
+
+        // 1. Rampa de subida
+        addSpan(d.rampUpStart.x, 1, d.rampUpStart.z, d.deckStart.x, h, d.deckStart.z, true);
+        // 2. Plataforma superior elevada
+        addSpan(d.deckStart.x, h, d.deckStart.z, d.deckEnd.x, h, d.deckEnd.z, true);
+        // 3. Rampa de bajada
+        addSpan(d.deckEnd.x, h, d.deckEnd.z, d.rampDownEnd.x, 1, d.rampDownEnd.z, true);
+
+        // Columnas estructurales de soporte cada 280 unidades
+        const steps = 5;
+        for (let s = 0; s <= steps; s++) {
+          const t = s / steps;
+          const px = d.deckStart.x + (d.deckEnd.x - d.deckStart.x) * t;
+          const pz = d.deckStart.z + (d.deckEnd.z - d.deckStart.z) * t;
+          const colL = new THREE.Mesh(new THREE.CylinderGeometry(12, 15, h, 12), pillarMat);
+          colL.position.set(px, h / 2, pz - d.halfWidth + 14);
+          colL.castShadow = true;
+          const colR = colL.clone();
+          colR.position.z = pz + d.halfWidth - 14;
+          worldGroup.add(colL, colR);
+        }
+      });
+    }
+
+    // Construir Caminos de Atajo
+    function buildShortcuts3D(m) {
+      if (!m.shortcuts) return;
+      m.shortcuts.forEach(sc => {
+        const pts = sc.sampledPoints;
+        const scTex = makeDeckTexture(sc.color || 0xd97706);
+        const scMat = new THREE.MeshStandardMaterial({ map: scTex, roughness: 0.6 });
+        const postMat = new THREE.MeshStandardMaterial({ color: 0xfacc15 });
+        const w = sc.halfWidth * 2;
+
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i];
+          const b = pts[i + 1];
+          const dx = b.x - a.x;
+          const dz = b.z - a.z;
+          const len = Math.hypot(dx, dz);
+          const angle = Math.atan2(dx, dz);
+
+          const seg = new THREE.Mesh(new THREE.BoxGeometry(w, 2.4, len + 12), scMat);
+          seg.position.set((a.x + b.x) / 2, 1.2, (a.z + b.z) / 2);
+          seg.rotation.y = angle;
+          seg.receiveShadow = true;
+          worldGroup.add(seg);
+
+          if (i % 6 === 0) {
+            const beacon = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 36, 8), postMat);
+            beacon.position.set(a.x, 18, a.z);
+            worldGroup.add(beacon);
+          }
+        }
+      });
+    }
+
     // Construir Túneles 3D sobre la pista
     function buildTunnels3D(m) {
       if (!m.tunnels) return;
-      const roadW = m.roadHalf * 2;
-      const tunnelRadius = m.roadHalf + 18;
+      const tunnelRadius = m.roadHalf + 22;
 
       m.tunnels.forEach(t => {
         const tGroup = new THREE.Group();
         const archMat = new THREE.MeshStandardMaterial({
           color: m.tunnelColor || 0x475569,
-          roughness: 0.85,
+          roughness: 0.8,
           side: THREE.DoubleSide
         });
-        const trimMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.5 });
+        const trimMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.4 });
 
-        // Bóveda semicircular abierta por ambos extremos
         const vault = new THREE.Mesh(
-          new THREE.CylinderGeometry(tunnelRadius, tunnelRadius, t.length, 24, 1, true, 0, Math.PI),
+          new THREE.CylinderGeometry(tunnelRadius, tunnelRadius, t.length, 28, 1, true, 0, Math.PI),
           archMat
         );
         vault.rotation.z = Math.PI / 2;
         vault.rotation.y = Math.PI / 2;
+        vault.castShadow = true;
         tGroup.add(vault);
 
-        // Arcos de entrada y salida reforzados
         [-t.length / 2, t.length / 2].forEach(offsetZ => {
           const portal = new THREE.Mesh(
-            new THREE.TorusGeometry(tunnelRadius, 12, 10, 24, Math.PI),
+            new THREE.TorusGeometry(tunnelRadius, 14, 12, 28, Math.PI),
             trimMat
           );
           portal.position.z = offsetZ;
@@ -1647,23 +2082,22 @@
       });
     }
 
-    // Construir Rampas 3D de Salto sobre la pista
+    // Construir Rampas 3D de Salto Aéreo
     function buildRamps3D(m) {
       if (!m.ramps) return;
-      const rampMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5 });
+      const rampMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4 });
       const stripeMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
 
       m.ramps.forEach(r => {
         const rGroup = new THREE.Group();
-        // Cuña inclinada para saltar
-        const rampGeo = new THREE.BoxGeometry(190, 22, 135);
-        const rampMesh = new THREE.Mesh(rampGeo, rampMat);
-        rampMesh.rotation.x = -0.22;
-        rampMesh.position.set(0, 8, 0);
+        const rampMesh = new THREE.Mesh(new THREE.BoxGeometry(210, 26, 150), rampMat);
+        rampMesh.rotation.x = -0.24;
+        rampMesh.position.set(0, 10, 0);
+        rampMesh.castShadow = true;
 
-        const chevron = new THREE.Mesh(new THREE.BoxGeometry(150, 23, 25), stripeMat);
-        chevron.rotation.x = -0.22;
-        chevron.position.set(0, 9, 25);
+        const chevron = new THREE.Mesh(new THREE.BoxGeometry(170, 27, 28), stripeMat);
+        chevron.rotation.x = -0.24;
+        chevron.position.set(0, 11, 28);
 
         rGroup.add(rampMesh, chevron);
         rGroup.position.set(r.x, 0, r.z);
@@ -1672,132 +2106,154 @@
       });
     }
 
-    // Decoración 3D temática rica según cada uno de los 8 mapas
+    // Ambientación 3D Detallada + Nubes Flotantes
     function addMapProps(m) {
-      for (let i = 0; i < 110; i++) {
-        const px = ((i * 617) % 6400) - 500;
-        const pz = ((i * 829) % 4400) - 500;
+      // Nubes volumétricas en el cielo
+      const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 });
+      for (let c = 0; c < 18; c++) {
+        const cloud = new THREE.Group();
+        const p1 = new THREE.Mesh(new THREE.SphereGeometry(140, 12, 12), cloudMat);
+        const p2 = new THREE.Mesh(new THREE.SphereGeometry(105, 12, 12), cloudMat);
+        p2.position.set(110, -15, 20);
+        const p3 = new THREE.Mesh(new THREE.SphereGeometry(95, 12, 12), cloudMat);
+        p3.position.set(-105, -20, -15);
+        cloud.add(p1, p2, p3);
+        cloud.position.set(((c * 887) % 8500) - 800, 950 + (c % 3) * 140, ((c * 1123) % 6200) - 800);
+        worldGroup.add(cloud);
+      }
+
+      for (let i = 0; i < 150; i++) {
+        const px = ((i * 733) % 8200) - 700;
+        const pz = ((i * 947) % 5800) - 700;
         const info = getClosestTrackInfo(px, pz, m.points);
-        if (info.dist < m.roadHalf + 170) continue;
+        if (info.dist < m.roadHalf + 210) continue;
 
         if (m.id === "tropical") {
           if (i % 4 === 0) {
-            // Cabaña Tiki playera
-            const cabin = new THREE.Mesh(new THREE.BoxGeometry(95, 70, 95), new THREE.MeshStandardMaterial({ color: 0x92400e }));
-            cabin.position.set(px, 35, pz);
-            const roof = new THREE.Mesh(new THREE.ConeGeometry(82, 55, 6), new THREE.MeshStandardMaterial({ color: 0xd97706 }));
-            roof.position.set(px, 95, pz);
+            const cabin = new THREE.Mesh(new THREE.BoxGeometry(105, 76, 105), new THREE.MeshStandardMaterial({ color: 0x92400e }));
+            cabin.position.set(px, 38, pz);
+            cabin.castShadow = true;
+            const roof = new THREE.Mesh(new THREE.ConeGeometry(92, 60, 6), new THREE.MeshStandardMaterial({ color: 0xd97706 }));
+            roof.position.set(px, 104, pz);
+            roof.castShadow = true;
             worldGroup.add(cabin, roof);
           } else {
-            // Palmera con tronco y copa verde
-            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(9, 15, 150, 8), new THREE.MeshStandardMaterial({ color: 0x78350f }));
-            trunk.position.set(px, 75, pz);
-            const crown = new THREE.Mesh(new THREE.ConeGeometry(72, 42, 7), new THREE.MeshStandardMaterial({ color: 0x16a34a }));
-            crown.position.set(px, 152, pz);
-            worldGroup.add(trunk, crown);
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(10, 17, 170, 10), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+            trunk.position.set(px, 85, pz);
+            trunk.castShadow = true;
+            const crown1 = new THREE.Mesh(new THREE.ConeGeometry(82, 46, 8), new THREE.MeshStandardMaterial({ color: 0x16a34a }));
+            crown1.position.set(px, 172, pz);
+            const crown2 = new THREE.Mesh(new THREE.ConeGeometry(62, 38, 8), new THREE.MeshStandardMaterial({ color: 0x22c55e }));
+            crown2.position.set(px, 192, pz);
+            worldGroup.add(trunk, crown1, crown2);
           }
         } else if (m.id === "canyon") {
           if (i % 3 === 0) {
-            // Meseta rocosa del desierto
-            const w = 160 + (i % 4) * 55;
-            const h = 140 + (i % 3) * 70;
-            const mesa = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.7, w, h, 7), new THREE.MeshStandardMaterial({ color: 0xb45309 }));
+            const w = 180 + (i % 4) * 65;
+            const h = 160 + (i % 3) * 85;
+            const mesa = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.68, w, h, 8), new THREE.MeshStandardMaterial({ color: 0xb45309 }));
             mesa.position.set(px, h / 2, pz);
+            mesa.castShadow = true;
             worldGroup.add(mesa);
           } else {
-            // Cactus Saguaro
-            const stem = new THREE.Mesh(new THREE.CylinderGeometry(12, 14, 110, 8), new THREE.MeshStandardMaterial({ color: 0x15803d }));
-            stem.position.set(px, 55, pz);
-            const arm = new THREE.Mesh(new THREE.BoxGeometry(52, 16, 16), new THREE.MeshStandardMaterial({ color: 0x15803d }));
-            arm.position.set(px, 65, pz);
+            const stem = new THREE.Mesh(new THREE.CylinderGeometry(14, 16, 125, 10), new THREE.MeshStandardMaterial({ color: 0x15803d }));
+            stem.position.set(px, 62, pz);
+            stem.castShadow = true;
+            const arm = new THREE.Mesh(new THREE.BoxGeometry(58, 18, 18), new THREE.MeshStandardMaterial({ color: 0x15803d }));
+            arm.position.set(px, 75, pz);
             worldGroup.add(stem, arm);
           }
         } else if (m.id === "forest") {
           if (i % 5 === 0) {
-            // Cabaña del bosque
-            const house = new THREE.Mesh(new THREE.BoxGeometry(110, 75, 95), new THREE.MeshStandardMaterial({ color: 0x78350f }));
-            house.position.set(px, 37, pz);
-            const roof = new THREE.Mesh(new THREE.ConeGeometry(85, 55, 4), new THREE.MeshStandardMaterial({ color: 0x991b1b }));
+            const house = new THREE.Mesh(new THREE.BoxGeometry(120, 82, 105), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+            house.position.set(px, 41, pz);
+            house.castShadow = true;
+            const roof = new THREE.Mesh(new THREE.ConeGeometry(96, 62, 4), new THREE.MeshStandardMaterial({ color: 0x991b1b }));
             roof.rotation.y = Math.PI / 4;
-            roof.position.set(px, 100, pz);
+            roof.position.set(px, 110, pz);
             worldGroup.add(house, roof);
           } else {
-            // Pino gigante de 2 niveles
-            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(11, 16, 65, 8), new THREE.MeshStandardMaterial({ color: 0x451a03 }));
-            trunk.position.set(px, 32, pz);
-            const leaves1 = new THREE.Mesh(new THREE.ConeGeometry(68, 95, 8), new THREE.MeshStandardMaterial({ color: 0x14532d }));
-            leaves1.position.set(px, 95, pz);
-            const leaves2 = new THREE.Mesh(new THREE.ConeGeometry(50, 80, 8), new THREE.MeshStandardMaterial({ color: 0x166534 }));
-            leaves2.position.set(px, 145, pz);
-            worldGroup.add(trunk, leaves1, leaves2);
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(12, 18, 75, 10), new THREE.MeshStandardMaterial({ color: 0x451a03 }));
+            trunk.position.set(px, 37, pz);
+            trunk.castShadow = true;
+            const l1 = new THREE.Mesh(new THREE.ConeGeometry(78, 105, 10), new THREE.MeshStandardMaterial({ color: 0x14532d }));
+            l1.position.set(px, 108, pz);
+            const l2 = new THREE.Mesh(new THREE.ConeGeometry(58, 90, 10), new THREE.MeshStandardMaterial({ color: 0x166534 }));
+            l2.position.set(px, 162, pz);
+            worldGroup.add(trunk, l1, l2);
           }
         } else if (m.id === "glacier") {
           if (i % 4 === 0) {
             const igloo = new THREE.Mesh(
-              new THREE.SphereGeometry(78, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2),
+              new THREE.SphereGeometry(88, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2),
               new THREE.MeshStandardMaterial({ color: 0xffffff })
             );
             igloo.position.set(px, 0, pz);
+            igloo.castShadow = true;
             worldGroup.add(igloo);
           } else {
-            const snowPine = new THREE.Mesh(new THREE.ConeGeometry(60, 145, 8), new THREE.MeshStandardMaterial({ color: 0xe0f2fe }));
-            snowPine.position.set(px, 72, pz);
+            const snowPine = new THREE.Mesh(new THREE.ConeGeometry(68, 165, 10), new THREE.MeshStandardMaterial({ color: 0xe0f2fe }));
+            snowPine.position.set(px, 82, pz);
+            snowPine.castShadow = true;
             worldGroup.add(snowPine);
           }
         } else if (m.id === "volcano") {
           if (i % 3 === 0) {
-            const h = 260 + (i % 3) * 80;
-            const volc = new THREE.Mesh(new THREE.ConeGeometry(165, h, 10), new THREE.MeshStandardMaterial({ color: 0x291d1b }));
+            const h = 290 + (i % 3) * 95;
+            const volc = new THREE.Mesh(new THREE.ConeGeometry(185, h, 12), new THREE.MeshStandardMaterial({ color: 0x291d1b }));
             volc.position.set(px, h / 2, pz);
-            const lava = new THREE.Mesh(new THREE.CylinderGeometry(36, 44, 16, 10), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+            volc.castShadow = true;
+            const lava = new THREE.Mesh(new THREE.CylinderGeometry(42, 52, 18, 12), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
             lava.position.set(px, h - 5, pz);
             worldGroup.add(volc, lava);
           } else {
-            const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(52, 0), new THREE.MeshStandardMaterial({ color: 0x44403c }));
-            rock.position.set(px, 32, pz);
+            const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(60, 0), new THREE.MeshStandardMaterial({ color: 0x44403c }));
+            rock.position.set(px, 36, pz);
             worldGroup.add(rock);
           }
         } else if (m.id === "temple") {
           if (i % 3 === 0) {
-            // Pirámide escalonada
-            const base = new THREE.Mesh(new THREE.BoxGeometry(190, 70, 190), new THREE.MeshStandardMaterial({ color: 0xa8a29e }));
-            base.position.set(px, 35, pz);
-            const mid = new THREE.Mesh(new THREE.BoxGeometry(130, 65, 130), new THREE.MeshStandardMaterial({ color: 0x78716c }));
-            mid.position.set(px, 100, pz);
-            const top = new THREE.Mesh(new THREE.BoxGeometry(70, 50, 70), new THREE.MeshStandardMaterial({ color: 0xd97706 }));
-            top.position.set(px, 155, pz);
+            const base = new THREE.Mesh(new THREE.BoxGeometry(210, 75, 210), new THREE.MeshStandardMaterial({ color: 0xa8a29e }));
+            base.position.set(px, 37, pz);
+            base.castShadow = true;
+            const mid = new THREE.Mesh(new THREE.BoxGeometry(145, 70, 145), new THREE.MeshStandardMaterial({ color: 0x78716c }));
+            mid.position.set(px, 108, pz);
+            const top = new THREE.Mesh(new THREE.BoxGeometry(80, 55, 80), new THREE.MeshStandardMaterial({ color: 0xd97706 }));
+            top.position.set(px, 168, pz);
             worldGroup.add(base, mid, top);
           } else {
-            const col = new THREE.Mesh(new THREE.CylinderGeometry(18, 22, 130, 10), new THREE.MeshStandardMaterial({ color: 0xd6d3d1 }));
-            col.position.set(px, 65, pz);
+            const col = new THREE.Mesh(new THREE.CylinderGeometry(20, 24, 145, 12), new THREE.MeshStandardMaterial({ color: 0xd6d3d1 }));
+            col.position.set(px, 72, pz);
+            col.castShadow = true;
             worldGroup.add(col);
           }
         } else if (m.id === "city") {
-          const w = 130 + (i % 3) * 40;
-          const h = 210 + (i % 5) * 105;
+          const w = 145 + (i % 3) * 45;
+          const h = 240 + (i % 5) * 120;
           const bldg = new THREE.Mesh(
             new THREE.BoxGeometry(w, h, w),
-            new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0x334155 : 0x1e293b, roughness: 0.4 })
+            new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0x334155 : 0x1e293b, roughness: 0.35 })
           );
           bldg.position.set(px, h / 2, pz);
+          bldg.castShadow = true;
           const roofTrim = new THREE.Mesh(
-            new THREE.BoxGeometry(w + 6, 14, w + 6),
+            new THREE.BoxGeometry(w + 8, 16, w + 8),
             new THREE.MeshStandardMaterial({ color: 0x38bdf8 })
           );
-          roofTrim.position.set(px, h - 18, pz);
+          roofTrim.position.set(px, h - 20, pz);
           worldGroup.add(bldg, roofTrim);
         } else if (m.id === "speedway") {
-          // Tribunas y torres de control del autódromo
           const stand = new THREE.Mesh(
-            new THREE.BoxGeometry(170, 85, 95),
+            new THREE.BoxGeometry(190, 95, 105),
             new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0xdc2626 : 0x2563eb })
           );
-          stand.position.set(px, 42, pz);
+          stand.position.set(px, 47, pz);
+          stand.castShadow = true;
           const canopy = new THREE.Mesh(
-            new THREE.BoxGeometry(180, 12, 110),
+            new THREE.BoxGeometry(200, 14, 120),
             new THREE.MeshStandardMaterial({ color: 0xffffff })
           );
-          canopy.position.set(px, 92, pz);
+          canopy.position.set(px, 102, pz);
           worldGroup.add(stand, canopy);
         }
       }
@@ -1809,31 +2265,34 @@
       }
 
       scene.background = new THREE.Color(m.skyColor);
-      scene.fog = new THREE.Fog(m.fogColor, 1200, 4800);
+      scene.fog = new THREE.Fog(m.fogColor, 1600, 6200);
 
+      const groundTex = makeGroundTexture(m.groundColor, m.groundAccent);
       const ground = new THREE.Mesh(
-        new THREE.PlaneGeometry(12000, 12000),
-        new THREE.MeshStandardMaterial({ color: m.groundColor, roughness: 0.9 })
+        new THREE.PlaneGeometry(16000, 16000),
+        new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.92 })
       );
       ground.rotation.x = -Math.PI / 2;
-      ground.position.set(2600, -1.5, 1600);
+      ground.position.set(3400, -1.5, 2200);
+      ground.receiveShadow = true;
       worldGroup.add(ground);
 
       if (m.hasOcean) {
         const ocean = new THREE.Mesh(
-          new THREE.PlaneGeometry(18000, 18000),
-          new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3 })
+          new THREE.PlaneGeometry(24000, 24000),
+          new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.25, metalness: 0.15 })
         );
         ocean.rotation.x = -Math.PI / 2;
-        ocean.position.set(2600, -2.5, 1600);
+        ocean.position.set(3400, -2.5, 2200);
         worldGroup.add(ocean);
       }
 
-      const roadMat = new THREE.MeshStandardMaterial({ color: m.asphaltColor, roughness: 0.8 });
-      const curbMatA = new THREE.MeshStandardMaterial({ color: m.curbA, roughness: 0.6 });
-      const curbMatB = new THREE.MeshStandardMaterial({ color: m.curbB, roughness: 0.6 });
+      const roadTex = makeAsphaltTexture(m.asphaltColor);
+      const roadMat = new THREE.MeshStandardMaterial({ map: roadTex, roughness: 0.78 });
+      const curbMatA = new THREE.MeshStandardMaterial({ color: m.curbA, roughness: 0.55 });
+      const curbMatB = new THREE.MeshStandardMaterial({ color: m.curbB, roughness: 0.55 });
       const roadWidth = m.roadHalf * 2;
-      const curbWidth = roadWidth + 32;
+      const curbWidth = roadWidth + 38;
 
       for (let i = 0; i < m.points.length; i++) {
         const a = m.points[i];
@@ -1850,36 +2309,41 @@
           i % 2 === 0 ? curbMatA : curbMatB
         );
         curbDisk.position.set(a.x, -0.4, a.z);
+        curbDisk.receiveShadow = true;
         worldGroup.add(curbDisk);
 
         const joint = new THREE.Mesh(
-          new THREE.CylinderGeometry(m.roadHalf, m.roadHalf, 1.2, 18),
+          new THREE.CylinderGeometry(m.roadHalf, m.roadHalf, 1.2, 20),
           roadMat
         );
         joint.position.set(a.x, 0, a.z);
+        joint.receiveShadow = true;
         worldGroup.add(joint);
 
-        const seg = new THREE.Mesh(new THREE.BoxGeometry(roadWidth, 1.2, len), roadMat);
+        const seg = new THREE.Mesh(new THREE.BoxGeometry(roadWidth, 1.2, len + 4), roadMat);
         seg.position.set(midX, 0, midZ);
         seg.rotation.y = angle;
+        seg.receiveShadow = true;
         worldGroup.add(seg);
       }
 
-      // Arco de Meta 3D
+      // Arco de Meta 3D con bandera a cuadros HD
       const archGroup = new THREE.Group();
       const pillarMat = new THREE.MeshStandardMaterial({ color: 0xdc2626 });
-      const pL = new THREE.Mesh(new THREE.BoxGeometry(24, 160, 24), pillarMat);
-      pL.position.set(0, 80, -m.roadHalf - 18);
+      const pL = new THREE.Mesh(new THREE.BoxGeometry(26, 175, 26), pillarMat);
+      pL.position.set(0, 87, -m.roadHalf - 20);
+      pL.castShadow = true;
       const pR = pL.clone();
-      pR.position.z = m.roadHalf + 18;
+      pR.position.z = m.roadHalf + 20;
       const topBar = new THREE.Mesh(
-        new THREE.BoxGeometry(30, 32, roadWidth + 60),
-        new THREE.MeshStandardMaterial({ color: 0xfacc15 })
+        new THREE.BoxGeometry(32, 36, roadWidth + 68),
+        new THREE.MeshStandardMaterial({ map: checkerTex })
       );
-      topBar.position.set(0, 155, 0);
+      topBar.position.set(0, 170, 0);
+      topBar.castShadow = true;
       const checkerStrip = new THREE.Mesh(
-        new THREE.BoxGeometry(38, 1.6, roadWidth),
-        new THREE.MeshBasicMaterial({ color: 0xffffff })
+        new THREE.BoxGeometry(46, 1.8, roadWidth),
+        new THREE.MeshBasicMaterial({ map: checkerTex })
       );
       checkerStrip.position.set(0, 0.4, 0);
       archGroup.add(pL, pR, topBar, checkerStrip);
@@ -1889,14 +2353,16 @@
       // Almohadillas de Turbo
       m.boosts.forEach(pad => {
         const boostMesh = new THREE.Mesh(
-          new THREE.BoxGeometry(82, 1.8, 66),
+          new THREE.BoxGeometry(92, 2, 74),
           new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
         );
-        boostMesh.position.set(pad.x, 0.7, pad.z);
+        boostMesh.position.set(pad.x, 0.8, pad.z);
         boostMesh.rotation.y = -pad.angle;
         worldGroup.add(boostMesh);
       });
 
+      buildUpperDecks3D(m);
+      buildShortcuts3D(m);
       buildTunnels3D(m);
       buildRamps3D(m);
       addMapProps(m);
@@ -1985,7 +2451,7 @@
           const kartMesh = createKartMesh3D(msg.color);
           scene.add(kartMesh);
 
-          const camera = new THREE.PerspectiveCamera(64, 16 / 9, 1, 5500);
+          const camera = new THREE.PerspectiveCamera(64, 16 / 9, 1, 7500);
 
           const playerObj = {
             id: conn.peer,
@@ -1997,6 +2463,7 @@
             input: { steer: 0, gas: false, brake: false },
             smoothSteer: 0,
             x: 0, y: 0, vy: 0, z: 0, angle: 0, speed: 0,
+            onUpperDeck: false,
             lap: 1, checkpoint: false,
             item: null,
             turboTimer: 0, spinTimer: 0, slowTimer: 0, shieldTimer: 0
@@ -2084,17 +2551,55 @@
       return { dist: minDist, cx: closestX, cz: closestZ };
     }
 
+    // Evaluar altura y límites de Pista Superior (Upper Deck)
+    function evaluateUpperDecks(p, m) {
+      if (!m.upperDecks || m.upperDecks.length === 0) return { active: false, groundY: 0 };
+
+      for (const d of m.upperDecks) {
+        const minX = Math.min(d.rampUpStart.x, d.rampDownEnd.x) - 40;
+        const maxX = Math.max(d.rampUpStart.x, d.rampDownEnd.x) + 40;
+        const zCenter = d.deckStart.z;
+
+        if (p.x >= minX && p.x <= maxX && Math.abs(p.z - zCenter) <= d.halfWidth + 20) {
+          let targetH = 0;
+          if (p.x < d.deckStart.x) {
+            const t = Math.max(0, Math.min(1, (p.x - d.rampUpStart.x) / (d.deckStart.x - d.rampUpStart.x)));
+            targetH = t * d.height;
+          } else if (p.x <= d.deckEnd.x) {
+            targetH = d.height;
+          } else {
+            const t = Math.max(0, Math.min(1, (p.x - d.deckEnd.x) / (d.rampDownEnd.x - d.deckEnd.x)));
+            targetH = (1 - t) * d.height;
+          }
+
+          // Solo sube si entra desde los extremos bajos o si ya está arriba
+          if (targetH <= 18 || p.y >= targetH - 24) {
+            // Barandillas laterales cuando va elevado
+            if (targetH > 18) {
+              const maxZ = d.halfWidth - 22;
+              if (p.z > zCenter + maxZ) p.z = zCenter + maxZ;
+              if (p.z < zCenter - maxZ) p.z = zCenter - maxZ;
+            }
+            return { active: targetH > 12, groundY: targetH };
+          }
+        }
+      }
+      return { active: false, groundY: 0 };
+    }
+
     function spawnItemBoxes3D() {
       itemBoxes.forEach(b => scene.remove(b.mesh));
       const m = getActiveMap();
-      const boxGeo = new THREE.BoxGeometry(36, 36, 36);
+      const boxGeo = new THREE.BoxGeometry(38, 38, 38);
       const boxMat = new THREE.MeshStandardMaterial({
         color: 0xfacc15,
-        roughness: 0.25
+        roughness: 0.2,
+        metalness: 0.3
       });
       itemBoxes = m.boxes.map(b => {
         const mesh = new THREE.Mesh(boxGeo, boxMat);
-        mesh.position.set(b.x, 26, b.z);
+        mesh.position.set(b.x, 28, b.z);
+        mesh.castShadow = true;
         scene.add(mesh);
         return { x: b.x, z: b.z, active: true, respawn: 0, mesh };
       });
@@ -2106,19 +2611,19 @@
       player.conn.send({ type: "ITEM_UPDATE", item: null });
 
       if (power === "TURBO") {
-        player.turboTimer = 135;
+        player.turboTimer = 145;
       } else if (power === "SHIELD") {
-        player.shieldTimer = 280;
+        player.shieldTimer = 290;
       } else if (power === "OIL") {
         const hzMesh = new THREE.Mesh(
-          new THREE.CylinderGeometry(28, 28, 2, 16),
+          new THREE.CylinderGeometry(30, 30, 2, 18),
           new THREE.MeshBasicMaterial({ color: 0xfacc15 })
         );
-        const hx = player.x - Math.cos(player.angle) * 62;
-        const hz = player.z - Math.sin(player.angle) * 62;
-        hzMesh.position.set(hx, 1.5, hz);
+        const hx = player.x - Math.cos(player.angle) * 65;
+        const hz = player.z - Math.sin(player.angle) * 65;
+        hzMesh.position.set(hx, player.y + 1.5, hz);
         scene.add(hzMesh);
-        hazards.push({ x: hx, z: hz, owner: player.id, life: 900, mesh: hzMesh });
+        hazards.push({ x: hx, y: player.y, z: hz, owner: player.id, life: 900, mesh: hzMesh });
       } else if (power === "ZAP") {
         players.forEach(other => {
           if (other.id !== player.id && other.shieldTimer <= 0) {
@@ -2169,13 +2674,14 @@
             <div class="vp-badge" style="border-color:${p.color};">
               <span style="color:${p.color};">● ${p.name}</span>
               <span id="vpLap_${idx}" style="color:var(--gold);">VUELTA 1/${totalLaps}</span>
+              <span id="vpDeck_${idx}" class="vp-level-tag">⬆️ PISTA ALTA</span>
             </div>
             <div class="vp-item-box" id="vpItem_${idx}">📦</div>
           </div>
           <div class="vp-bottom-row">
             <div class="vp-speed-pill" id="vpSpeed_${idx}">0 KM/H</div>
             <div class="vp-minimap-box">
-              <canvas id="minimap_${idx}" width="142" height="96"></canvas>
+              <canvas id="minimap_${idx}" width="154" height="104"></canvas>
             </div>
           </div>
         `;
@@ -2201,6 +2707,7 @@
         p.angle = slot.angle;
         p.speed = 0;
         p.smoothSteer = 0;
+        p.onUpperDeck = false;
         p.lap = 1;
         p.checkpoint = false;
         p.item = null;
@@ -2236,6 +2743,24 @@
     window.resetRace = startRace;
     window.backToLobby = backToLobby;
 
+    function spawnExhaustParticle(p) {
+      if (Math.abs(p.speed) < 6 || Math.random() > 0.45) return;
+      const geo = new THREE.SphereGeometry(p.turboTimer > 0 ? 4.2 : 2.6, 6, 6);
+      const mat = new THREE.MeshBasicMaterial({
+        color: p.turboTimer > 0 ? 0x38bdf8 : 0xe2e8f0,
+        transparent: true,
+        opacity: 0.65
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(
+        p.x - Math.cos(p.angle) * 28 + (Math.random() - 0.5) * 10,
+        p.y + 10,
+        p.z - Math.sin(p.angle) * 28 + (Math.random() - 0.5) * 10
+      );
+      scene.add(mesh);
+      particles.push({ mesh, life: 16 });
+    }
+
     function updatePhysics() {
       itemBoxes.forEach(box => {
         if (!box.active) {
@@ -2246,8 +2771,20 @@
           }
         } else {
           box.mesh.rotation.y += 0.04;
-          box.mesh.position.y = 26 + Math.sin(Date.now() / 220) * 4;
+          box.mesh.position.y = 28 + Math.sin(Date.now() / 220) * 4;
         }
+      });
+
+      particles = particles.filter(pt => {
+        pt.life--;
+        pt.mesh.position.y += 0.5;
+        pt.mesh.scale.multiplyScalar(1.04);
+        pt.mesh.material.opacity *= 0.9;
+        if (pt.life <= 0) {
+          scene.remove(pt.mesh);
+          return false;
+        }
+        return true;
       });
 
       if (!raceRunning) return;
@@ -2275,12 +2812,12 @@
             const speedFactor = Math.min(1, Math.abs(p.speed) / 4.5 + 0.35);
             p.angle += p.smoothSteer * 0.052 * speedFactor;
 
-            let maxSpeed = 15.5;
-            if (p.turboTimer > 0) maxSpeed = 22.5;
-            if (p.slowTimer > 0) maxSpeed = 8.0;
+            let maxSpeed = 16.5;
+            if (p.turboTimer > 0) maxSpeed = 24.0;
+            if (p.slowTimer > 0) maxSpeed = 8.5;
 
-            if (p.input.gas) p.speed += 0.58;
-            else if (p.input.brake) p.speed -= 0.54;
+            if (p.input.gas) p.speed += 0.62;
+            else if (p.input.brake) p.speed -= 0.56;
             else p.speed *= 0.965;
 
             p.speed = Math.max(-5.5, Math.min(maxSpeed, p.speed));
@@ -2288,46 +2825,76 @@
 
           p.x += Math.cos(p.angle) * p.speed;
           p.z += Math.sin(p.angle) * p.speed;
+          spawnExhaustParticle(p);
+
+          // Evaluación de Pista Superior (Upper Deck)
+          const deckStatus = evaluateUpperDecks(p, m);
+          p.onUpperDeck = deckStatus.active;
+          const floorY = deckStatus.groundY;
 
           // Física de salto en rampas 3D
           if (m.ramps) {
             m.ramps.forEach(r => {
-              if (p.y <= 1 && Math.abs(p.speed) > 7 && Math.hypot(p.x - r.x, p.z - r.z) < 95) {
-                p.vy = 5.4;
-                p.turboTimer = Math.max(p.turboTimer, 35);
+              if (p.y <= floorY + 2 && Math.abs(p.speed) > 7 && Math.hypot(p.x - r.x, p.z - r.z) < 105) {
+                p.vy = 5.8;
+                p.turboTimer = Math.max(p.turboTimer, 40);
               }
             });
           }
-          if (p.y > 0 || p.vy > 0) {
+
+          if (p.y > floorY || p.vy > 0) {
             p.y += p.vy;
-            p.vy -= 0.28;
-            if (p.y <= 0) {
-              p.y = 0;
+            p.vy -= 0.30;
+            if (p.y <= floorY) {
+              p.y = floorY;
               p.vy = 0;
+            }
+          } else {
+            p.y = floorY;
+          }
+
+          // Verificar si está dentro de algún Atajo (Shortcut) antes de aplicar el borde de pista principal
+          let inShortcut = false;
+          if (m.shortcuts) {
+            for (const sc of m.shortcuts) {
+              const scInfo = getClosestTrackInfo(p.x, p.z, sc.sampledPoints);
+              if (scInfo.dist <= sc.halfWidth + 15) {
+                inShortcut = true;
+                if (sc.hasBoost) p.turboTimer = Math.max(p.turboTimer, 20);
+                if (scInfo.dist > sc.halfWidth - 18) {
+                  const nx = (p.x - scInfo.cx) / scInfo.dist;
+                  const nz = (p.z - scInfo.cz) / scInfo.dist;
+                  p.x = scInfo.cx + nx * (sc.halfWidth - 18);
+                  p.z = scInfo.cz + nz * (sc.halfWidth - 18);
+                }
+                break;
+              }
             }
           }
 
-          // Límite suave de borde de pista
-          const maxOffset = m.roadHalf - 24;
-          const trackInfo = getClosestTrackInfo(p.x, p.z, m.points);
-          if (trackInfo.dist > maxOffset) {
-            const nx = (p.x - trackInfo.cx) / trackInfo.dist;
-            const nz = (p.z - trackInfo.cz) / trackInfo.dist;
-            p.x = trackInfo.cx + nx * maxOffset;
-            p.z = trackInfo.cz + nz * maxOffset;
-            p.speed *= 0.85;
+          // Límite suave de borde de pista principal (si no está en atajo)
+          if (!inShortcut) {
+            const maxOffset = m.roadHalf - 26;
+            const trackInfo = getClosestTrackInfo(p.x, p.z, m.points);
+            if (trackInfo.dist > maxOffset) {
+              const nx = (p.x - trackInfo.cx) / trackInfo.dist;
+              const nz = (p.z - trackInfo.cz) / trackInfo.dist;
+              p.x = trackInfo.cx + nx * maxOffset;
+              p.z = trackInfo.cz + nz * maxOffset;
+              p.speed *= 0.86;
+            }
           }
 
           // Almohadillas Turbo
           m.boosts.forEach(pad => {
-            if (Math.hypot(p.x - pad.x, p.z - pad.z) < 62) {
-              p.turboTimer = Math.max(p.turboTimer, 55);
+            if (Math.hypot(p.x - pad.x, p.z - pad.z) < 68) {
+              p.turboTimer = Math.max(p.turboTimer, 60);
             }
           });
 
           // Cajas Misteriosas
           itemBoxes.forEach(box => {
-            if (box.active && Math.hypot(p.x - box.x, p.z - box.z) < 55) {
+            if (box.active && Math.hypot(p.x - box.x, p.z - box.z) < 58) {
               box.active = false;
               box.mesh.visible = false;
               box.respawn = 220;
@@ -2340,7 +2907,7 @@
 
           // Trampas de Aceite
           hazards.forEach((h, idx) => {
-            if (h.owner !== p.id && p.y < 10 && Math.hypot(p.x - h.x, p.z - h.z) < 42) {
+            if (h.owner !== p.id && Math.abs(p.y - (h.y || 0)) < 14 && Math.hypot(p.x - h.x, p.z - h.z) < 44) {
               scene.remove(h.mesh);
               hazards.splice(idx, 1);
               if (p.shieldTimer <= 0) {
@@ -2352,7 +2919,7 @@
 
           // Vueltas configurables
           if (p.z > m.checkpointZ) p.checkpoint = true;
-          if (p.checkpoint && p.z < m.finishMaxZ && Math.abs(p.x - m.finishLine.x) < 180) {
+          if (p.checkpoint && p.z < m.finishMaxZ && Math.abs(p.x - m.finishLine.x) < 210) {
             p.checkpoint = false;
             p.lap++;
             p.conn.send({ type: "LAP_UPDATE", lap: Math.min(p.lap, totalLaps), totalLaps });
@@ -2406,6 +2973,7 @@
       const toMapX = (x) => offX + (x - minX) * sc;
       const toMapY = (z) => offZ + (z - minZ) * sc;
 
+      // Dibujar pista principal
       ctx.beginPath();
       m.points.forEach((pt, idx) => {
         const mx = toMapX(pt.x);
@@ -2415,10 +2983,38 @@
       });
       ctx.closePath();
       ctx.lineWidth = 5;
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.38)";
       ctx.stroke();
 
-      ctx.fillStyle = "#facc15";
+      // Dibujar atajos en el minimapa en dorado
+      if (m.shortcuts) {
+        m.shortcuts.forEach(sc => {
+          ctx.beginPath();
+          sc.sampledPoints.forEach((pt, idx) => {
+            const mx = toMapX(pt.x);
+            const my = toMapY(pt.z);
+            if (idx === 0) ctx.moveTo(mx, my);
+            else ctx.lineTo(mx, my);
+          });
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = "#facc15";
+          ctx.stroke();
+        });
+      }
+
+      // Dibujar pista superior en cian
+      if (m.upperDecks) {
+        m.upperDecks.forEach(d => {
+          ctx.beginPath();
+          ctx.moveTo(toMapX(d.rampUpStart.x), toMapY(d.rampUpStart.z));
+          ctx.lineTo(toMapX(d.rampDownEnd.x), toMapY(d.rampDownEnd.z));
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = "#38bdf8";
+          ctx.stroke();
+        });
+      }
+
+      ctx.fillStyle = "#ffffff";
       ctx.fillRect(toMapX(m.finishLine.x) - 2.5, toMapY(m.finishLine.z) - 2.5, 5, 5);
 
       allPlayers.forEach(pl => {
@@ -2446,9 +3042,9 @@
       if (count === 0) {
         renderer.setViewport(0, 0, w, h);
         renderer.setScissor(0, 0, w, h);
-        const demoCam = new THREE.PerspectiveCamera(60, w / h, 1, 5500);
-        demoCam.position.set(2600, 2100, 3500);
-        demoCam.lookAt(2600, 0, 1600);
+        const demoCam = new THREE.PerspectiveCamera(60, w / h, 1, 7500);
+        demoCam.position.set(3400, 2650, 4600);
+        demoCam.lookAt(3400, 0, 2200);
         renderer.render(scene, demoCam);
         return;
       }
@@ -2474,16 +3070,16 @@
           cssTop = row * vh;
         }
 
-        const camDist = p.turboTimer > 0 ? 124 : 106;
-        const camHeight = 48 + p.y * 0.7;
+        const camDist = p.turboTimer > 0 ? 128 : 110;
+        const camHeight = 50 + p.y * 0.95;
         const sideOffset = p.smoothSteer * 14;
         const targetCamX = p.x - Math.cos(p.angle) * camDist - Math.sin(p.angle) * sideOffset;
         const targetCamZ = p.z - Math.sin(p.angle) * camDist + Math.cos(p.angle) * sideOffset;
 
         p.camera.position.lerp(new THREE.Vector3(targetCamX, camHeight, targetCamZ), 0.24);
-        const lookX = p.x + Math.cos(p.angle) * 130;
-        const lookZ = p.z + Math.sin(p.angle) * 130;
-        p.camera.lookAt(lookX, 16 + p.y * 0.6, lookZ);
+        const lookX = p.x + Math.cos(p.angle) * 135;
+        const lookZ = p.z + Math.sin(p.angle) * 135;
+        p.camera.lookAt(lookX, 16 + p.y * 0.9, lookZ);
         p.camera.aspect = vw / vh;
         p.camera.updateProjectionMatrix();
 
@@ -2501,6 +3097,9 @@
           }
           const lapEl = document.getElementById(`vpLap_${idx}`);
           if (lapEl) lapEl.textContent = `VUELTA ${Math.min(p.lap, totalLaps)}/${totalLaps}`;
+
+          const deckEl = document.getElementById(`vpDeck_${idx}`);
+          if (deckEl) deckEl.style.display = p.onUpperDeck ? "inline-block" : "none";
 
           const itemEl = document.getElementById(`vpItem_${idx}`);
           if (itemEl) itemEl.textContent = p.item ? p.item.icon : "📦";
