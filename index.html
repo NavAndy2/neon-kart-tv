@@ -462,7 +462,7 @@
                   🏝️ Isla Crash Tropical
                 </div>
                 <div id="tvSelectedMapDesc" style="font-size:0.78rem; color:#cbd5e1;">
-                  Doble horquilla costera, rampas de salto sobre el muelle y atajo tropical.
+                  Doble horquilla costera, palmeras densas, aldea tiki y atajo por muelle.
                 </div>
               </div>
               <div id="tvSelectedMapIcon" style="font-size:2.3rem;">🏝️</div>
@@ -612,7 +612,7 @@
   ];
 
   // =========================================================================
-  // 8 CIRCUITOS 3D CON RAMPAS SIMPLES DE SALTO, ATAJOS Y AMBIENTACIÓN RICA
+  // 8 CIRCUITOS 3D AMPLIADOS EN ESCALA, SIN RAMPAS SUPERIORES Y CON BIOMAS RICOS
   // =========================================================================
   const MAPS = [
     {
@@ -620,10 +620,12 @@
       icon: "🏝️",
       name: "Isla Crash Tropical",
       shortName: "Isla Crash",
-      desc: "Doble horquilla costera, rampas de salto sobre la playa y atajo por muelle.",
-      roadHalf: 245,
-      skyColor: 0x38bdf8,
-      fogColor: 0x7dd3fc,
+      desc: "Doble horquilla costera, palmeras densas, aldea tiki y atajo por muelle.",
+      roadHalf: 265,
+      skyTop: 0x0284c7,
+      skyHorizon: 0xbae6fd,
+      sunColor: 0xfef08a,
+      fogColor: 0x93c5fd,
       groundColor: 0xfacc15,
       groundAccent: 0xf59e0b,
       hasOcean: true,
@@ -635,10 +637,10 @@
       checkpointZ: 2800,
       finishMaxZ: 1050,
       startGrid: [
-        { x: 2080, z: 440, angle: 0 },
-        { x: 2080, z: 600, angle: 0 },
-        { x: 1900, z: 440, angle: 0 },
-        { x: 1900, z: 600, angle: 0 }
+        { x: 2080, z: 430, angle: 0 },
+        { x: 2080, z: 610, angle: 0 },
+        { x: 1880, z: 430, angle: 0 },
+        { x: 1880, z: 610, angle: 0 }
       ],
       controlPoints: [
         { x: 950,  z: 520 },
@@ -659,7 +661,7 @@
       ],
       shortcuts: [
         {
-          halfWidth: 135,
+          halfWidth: 145,
           color: 0x92400e,
           hasBoost: true,
           points: [
@@ -670,15 +672,12 @@
         }
       ],
       tunnels: [
-        { x: 6450, z: 1650, angle: Math.PI / 2, length: 480 }
-      ],
-      ramps: [
-        { x: 3550, z: 520, angle: 0 },
-        { x: 4650, z: 4250, angle: Math.PI }
+        { x: 6450, z: 1650, angle: Math.PI / 2, length: 500 }
       ],
       boosts: [
         { x: 4350, z: 520, angle: 0 },
-        { x: 3100, z: 4250, angle: Math.PI }
+        { x: 3100, z: 4250, angle: Math.PI },
+        { x: 480,  z: 2250, angle: -Math.PI / 2 }
       ],
       boxes: [
         { x: 2650, z: 520 },
@@ -694,9 +693,11 @@
       icon: "🏜️",
       name: "Cañón del Desierto",
       shortName: "Desierto",
-      desc: "Cañón serpenteante en S, saltos sobre dunas y túnel minero.",
-      roadHalf: 245,
-      skyColor: 0xfb923c,
+      desc: "Cañón serpenteante en S, poblado del oeste, cactus y túnel minero.",
+      roadHalf: 265,
+      skyTop: 0xea580c,
+      skyHorizon: 0xfef08a,
+      sunColor: 0xfde047,
       fogColor: 0xfdba74,
       groundColor: 0xd97706,
       groundAccent: 0x9a3412,
@@ -708,10 +709,10 @@
       checkpointZ: 2900,
       finishMaxZ: 1050,
       startGrid: [
-        { x: 2120, z: 440, angle: 0 },
-        { x: 2120, z: 600, angle: 0 },
-        { x: 1940, z: 440, angle: 0 },
-        { x: 1940, z: 600, angle: 0 }
+        { x: 2120, z: 430, angle: 0 },
+        { x: 2120, z: 610, angle: 0 },
+        { x: 1920, z: 430, angle: 0 },
+        { x: 1920, z: 610, angle: 0 }
       ],
       controlPoints: [
         { x: 900,  z: 520 },
@@ -730,7 +731,7 @@
       ],
       shortcuts: [
         {
-          halfWidth: 130,
+          halfWidth: 140,
           color: 0x57534e,
           hasBoost: true,
           points: [
@@ -741,16 +742,13 @@
         }
       ],
       tunnels: [
-        { x: 4100, z: 1850, angle: 0, length: 520 },
-        { x: 550,  z: 2550, angle: Math.PI / 2, length: 480 }
-      ],
-      ramps: [
-        { x: 3750, z: 520, angle: 0 },
-        { x: 4100, z: 3980, angle: Math.PI }
+        { x: 4100, z: 1850, angle: 0, length: 540 },
+        { x: 550,  z: 2550, angle: Math.PI / 2, length: 500 }
       ],
       boosts: [
         { x: 4650, z: 520, angle: 0 },
-        { x: 3950, z: 2600, angle: 0 }
+        { x: 3950, z: 2600, angle: 0 },
+        { x: 3250, z: 3650, angle: Math.PI }
       ],
       boxes: [
         { x: 2750, z: 520 },
@@ -766,9 +764,11 @@
       icon: "🌲",
       name: "Bosque Esmeralda",
       shortName: "Bosque",
-      desc: "Pista en ocho cruzado con rampas de troncos y sendero oculto.",
-      roadHalf: 245,
-      skyColor: 0x60a5fa,
+      desc: "Pista en ocho rodeada de pinos gigantes, cabañas y sendero secreto.",
+      roadHalf: 265,
+      skyTop: 0x2563eb,
+      skyHorizon: 0xbae6fd,
+      sunColor: 0xfef9c3,
       fogColor: 0x93c5fd,
       groundColor: 0x15803d,
       groundAccent: 0x166534,
@@ -780,10 +780,10 @@
       checkpointZ: 2850,
       finishMaxZ: 1050,
       startGrid: [
-        { x: 2080, z: 440, angle: 0 },
-        { x: 2080, z: 600, angle: 0 },
-        { x: 1900, z: 440, angle: 0 },
-        { x: 1900, z: 600, angle: 0 }
+        { x: 2080, z: 430, angle: 0 },
+        { x: 2080, z: 610, angle: 0 },
+        { x: 1880, z: 430, angle: 0 },
+        { x: 1880, z: 610, angle: 0 }
       ],
       controlPoints: [
         { x: 950,  z: 520 },
@@ -805,7 +805,7 @@
       ],
       shortcuts: [
         {
-          halfWidth: 130,
+          halfWidth: 140,
           color: 0x3f6212,
           hasBoost: true,
           points: [
@@ -816,15 +816,12 @@
         }
       ],
       tunnels: [
-        { x: 3300, z: 1600, angle: 0, length: 500 }
-      ],
-      ramps: [
-        { x: 3650, z: 520, angle: 0 },
-        { x: 4100, z: 3750, angle: 0 }
+        { x: 3300, z: 1600, angle: 0, length: 520 }
       ],
       boosts: [
         { x: 4450, z: 520, angle: 0 },
-        { x: 1750, z: 2450, angle: 0 }
+        { x: 1750, z: 2450, angle: 0 },
+        { x: 4100, z: 3750, angle: 0 }
       ],
       boxes: [
         { x: 2600, z: 520 },
@@ -840,9 +837,11 @@
       icon: "❄️",
       name: "Glaciar Ártico",
       shortName: "Glaciar",
-      desc: "Pista ancha de hielo con saltos glaciares, túnel cristalino y atajo nevado.",
-      roadHalf: 255,
-      skyColor: 0x7dd3fc,
+      desc: "Pista ancha de hielo con aldea de iglús, pinos nevados y atajo cristalino.",
+      roadHalf: 275,
+      skyTop: 0x0369a1,
+      skyHorizon: 0xe0f2fe,
+      sunColor: 0xffffff,
       fogColor: 0xbae6fd,
       groundColor: 0xf1f5f9,
       groundAccent: 0xcbd5e1,
@@ -854,10 +853,10 @@
       checkpointZ: 2850,
       finishMaxZ: 1050,
       startGrid: [
-        { x: 2120, z: 440, angle: 0 },
-        { x: 2120, z: 600, angle: 0 },
-        { x: 1940, z: 440, angle: 0 },
-        { x: 1940, z: 600, angle: 0 }
+        { x: 2120, z: 430, angle: 0 },
+        { x: 2120, z: 610, angle: 0 },
+        { x: 1920, z: 430, angle: 0 },
+        { x: 1920, z: 610, angle: 0 }
       ],
       controlPoints: [
         { x: 950,  z: 520 },
@@ -878,7 +877,7 @@
       ],
       shortcuts: [
         {
-          halfWidth: 140,
+          halfWidth: 150,
           color: 0x38bdf8,
           hasBoost: true,
           points: [
@@ -889,15 +888,12 @@
         }
       ],
       tunnels: [
-        { x: 6450, z: 1800, angle: Math.PI / 2, length: 520 }
-      ],
-      ramps: [
-        { x: 3700, z: 520, angle: 0 },
-        { x: 1850, z: 4300, angle: Math.PI }
+        { x: 6450, z: 1800, angle: Math.PI / 2, length: 540 }
       ],
       boosts: [
         { x: 4550, z: 520, angle: 0 },
-        { x: 5500, z: 4100, angle: Math.PI }
+        { x: 5500, z: 4100, angle: Math.PI },
+        { x: 1850, z: 4300, angle: Math.PI }
       ],
       boxes: [
         { x: 2650, z: 520 },
@@ -913,9 +909,11 @@
       icon: "🌋",
       name: "Volcán Inferno",
       shortName: "Volcán",
-      desc: "Cráter volcánico con saltos sobre magma y atajo incandescente.",
-      roadHalf: 245,
-      skyColor: 0x7c2d12,
+      desc: "Cráter volcánico rodeado de lava brillante, fortalezas y atajo ígneo.",
+      roadHalf: 265,
+      skyTop: 0x450a0a,
+      skyHorizon: 0xf97316,
+      sunColor: 0xfb923c,
       fogColor: 0x9a3412,
       groundColor: 0x291714,
       groundAccent: 0x451a03,
@@ -927,10 +925,10 @@
       checkpointZ: 2850,
       finishMaxZ: 1050,
       startGrid: [
-        { x: 2120, z: 440, angle: 0 },
-        { x: 2120, z: 600, angle: 0 },
-        { x: 1940, z: 440, angle: 0 },
-        { x: 1940, z: 600, angle: 0 }
+        { x: 2120, z: 430, angle: 0 },
+        { x: 2120, z: 610, angle: 0 },
+        { x: 1920, z: 430, angle: 0 },
+        { x: 1920, z: 610, angle: 0 }
       ],
       controlPoints: [
         { x: 950,  z: 520 },
@@ -949,7 +947,7 @@
       ],
       shortcuts: [
         {
-          halfWidth: 130,
+          halfWidth: 140,
           color: 0xdc2626,
           hasBoost: true,
           points: [
@@ -960,15 +958,12 @@
         }
       ],
       tunnels: [
-        { x: 4000, z: 1950, angle: 0, length: 500 }
-      ],
-      ramps: [
-        { x: 3750, z: 520, angle: 0 },
-        { x: 3100, z: 4300, angle: Math.PI }
+        { x: 4000, z: 1950, angle: 0, length: 520 }
       ],
       boosts: [
         { x: 4600, z: 520, angle: 0 },
-        { x: 600,  z: 2450, angle: -Math.PI / 2 }
+        { x: 600,  z: 2450, angle: -Math.PI / 2 },
+        { x: 3100, z: 4300, angle: Math.PI }
       ],
       boxes: [
         { x: 2650, z: 520 },
@@ -984,9 +979,11 @@
       icon: "🏛️",
       name: "Templo Ruinas",
       shortName: "Templo",
-      desc: "Trazado en estrella maya, rampas de piedra antigua y pasadizo secreto.",
-      roadHalf: 245,
-      skyColor: 0x34d399,
+      desc: "Trazado en estrella maya entre pirámides, selva espesa y pasadizo secreto.",
+      roadHalf: 265,
+      skyTop: 0x059669,
+      skyHorizon: 0xa7f3d0,
+      sunColor: 0xfef08a,
       fogColor: 0x6ee7b7,
       groundColor: 0x3f6212,
       groundAccent: 0x365314,
@@ -998,10 +995,10 @@
       checkpointZ: 2850,
       finishMaxZ: 1050,
       startGrid: [
-        { x: 2120, z: 440, angle: 0 },
-        { x: 2120, z: 600, angle: 0 },
-        { x: 1940, z: 440, angle: 0 },
-        { x: 1940, z: 600, angle: 0 }
+        { x: 2120, z: 430, angle: 0 },
+        { x: 2120, z: 610, angle: 0 },
+        { x: 1920, z: 430, angle: 0 },
+        { x: 1920, z: 610, angle: 0 }
       ],
       controlPoints: [
         { x: 950,  z: 520 },
@@ -1018,7 +1015,7 @@
       ],
       shortcuts: [
         {
-          halfWidth: 130,
+          halfWidth: 140,
           color: 0xd97706,
           hasBoost: true,
           points: [
@@ -1029,15 +1026,12 @@
         }
       ],
       tunnels: [
-        { x: 5900, z: 3780, angle: -0.75, length: 480 }
-      ],
-      ramps: [
-        { x: 3750, z: 520, angle: 0 },
-        { x: 2900, z: 3780, angle: Math.PI }
+        { x: 5900, z: 3780, angle: -0.75, length: 500 }
       ],
       boosts: [
         { x: 4600, z: 520, angle: 0 },
-        { x: 1100, z: 3050, angle: -0.9 }
+        { x: 1100, z: 3050, angle: -0.9 },
+        { x: 2900, z: 3780, angle: Math.PI }
       ],
       boxes: [
         { x: 2650, z: 520 },
@@ -1053,10 +1047,12 @@
       icon: "🏙️",
       name: "Metrópoli Central",
       shortName: "Ciudad",
-      desc: "Avenidas urbanas nocturnas, rampas de acrobacia y túneles subterráneos.",
-      roadHalf: 255,
-      skyColor: 0x1e3a8a,
-      fogColor: 0x3b82f6,
+      desc: "Avenidas urbanas nocturnas, rascacielos luminosos, parques y túneles.",
+      roadHalf: 275,
+      skyTop: 0x0f172a,
+      skyHorizon: 0x3b82f6,
+      sunColor: 0xe2e8f0,
+      fogColor: 0x1e3a8a,
       groundColor: 0x334155,
       groundAccent: 0x1e293b,
       asphaltColor: 0x18181b,
@@ -1067,10 +1063,10 @@
       checkpointZ: 2850,
       finishMaxZ: 1050,
       startGrid: [
-        { x: 2120, z: 440, angle: 0 },
-        { x: 2120, z: 600, angle: 0 },
-        { x: 1940, z: 440, angle: 0 },
-        { x: 1940, z: 600, angle: 0 }
+        { x: 2120, z: 430, angle: 0 },
+        { x: 2120, z: 610, angle: 0 },
+        { x: 1920, z: 430, angle: 0 },
+        { x: 1920, z: 610, angle: 0 }
       ],
       controlPoints: [
         { x: 850,  z: 520 },
@@ -1088,7 +1084,7 @@
       ],
       shortcuts: [
         {
-          halfWidth: 140,
+          halfWidth: 150,
           color: 0x0ea5e9,
           hasBoost: true,
           points: [
@@ -1099,16 +1095,13 @@
         }
       ],
       tunnels: [
-        { x: 6450, z: 2400, angle: Math.PI / 2, length: 580 },
-        { x: 520,  z: 2400, angle: Math.PI / 2, length: 580 }
-      ],
-      ramps: [
-        { x: 3800, z: 520, angle: 0 },
-        { x: 3500, z: 2450, angle: Math.PI }
+        { x: 6450, z: 2400, angle: Math.PI / 2, length: 600 },
+        { x: 520,  z: 2400, angle: Math.PI / 2, length: 600 }
       ],
       boosts: [
         { x: 4850, z: 520, angle: 0 },
-        { x: 1800, z: 4300, angle: Math.PI }
+        { x: 1800, z: 4300, angle: Math.PI },
+        { x: 3500, z: 2450, angle: Math.PI }
       ],
       boxes: [
         { x: 2700, z: 520 },
@@ -1124,9 +1117,11 @@
       icon: "🏁",
       name: "Autódromo Grand Prix",
       shortName: "Autódromo",
-      desc: "Super-circuito F1 con recta principal gigantesca, chicanes y rampas turbo.",
-      roadHalf: 260,
-      skyColor: 0x0ea5e9,
+      desc: "Super-circuito F1 con recta principal gigantesca, tribunas y chicanes.",
+      roadHalf: 280,
+      skyTop: 0x0284c7,
+      skyHorizon: 0xbae6fd,
+      sunColor: 0xfef08a,
       fogColor: 0x7dd3fc,
       groundColor: 0x22c55e,
       groundAccent: 0x16a34a,
@@ -1138,10 +1133,10 @@
       checkpointZ: 2850,
       finishMaxZ: 1050,
       startGrid: [
-        { x: 2150, z: 430, angle: 0 },
-        { x: 2150, z: 610, angle: 0 },
-        { x: 1950, z: 430, angle: 0 },
-        { x: 1950, z: 610, angle: 0 }
+        { x: 2150, z: 420, angle: 0 },
+        { x: 2150, z: 620, angle: 0 },
+        { x: 1940, z: 420, angle: 0 },
+        { x: 1940, z: 620, angle: 0 }
       ],
       controlPoints: [
         { x: 850,  z: 520 },
@@ -1161,7 +1156,7 @@
       ],
       shortcuts: [
         {
-          halfWidth: 145,
+          halfWidth: 155,
           color: 0x3b82f6,
           hasBoost: true,
           points: [
@@ -1172,15 +1167,12 @@
         }
       ],
       tunnels: [
-        { x: 520, z: 1750, angle: Math.PI / 2, length: 540 }
-      ],
-      ramps: [
-        { x: 3850, z: 520, angle: 0 },
-        { x: 4500, z: 4350, angle: Math.PI }
+        { x: 520, z: 1750, angle: Math.PI / 2, length: 560 }
       ],
       boosts: [
         { x: 4950, z: 520, angle: 0 },
-        { x: 1450, z: 4250, angle: Math.PI }
+        { x: 1450, z: 4250, angle: Math.PI },
+        { x: 4500, z: 4350, angle: Math.PI }
       ],
       boxes: [
         { x: 2750, z: 520 },
@@ -1193,20 +1185,51 @@
     }
   ];
 
-  // Suavizar cada pista y sus atajos con Catmull-Rom de alta densidad (340 segmentos)
+  // Expandir el tamaño de todas las pistas (+32% más grandes) y suavizar con Catmull-Rom
+  const WORLD_SCALE = 1.32;
   MAPS.forEach(m => {
-    const vectors = m.controlPoints.map(p => new THREE.Vector3(p.x, 0, p.z));
+    m.roadHalf = Math.round(m.roadHalf * 1.12);
+    m.finishLine.x *= WORLD_SCALE;
+    m.finishLine.z *= WORLD_SCALE;
+    m.checkpointZ *= WORLD_SCALE;
+    m.finishMaxZ *= WORLD_SCALE;
+
+    m.startGrid.forEach(s => {
+      s.x *= WORLD_SCALE;
+      s.z *= WORLD_SCALE;
+    });
+
+    const vectors = m.controlPoints.map(p => new THREE.Vector3(p.x * WORLD_SCALE, 0, p.z * WORLD_SCALE));
     const curve = new THREE.CatmullRomCurve3(vectors, true, "catmullrom", 0.35);
-    const sampled = curve.getSpacedPoints(340);
+    const sampled = curve.getSpacedPoints(380);
     m.points = sampled.map(v => ({ x: v.x, z: v.z }));
 
     if (m.shortcuts) {
       m.shortcuts.forEach(sc => {
-        const scVecs = sc.points.map(p => new THREE.Vector3(p.x, 0, p.z));
+        sc.halfWidth = Math.round(sc.halfWidth * 1.12);
+        const scVecs = sc.points.map(p => new THREE.Vector3(p.x * WORLD_SCALE, 0, p.z * WORLD_SCALE));
         const scCurve = new THREE.CatmullRomCurve3(scVecs, false, "catmullrom", 0.3);
-        sc.sampledPoints = scCurve.getSpacedPoints(45).map(v => ({ x: v.x, z: v.z }));
+        sc.sampledPoints = scCurve.getSpacedPoints(50).map(v => ({ x: v.x, z: v.z }));
       });
     }
+
+    if (m.tunnels) {
+      m.tunnels.forEach(t => {
+        t.x *= WORLD_SCALE;
+        t.z *= WORLD_SCALE;
+        t.length *= WORLD_SCALE;
+      });
+    }
+
+    m.boosts.forEach(b => {
+      b.x *= WORLD_SCALE;
+      b.z *= WORLD_SCALE;
+    });
+
+    m.boxes.forEach(bx => {
+      bx.x *= WORLD_SCALE;
+      bx.z *= WORLD_SCALE;
+    });
   });
 
   const params = new URLSearchParams(window.location.search);
@@ -1557,7 +1580,7 @@
   }
 
   // =========================================================================
-  // MODO 2: TELEVISIÓN (MOTOR 3D DELUXE + TEXTURAS DETALLADAS + DECORACIÓN RICA)
+  // MODO 2: TELEVISIÓN (MOTOR 3D DELUXE + AMBIENTES RICOS + SIN Z-FIGHTING)
   // =========================================================================
   else {
     document.getElementById("tvView").style.display = "block";
@@ -1587,13 +1610,29 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMappingExposure = 1.08;
 
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
     // =========================================================================
-    // GENERADORES DE TEXTURAS PROCEDURALES HD (NO BÁSICAS)
+    // TEXTURAS PROCEDURALES HD (ASFALTO, TERRENO, CIELO DEGRADADO, EDIFICIOS)
     // =========================================================================
+    function makeSkyGradientTexture(topHex, horizonHex) {
+      const c = document.createElement("canvas");
+      c.width = 64; c.height = 512;
+      const ctx = c.getContext("2d");
+      const topCol = new THREE.Color(topHex);
+      const horCol = new THREE.Color(horizonHex);
+      const grad = ctx.createLinearGradient(0, 0, 0, 512);
+      grad.addColorStop(0.0, `#${topCol.getHexString()}`);
+      grad.addColorStop(0.48, `#${horCol.getHexString()}`);
+      grad.addColorStop(1.0, `#${horCol.getHexString()}`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 64, 512);
+      const tex = new THREE.CanvasTexture(c);
+      return tex;
+    }
+
     function makeDetailedAsphaltTexture(baseHex, mapId) {
       const c = document.createElement("canvas");
       c.width = 512; c.height = 512;
@@ -1602,33 +1641,32 @@
       ctx.fillStyle = `#${baseColor.getHexString()}`;
       ctx.fillRect(0, 0, 512, 512);
 
-      // Ruido mineral y micro-grava realista
-      for (let i = 0; i < 22000; i++) {
+      // Granulado mineral y textura de rodadura
+      for (let i = 0; i < 20000; i++) {
         const x = Math.random() * 512;
         const y = Math.random() * 512;
         const r = Math.random();
-        ctx.fillStyle = r > 0.65 ? "rgba(255,255,255,0.07)" : (r > 0.25 ? "rgba(0,0,0,0.16)" : "rgba(148,163,184,0.08)");
+        ctx.fillStyle = r > 0.65 ? "rgba(255,255,255,0.06)" : (r > 0.25 ? "rgba(0,0,0,0.16)" : "rgba(148,163,184,0.07)");
         ctx.fillRect(x, y, 2, 2);
       }
 
-      // Huellas oscuras de neumáticos en los carriles de trazada
-      const gradLeft = ctx.createLinearGradient(90, 0, 190, 0);
+      // Huellas de neumáticos en ambos carriles
+      const gradLeft = ctx.createLinearGradient(85, 0, 195, 0);
       gradLeft.addColorStop(0, "rgba(0,0,0,0)");
       gradLeft.addColorStop(0.5, "rgba(0,0,0,0.22)");
       gradLeft.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = gradLeft;
-      ctx.fillRect(90, 0, 100, 512);
+      ctx.fillRect(85, 0, 110, 512);
 
-      const gradRight = ctx.createLinearGradient(322, 0, 422, 0);
+      const gradRight = ctx.createLinearGradient(317, 0, 427, 0);
       gradRight.addColorStop(0, "rgba(0,0,0,0)");
       gradRight.addColorStop(0.5, "rgba(0,0,0,0.22)");
       gradRight.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = gradRight;
-      ctx.fillRect(322, 0, 100, 512);
+      ctx.fillRect(317, 0, 110, 512);
 
-      // Si es hielo o templo, agregar vetas o juntas de piedra
       if (mapId === "glacier") {
-        ctx.strokeStyle = "rgba(186,230,253,0.25)";
+        ctx.strokeStyle = "rgba(186,230,253,0.26)";
         ctx.lineWidth = 2;
         for (let k = 0; k < 14; k++) {
           ctx.beginPath();
@@ -1644,16 +1682,12 @@
         }
       }
 
-      // Bordes exteriores dobles (blanco + rojo/amarillo tenue)
-      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      // Líneas laterales blancas
+      ctx.fillStyle = "rgba(255,255,255,0.9)";
       ctx.fillRect(14, 0, 11, 512);
       ctx.fillRect(487, 0, 11, 512);
 
-      ctx.fillStyle = "rgba(255,255,255,0.25)";
-      ctx.fillRect(32, 0, 4, 512);
-      ctx.fillRect(476, 0, 4, 512);
-
-      // Doble línea central discontinua estilo circuito GP
+      // Doble línea central discontinua
       ctx.fillStyle = mapId === "glacier" ? "rgba(56,189,248,0.9)" : "rgba(250,204,21,0.9)";
       for (let y = 0; y < 512; y += 64) {
         ctx.fillRect(245, y + 6, 7, 38);
@@ -1676,15 +1710,14 @@
       ctx.fillStyle = `#${col1.getHexString()}`;
       ctx.fillRect(0, 0, 512, 512);
 
-      // Manchas orgánicas y variación de tono
       ctx.fillStyle = `#${col2.getHexString()}`;
-      for (let i = 0; i < 650; i++) {
+      for (let i = 0; i < 720; i++) {
         ctx.globalAlpha = 0.14 + Math.random() * 0.14;
         ctx.beginPath();
         ctx.ellipse(
           Math.random() * 512,
           Math.random() * 512,
-          8 + Math.random() * 26,
+          8 + Math.random() * 28,
           5 + Math.random() * 18,
           Math.random() * Math.PI,
           0,
@@ -1693,13 +1726,11 @@
         ctx.fill();
       }
 
-      // Detalles específicos del bioma
       if (mapId === "volcano") {
-        // Grietas de lava brillante en el suelo volcánico
         ctx.globalAlpha = 0.85;
         ctx.strokeStyle = "#f97316";
         ctx.lineWidth = 3.5;
-        for (let g = 0; g < 16; g++) {
+        for (let g = 0; g < 18; g++) {
           ctx.beginPath();
           let gx = Math.random() * 512;
           let gy = Math.random() * 512;
@@ -1712,7 +1743,6 @@
           ctx.stroke();
         }
       } else if (mapId === "city") {
-        // Cuadrícula de aceras y manzanas urbanas
         ctx.globalAlpha = 0.35;
         ctx.strokeStyle = "#94a3b8";
         ctx.lineWidth = 4;
@@ -1723,14 +1753,12 @@
           ctx.strokeRect(p + 6, 390, 116, 116);
         }
       } else if (mapId === "forest" || mapId === "speedway") {
-        // Briznas de césped y flores pequeñas
-        ctx.globalAlpha = 0.45;
-        for (let b = 0; b < 900; b++) {
-          ctx.fillStyle = b % 15 === 0 ? "#fde047" : "#4ade80";
+        ctx.globalAlpha = 0.5;
+        for (let b = 0; b < 1100; b++) {
+          ctx.fillStyle = b % 14 === 0 ? "#fde047" : (b % 9 === 0 ? "#f43f5e" : "#4ade80");
           ctx.fillRect(Math.random() * 512, Math.random() * 512, 3, 5);
         }
       } else if (mapId === "tropical" || mapId === "canyon") {
-        // Ondas de arena / dunas
         ctx.globalAlpha = 0.22;
         ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 2;
@@ -1747,7 +1775,7 @@
       const tex = new THREE.CanvasTexture(c);
       tex.wrapS = THREE.RepeatWrapping;
       tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(44, 44);
+      tex.repeat.set(56, 56);
       tex.anisotropy = maxAniso;
       return tex;
     }
@@ -1820,46 +1848,6 @@
       return tex;
     }
 
-    function makeRampTexture() {
-      const c = document.createElement("canvas");
-      c.width = 256; c.height = 256;
-      const ctx = c.getContext("2d");
-      ctx.fillStyle = "#ea580c";
-      ctx.fillRect(0, 0, 256, 256);
-
-      // Franjas diagonales de precaución y flechas de salto
-      ctx.fillStyle = "#facc15";
-      for (let i = -256; i < 512; i += 48) {
-        ctx.beginPath();
-        ctx.moveTo(i, 0);
-        ctx.lineTo(i + 24, 0);
-        ctx.lineTo(i + 280, 256);
-        ctx.lineTo(i + 256, 256);
-        ctx.closePath();
-        ctx.fill();
-      }
-      ctx.fillStyle = "#111827";
-      ctx.fillRect(46, 20, 164, 216);
-
-      ctx.fillStyle = "#38bdf8";
-      for (let r = 0; r < 2; r++) {
-        const y0 = 36 + r * 95;
-        ctx.beginPath();
-        ctx.moveTo(128, y0);
-        ctx.lineTo(196, y0 + 56);
-        ctx.lineTo(162, y0 + 56);
-        ctx.lineTo(162, y0 + 84);
-        ctx.lineTo(94, y0 + 84);
-        ctx.lineTo(94, y0 + 56);
-        ctx.lineTo(60, y0 + 56);
-        ctx.closePath();
-        ctx.fill();
-      }
-      const tex = new THREE.CanvasTexture(c);
-      tex.anisotropy = maxAniso;
-      return tex;
-    }
-
     function makeShortcutTexture(hexColor) {
       const c = document.createElement("canvas");
       c.width = 256; c.height = 256;
@@ -1913,25 +1901,24 @@
     const checkerTex = makeCheckerTexture();
     const itemBoxTex = makeItemBoxTexture();
     const boostPadTex = makeBoostPadTexture();
-    const rampTex = makeRampTexture();
     const buildingTex = makeBuildingTexture();
 
     const scene = new THREE.Scene();
     const worldGroup = new THREE.Group();
     scene.add(worldGroup);
 
-    // Iluminación HD con sombras dinámicas
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x334155, 0.88);
+    // Iluminación HD con sombras dinámicas ampliadas
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x334155, 0.9);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.1);
-    sunLight.position.set(3200, 4200, 2200);
+    const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.12);
+    sunLight.position.set(4200, 5600, 3000);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.width = 2048;
     sunLight.shadow.mapSize.height = 2048;
     sunLight.shadow.camera.near = 500;
-    sunLight.shadow.camera.far = 11000;
-    const dCam = 4800;
+    sunLight.shadow.camera.far = 14500;
+    const dCam = 6400;
     sunLight.shadow.camera.left = -dCam;
     sunLight.shadow.camera.right = dCam;
     sunLight.shadow.camera.top = dCam;
@@ -2069,13 +2056,18 @@
       return group;
     }
 
-    // Construir Caminos de Atajo
+    // Construir Caminos de Atajo (sin z-fighting)
     function buildShortcuts3D(m) {
       if (!m.shortcuts) return;
       m.shortcuts.forEach(sc => {
         const pts = sc.sampledPoints;
         const scTex = makeShortcutTexture(sc.color || 0xd97706);
-        const scMat = new THREE.MeshStandardMaterial({ map: scTex, roughness: 0.55 });
+        const scMat = new THREE.MeshStandardMaterial({
+          map: scTex,
+          roughness: 0.55,
+          polygonOffset: true,
+          polygonOffsetFactor: -1
+        });
         const postMat = new THREE.MeshStandardMaterial({ color: 0xfacc15 });
         const w = sc.halfWidth * 2;
 
@@ -2087,17 +2079,18 @@
           const len = Math.hypot(dx, dz);
           const angle = Math.atan2(dx, dz);
 
-          const seg = new THREE.Mesh(new THREE.BoxGeometry(w, 2.4, len + 12), scMat);
-          seg.position.set((a.x + b.x) / 2, 1.2, (a.z + b.z) / 2);
-          seg.rotation.y = angle;
+          const seg = new THREE.Mesh(new THREE.PlaneGeometry(w, len + 16), scMat);
+          seg.rotation.x = -Math.PI / 2;
+          seg.rotation.z = -angle;
+          seg.position.set((a.x + b.x) / 2, 1.85, (a.z + b.z) / 2);
           seg.receiveShadow = true;
           worldGroup.add(seg);
 
           if (i % 6 === 0) {
-            const beacon = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 42, 8), postMat);
-            beacon.position.set(a.x, 21, a.z);
-            const orb = new THREE.Mesh(new THREE.SphereGeometry(10, 10, 10), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
-            orb.position.set(a.x, 45, a.z);
+            const beacon = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 46, 8), postMat);
+            beacon.position.set(a.x, 23, a.z);
+            const orb = new THREE.Mesh(new THREE.SphereGeometry(11, 10, 10), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+            orb.position.set(a.x, 49, a.z);
             worldGroup.add(beacon, orb);
           }
         }
@@ -2107,7 +2100,7 @@
     // Construir Túneles 3D sobre la pista
     function buildTunnels3D(m) {
       if (!m.tunnels) return;
-      const tunnelRadius = m.roadHalf + 22;
+      const tunnelRadius = m.roadHalf + 26;
 
       m.tunnels.forEach(t => {
         const tGroup = new THREE.Group();
@@ -2129,7 +2122,7 @@
 
         [-t.length / 2, t.length / 2].forEach(offsetZ => {
           const portal = new THREE.Mesh(
-            new THREE.TorusGeometry(tunnelRadius, 15, 12, 32, Math.PI),
+            new THREE.TorusGeometry(tunnelRadius, 16, 12, 32, Math.PI),
             trimMat
           );
           portal.position.z = offsetZ;
@@ -2142,81 +2135,85 @@
       });
     }
 
-    // Construir Rampas Simples 3D de Salto Aéreo
-    function buildRamps3D(m) {
-      if (!m.ramps) return;
-      const rampMat = new THREE.MeshStandardMaterial({ map: rampTex, roughness: 0.35 });
-      const railMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.3, metalness: 0.5 });
-
-      m.ramps.forEach(r => {
-        const rGroup = new THREE.Group();
-
-        // Cuña inclinada para saltar
-        const rampMesh = new THREE.Mesh(new THREE.BoxGeometry(220, 28, 165), rampMat);
-        rampMesh.rotation.x = -0.25;
-        rampMesh.position.set(0, 12, 0);
-        rampMesh.castShadow = true;
-        rampMesh.receiveShadow = true;
-
-        // Barandas laterales bajas luminosas
-        const sideL = new THREE.Mesh(new THREE.BoxGeometry(10, 34, 165), railMat);
-        sideL.rotation.x = -0.25;
-        sideL.position.set(-106, 16, 0);
-        const sideR = sideL.clone();
-        sideR.position.x = 106;
-
-        rGroup.add(rampMesh, sideL, sideR);
-        rGroup.position.set(r.x, 0, r.z);
-        rGroup.rotation.y = Math.PI / 2 - r.angle;
-        worldGroup.add(rGroup);
-      });
-    }
-
-    // Ambientación 3D Enriquecida (Gradas, Globos, Farolas, Vallas y Biomas Detallados)
+    // =========================================================================
+    // AMBIENTACIÓN 3D MASIVA (MUCHOS ÁRBOLES, CASAS, ALDEAS, MONTAÑAS Y ZONAS)
+    // =========================================================================
     function addMapProps(m) {
       animatedProps = [];
 
-      // 1. Nubes volumétricas
+      // 1. Cúpula de cielo degradado + Sol/Luna luminosa
+      const skyGeo = new THREE.SphereGeometry(13500, 32, 20);
+      const skyMat = new THREE.MeshBasicMaterial({
+        map: makeSkyGradientTexture(m.skyTop, m.skyHorizon),
+        side: THREE.BackSide,
+        fog: false
+      });
+      const skyDome = new THREE.Mesh(skyGeo, skyMat);
+      skyDome.position.set(4500, 0, 2900);
+      worldGroup.add(skyDome);
+
+      const sunSphere = new THREE.Mesh(
+        new THREE.SphereGeometry(420, 20, 20),
+        new THREE.MeshBasicMaterial({ color: m.sunColor, fog: false })
+      );
+      sunSphere.position.set(9200, 4800, -1800);
+      worldGroup.add(sunSphere);
+
+      // 2. Anillo de montañas / islas lejanas alrededor del horizonte para cerrar el mundo
+      const rimColor = m.id === "volcano" ? 0x1c1917 : (m.id === "glacier" ? 0xe2e8f0 : (m.id === "canyon" ? 0x9a3412 : 0x166534));
+      const rimMat = new THREE.MeshStandardMaterial({ color: rimColor, roughness: 0.9 });
+      for (let r = 0; r < 28; r++) {
+        const ang = (r / 28) * Math.PI * 2;
+        const dist = 7600 + (r % 3) * 650;
+        const mx = 4500 + Math.cos(ang) * dist;
+        const mz = 2900 + Math.sin(ang) * dist;
+        const mh = 680 + (r % 4) * 320;
+        const mr = 750 + (r % 3) * 280;
+        const mountain = new THREE.Mesh(new THREE.ConeGeometry(mr, mh, 7), rimMat);
+        mountain.position.set(mx, mh / 2 - 20, mz);
+        worldGroup.add(mountain);
+      }
+
+      // 3. Nubes volumétricas y globos aerostáticos
       const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 });
-      for (let c = 0; c < 18; c++) {
+      for (let c = 0; c < 26; c++) {
         const cloud = new THREE.Group();
-        const p1 = new THREE.Mesh(new THREE.SphereGeometry(145, 12, 12), cloudMat);
-        const p2 = new THREE.Mesh(new THREE.SphereGeometry(110, 12, 12), cloudMat);
-        p2.position.set(115, -15, 20);
-        const p3 = new THREE.Mesh(new THREE.SphereGeometry(98, 12, 12), cloudMat);
-        p3.position.set(-108, -20, -15);
+        const p1 = new THREE.Mesh(new THREE.SphereGeometry(180, 12, 12), cloudMat);
+        const p2 = new THREE.Mesh(new THREE.SphereGeometry(135, 12, 12), cloudMat);
+        p2.position.set(140, -18, 25);
+        const p3 = new THREE.Mesh(new THREE.SphereGeometry(120, 12, 12), cloudMat);
+        p3.position.set(-130, -22, -20);
         cloud.add(p1, p2, p3);
-        cloud.position.set(((c * 887) % 8500) - 800, 980 + (c % 3) * 140, ((c * 1123) % 6200) - 800);
+        cloud.position.set(((c * 1153) % 12000) - 1200, 1250 + (c % 3) * 180, ((c * 1427) % 9000) - 1200);
         worldGroup.add(cloud);
       }
 
-      // 2. Globos aerostáticos coloridos flotando sobre el circuito
       const balloonColors = [0xef4444, 0x3b82f6, 0xfacc15, 0x10b981, 0xa855f7];
-      for (let b = 0; b < 6; b++) {
+      for (let b = 0; b < 8; b++) {
         const bGroup = new THREE.Group();
         const dome = new THREE.Mesh(
-          new THREE.SphereGeometry(95, 18, 18),
+          new THREE.SphereGeometry(115, 18, 18),
           new THREE.MeshStandardMaterial({ color: balloonColors[b % balloonColors.length], roughness: 0.4 })
         );
         dome.scale.set(1, 1.25, 1);
         const basket = new THREE.Mesh(
-          new THREE.BoxGeometry(36, 28, 36),
+          new THREE.BoxGeometry(42, 32, 42),
           new THREE.MeshStandardMaterial({ color: 0x78350f })
         );
-        basket.position.y = -135;
+        basket.position.y = -155;
         bGroup.add(dome, basket);
-        const baseY = 580 + (b % 3) * 110;
-        bGroup.position.set(900 + b * 1050, baseY, 700 + (b % 2) * 2800);
+        const baseY = 720 + (b % 3) * 130;
+        bGroup.position.set(1100 + b * 1150, baseY, 900 + (b % 2) * 3600);
         worldGroup.add(bGroup);
         animatedProps.push({ mesh: bGroup, baseY, phase: b * 1.3 });
       }
 
-      // 3. Decoración pegada al borde de la pista (Farolas, Vallas publicitarias y Gradas)
+      // 4. Decoración de borde de pista (Gradas, Vallas GP y Farolas)
       const poleMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.6 });
       const lampBulbMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
       const bannerColors = [0xdc2626, 0x2563eb, 0xf59e0b, 0x16a34a];
 
-      for (let idx = 0; idx < m.points.length; idx += 14) {
+      for (let idx = 0; idx < m.points.length; idx += 13) {
         const p1 = m.points[idx];
         const p2 = m.points[(idx + 1) % m.points.length];
         const dx = p2.x - p1.x;
@@ -2225,223 +2222,321 @@
         const nx = Math.cos(angle);
         const nz = -Math.sin(angle);
 
-        const side = (idx / 14) % 2 === 0 ? 1 : -1;
-        const distOut = m.roadHalf + 55;
+        const side = (idx / 13) % 2 === 0 ? 1 : -1;
+        const distOut = m.roadHalf + 68;
         const px = p1.x + nx * distOut * side;
         const pz = p1.z + nz * distOut * side;
 
         const check = getClosestTrackInfo(px, pz, m.points);
-        if (check.dist < m.roadHalf + 35) continue;
+        if (check.dist < m.roadHalf + 45) continue;
 
-        if ((idx / 14) % 3 === 0) {
-          // Grada con espectadores coloridos
+        if ((idx / 13) % 3 === 0) {
           const stand = new THREE.Group();
-          const deck = new THREE.Mesh(new THREE.BoxGeometry(210, 68, 85), new THREE.MeshStandardMaterial({ color: 0x334155 }));
-          deck.position.y = 34;
+          const deck = new THREE.Mesh(new THREE.BoxGeometry(240, 76, 95), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+          deck.position.y = 38;
           deck.castShadow = true;
-          const roof = new THREE.Mesh(new THREE.BoxGeometry(225, 12, 95), new THREE.MeshStandardMaterial({ color: bannerColors[idx % bannerColors.length] }));
-          roof.position.y = 95;
+          const roof = new THREE.Mesh(new THREE.BoxGeometry(255, 14, 108), new THREE.MeshStandardMaterial({ color: bannerColors[idx % bannerColors.length] }));
+          roof.position.y = 104;
           stand.add(deck, roof);
 
-          for (let s = -75; s <= 75; s += 30) {
+          for (let s = -85; s <= 85; s += 28) {
             const fan = new THREE.Mesh(
-              new THREE.SphereGeometry(11, 8, 8),
+              new THREE.SphereGeometry(12, 8, 8),
               new THREE.MeshStandardMaterial({ color: bannerColors[(Math.abs(s) + idx) % bannerColors.length] })
             );
-            fan.position.set(s, 76, 0);
+            fan.position.set(s, 84, 0);
             stand.add(fan);
           }
           stand.position.set(px, 0, pz);
           stand.rotation.y = angle + (side > 0 ? -Math.PI / 2 : Math.PI / 2);
           worldGroup.add(stand);
-        } else if ((idx / 14) % 3 === 1) {
-          // Valla publicitaria GP
+        } else if ((idx / 13) % 3 === 1) {
           const board = new THREE.Mesh(
-            new THREE.BoxGeometry(150, 34, 10),
+            new THREE.BoxGeometry(175, 38, 12),
             new THREE.MeshStandardMaterial({ color: bannerColors[idx % bannerColors.length], roughness: 0.4 })
           );
-          board.position.set(px, 18, pz);
+          board.position.set(px, 20, pz);
           board.rotation.y = angle + Math.PI / 2;
           board.castShadow = true;
           worldGroup.add(board);
         } else {
-          // Farola de pista
-          const pole = new THREE.Mesh(new THREE.CylinderGeometry(5, 7, 130, 8), poleMat);
-          pole.position.set(px, 65, pz);
+          const pole = new THREE.Mesh(new THREE.CylinderGeometry(6, 8, 145, 8), poleMat);
+          pole.position.set(px, 72, pz);
           pole.castShadow = true;
-          const bulb = new THREE.Mesh(new THREE.SphereGeometry(12, 10, 10), lampBulbMat);
-          bulb.position.set(px, 132, pz);
+          const bulb = new THREE.Mesh(new THREE.SphereGeometry(14, 10, 10), lampBulbMat);
+          bulb.position.set(px, 148, pz);
           worldGroup.add(pole, bulb);
         }
       }
 
-      // 4. Decoración temática abundante por todo el mapa (260 elementos)
-      for (let i = 0; i < 260; i++) {
-        const px = ((i * 733) % 8400) - 800;
-        const pz = ((i * 947) % 6000) - 800;
+      // 5. POBLACIÓN MASIVA DE ÁRBOLES, CASAS Y ESTRUCTURAS TEMÁTICAS (520 ELEMENTOS)
+      for (let i = 0; i < 520; i++) {
+        const px = ((i * 977) % 11600) - 1100;
+        const pz = ((i * 1231) % 8600) - 1100;
         const info = getClosestTrackInfo(px, pz, m.points);
-        if (info.dist < m.roadHalf + 195) continue;
+        if (info.dist < m.roadHalf + 185) continue;
+
+        let tooCloseToShortcut = false;
+        if (m.shortcuts) {
+          for (const sc of m.shortcuts) {
+            if (getClosestTrackInfo(px, pz, sc.sampledPoints).dist < sc.halfWidth + 140) {
+              tooCloseToShortcut = true;
+              break;
+            }
+          }
+        }
+        if (tooCloseToShortcut) continue;
 
         if (m.id === "tropical") {
-          if (i % 6 === 0) {
-            const cabin = new THREE.Mesh(new THREE.BoxGeometry(110, 78, 110), new THREE.MeshStandardMaterial({ color: 0x92400e }));
-            cabin.position.set(px, 39, pz);
-            cabin.castShadow = true;
-            const roof = new THREE.Mesh(new THREE.ConeGeometry(96, 62, 6), new THREE.MeshStandardMaterial({ color: 0xd97706 }));
-            roof.position.set(px, 108, pz);
+          if (i % 5 === 0) {
+            // Cabaña Tiki con techo de paja y porche
+            const house = new THREE.Group();
+            const walls = new THREE.Mesh(new THREE.BoxGeometry(135, 88, 125), new THREE.MeshStandardMaterial({ color: 0xb45309 }));
+            walls.position.y = 44;
+            walls.castShadow = true;
+            const roof = new THREE.Mesh(new THREE.ConeGeometry(118, 72, 6), new THREE.MeshStandardMaterial({ color: 0xeab308 }));
+            roof.position.y = 122;
             roof.castShadow = true;
-            worldGroup.add(cabin, roof);
-          } else if (i % 6 === 1) {
-            // Roca costera
-            const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(55, 0), new THREE.MeshStandardMaterial({ color: 0x78716c, roughness: 0.9 }));
-            rock.position.set(px, 28, pz);
-            rock.castShadow = true;
-            worldGroup.add(rock);
+            const door = new THREE.Mesh(new THREE.BoxGeometry(32, 52, 8), new THREE.MeshStandardMaterial({ color: 0x451a03 }));
+            door.position.set(0, 26, 63);
+            house.add(walls, roof, door);
+            house.position.set(px, 0, pz);
+            house.rotation.y = (i % 4) * (Math.PI / 2);
+            worldGroup.add(house);
+          } else if (i % 5 === 1) {
+            // Arbusto tropical florido + roca
+            const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(58, 1), new THREE.MeshStandardMaterial({ color: 0x16a34a }));
+            bush.position.set(px, 32, pz);
+            bush.castShadow = true;
+            const flower = new THREE.Mesh(new THREE.SphereGeometry(16, 8, 8), new THREE.MeshStandardMaterial({ color: 0xf43f5e }));
+            flower.position.set(px + 22, 58, pz + 12);
+            worldGroup.add(bush, flower);
           } else {
-            // Palmera detallada con cocos
-            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(9, 17, 175, 10), new THREE.MeshStandardMaterial({ color: 0x78350f }));
-            trunk.position.set(px, 87, pz);
+            // Palmera tropical alta con doble copa y cocos
+            const h = 185 + (i % 3) * 45;
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(10, 19, h, 10), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+            trunk.position.set(px, h / 2, pz);
             trunk.castShadow = true;
-            const crown1 = new THREE.Mesh(new THREE.ConeGeometry(88, 46, 8), new THREE.MeshStandardMaterial({ color: 0x16a34a }));
-            crown1.position.set(px, 175, pz);
-            const crown2 = new THREE.Mesh(new THREE.ConeGeometry(65, 38, 8), new THREE.MeshStandardMaterial({ color: 0x22c55e }));
-            crown2.position.set(px, 196, pz);
-            const coco = new THREE.Mesh(new THREE.SphereGeometry(11, 8, 8), new THREE.MeshStandardMaterial({ color: 0x451a03 }));
-            coco.position.set(px + 12, 158, pz);
+            const crown1 = new THREE.Mesh(new THREE.ConeGeometry(98, 52, 8), new THREE.MeshStandardMaterial({ color: 0x15803d }));
+            crown1.position.set(px, h, pz);
+            const crown2 = new THREE.Mesh(new THREE.ConeGeometry(72, 42, 8), new THREE.MeshStandardMaterial({ color: 0x22c55e }));
+            crown2.position.set(px, h + 24, pz);
+            const coco = new THREE.Mesh(new THREE.SphereGeometry(12, 8, 8), new THREE.MeshStandardMaterial({ color: 0x451a03 }));
+            coco.position.set(px + 14, h - 18, pz);
             worldGroup.add(trunk, crown1, crown2, coco);
           }
         } else if (m.id === "canyon") {
-          if (i % 3 === 0) {
-            const w = 180 + (i % 4) * 65;
-            const h = 165 + (i % 3) * 85;
+          if (i % 4 === 0) {
+            // Casa del Viejo Oeste / Rancho de adobe
+            const adobe = new THREE.Group();
+            const body = new THREE.Mesh(new THREE.BoxGeometry(155, 92, 120), new THREE.MeshStandardMaterial({ color: 0xd97706 }));
+            body.position.y = 46;
+            body.castShadow = true;
+            const facade = new THREE.Mesh(new THREE.BoxGeometry(162, 122, 18), new THREE.MeshStandardMaterial({ color: 0x92400e }));
+            facade.position.set(0, 61, 56);
+            facade.castShadow = true;
+            adobe.add(body, facade);
+            adobe.position.set(px, 0, pz);
+            adobe.rotation.y = (i % 4) * (Math.PI / 2);
+            worldGroup.add(adobe);
+          } else if (i % 4 === 1) {
+            // Mesa rocosa gigante
+            const w = 210 + (i % 4) * 75;
+            const h = 195 + (i % 3) * 95;
             const mesa = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.68, w, h, 8), new THREE.MeshStandardMaterial({ color: 0xb45309 }));
             mesa.position.set(px, h / 2, pz);
             mesa.castShadow = true;
             worldGroup.add(mesa);
-          } else if (i % 3 === 1) {
-            const stem = new THREE.Mesh(new THREE.CylinderGeometry(14, 16, 130, 10), new THREE.MeshStandardMaterial({ color: 0x15803d }));
-            stem.position.set(px, 65, pz);
-            stem.castShadow = true;
-            const arm = new THREE.Mesh(new THREE.BoxGeometry(62, 18, 18), new THREE.MeshStandardMaterial({ color: 0x15803d }));
-            arm.position.set(px, 78, pz);
-            worldGroup.add(stem, arm);
           } else {
-            const boulder = new THREE.Mesh(new THREE.DodecahedronGeometry(65, 1), new THREE.MeshStandardMaterial({ color: 0x9a3412 }));
-            boulder.position.set(px, 34, pz);
-            boulder.castShadow = true;
-            worldGroup.add(boulder);
+            // Cactus saguaro con brazos
+            const stem = new THREE.Mesh(new THREE.CylinderGeometry(16, 18, 150, 10), new THREE.MeshStandardMaterial({ color: 0x15803d }));
+            stem.position.set(px, 75, pz);
+            stem.castShadow = true;
+            const arm = new THREE.Mesh(new THREE.BoxGeometry(72, 20, 20), new THREE.MeshStandardMaterial({ color: 0x15803d }));
+            arm.position.set(px, 92, pz);
+            worldGroup.add(stem, arm);
           }
         } else if (m.id === "forest") {
-          if (i % 6 === 0) {
-            const house = new THREE.Mesh(new THREE.BoxGeometry(125, 84, 108), new THREE.MeshStandardMaterial({ color: 0x78350f }));
-            house.position.set(px, 42, pz);
-            house.castShadow = true;
-            const roof = new THREE.Mesh(new THREE.ConeGeometry(98, 64, 4), new THREE.MeshStandardMaterial({ color: 0x991b1b }));
+          if (i % 5 === 0) {
+            // Cabaña de madera con techo a dos aguas y chimenea
+            const cabin = new THREE.Group();
+            const walls = new THREE.Mesh(new THREE.BoxGeometry(150, 96, 130), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+            walls.position.y = 48;
+            walls.castShadow = true;
+            const roof = new THREE.Mesh(new THREE.ConeGeometry(118, 76, 4), new THREE.MeshStandardMaterial({ color: 0x991b1b }));
             roof.rotation.y = Math.PI / 4;
-            roof.position.set(px, 112, pz);
-            worldGroup.add(house, roof);
-          } else if (i % 6 === 1) {
-            // Seta gigante de bosque mágico
-            const stalk = new THREE.Mesh(new THREE.CylinderGeometry(14, 18, 52, 10), new THREE.MeshStandardMaterial({ color: 0xfef3c7 }));
-            stalk.position.set(px, 26, pz);
-            const cap = new THREE.Mesh(new THREE.SphereGeometry(48, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xdc2626 }));
-            cap.position.set(px, 50, pz);
+            roof.position.y = 128;
+            roof.castShadow = true;
+            const chim = new THREE.Mesh(new THREE.BoxGeometry(24, 55, 24), new THREE.MeshStandardMaterial({ color: 0x57534e }));
+            chim.position.set(36, 135, 20);
+            cabin.add(walls, roof, chim);
+            cabin.position.set(px, 0, pz);
+            cabin.rotation.y = (i % 4) * (Math.PI / 2);
+            worldGroup.add(cabin);
+          } else if (i % 5 === 1) {
+            // Seta gigante roja con puntos blancos
+            const stalk = new THREE.Mesh(new THREE.CylinderGeometry(16, 22, 62, 10), new THREE.MeshStandardMaterial({ color: 0xfef3c7 }));
+            stalk.position.set(px, 31, pz);
+            const cap = new THREE.Mesh(new THREE.SphereGeometry(56, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xdc2626 }));
+            cap.position.set(px, 58, pz);
+            cap.castShadow = true;
             worldGroup.add(stalk, cap);
           } else {
-            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(12, 18, 78, 10), new THREE.MeshStandardMaterial({ color: 0x451a03 }));
-            trunk.position.set(px, 39, pz);
+            // Pino frondoso de 3 niveles (árboles muy abundantes)
+            const scaleTree = 0.9 + (i % 4) * 0.22;
+            const tree = new THREE.Group();
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(14, 20, 90, 10), new THREE.MeshStandardMaterial({ color: 0x451a03 }));
+            trunk.position.y = 45;
             trunk.castShadow = true;
-            const l1 = new THREE.Mesh(new THREE.ConeGeometry(82, 110, 10), new THREE.MeshStandardMaterial({ color: 0x14532d }));
-            l1.position.set(px, 112, pz);
-            const l2 = new THREE.Mesh(new THREE.ConeGeometry(60, 92, 10), new THREE.MeshStandardMaterial({ color: 0x166534 }));
-            l2.position.set(px, 166, pz);
-            worldGroup.add(trunk, l1, l2);
+            const l1 = new THREE.Mesh(new THREE.ConeGeometry(96, 125, 10), new THREE.MeshStandardMaterial({ color: 0x14532d }));
+            l1.position.y = 125;
+            l1.castShadow = true;
+            const l2 = new THREE.Mesh(new THREE.ConeGeometry(74, 105, 10), new THREE.MeshStandardMaterial({ color: 0x166534 }));
+            l2.position.y = 185;
+            const l3 = new THREE.Mesh(new THREE.ConeGeometry(50, 82, 10), new THREE.MeshStandardMaterial({ color: 0x15803d }));
+            l3.position.y = 238;
+            tree.add(trunk, l1, l2, l3);
+            tree.scale.set(scaleTree, scaleTree, scaleTree);
+            tree.position.set(px, 0, pz);
+            worldGroup.add(tree);
           }
         } else if (m.id === "glacier") {
           if (i % 4 === 0) {
-            const igloo = new THREE.Mesh(
-              new THREE.SphereGeometry(88, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2),
+            // Iglú ártico con túnel de entrada
+            const igloo = new THREE.Group();
+            const dome = new THREE.Mesh(
+              new THREE.SphereGeometry(102, 18, 14, 0, Math.PI * 2, 0, Math.PI / 2),
               new THREE.MeshStandardMaterial({ color: 0xffffff })
             );
+            dome.castShadow = true;
+            const entry = new THREE.Mesh(new THREE.BoxGeometry(54, 48, 65), new THREE.MeshStandardMaterial({ color: 0xe0f2fe }));
+            entry.position.set(0, 24, 92);
+            igloo.add(dome, entry);
             igloo.position.set(px, 0, pz);
-            igloo.castShadow = true;
+            igloo.rotation.y = (i % 4) * (Math.PI / 2);
             worldGroup.add(igloo);
           } else if (i % 4 === 1) {
-            // Cristal de hielo azul translúcido
+            // Cristal de hielo gigante
             const crystal = new THREE.Mesh(
-              new THREE.ConeGeometry(38, 155, 6),
-              new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.15, metalness: 0.4 })
+              new THREE.ConeGeometry(46, 195, 6),
+              new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.15, metalness: 0.45 })
             );
-            crystal.position.set(px, 77, pz);
+            crystal.position.set(px, 97, pz);
             crystal.castShadow = true;
             worldGroup.add(crystal);
           } else {
-            const snowPine = new THREE.Mesh(new THREE.ConeGeometry(70, 170, 10), new THREE.MeshStandardMaterial({ color: 0xe0f2fe }));
-            snowPine.position.set(px, 85, pz);
+            // Pino nevado ártico
+            const snowPine = new THREE.Mesh(new THREE.ConeGeometry(84, 210, 10), new THREE.MeshStandardMaterial({ color: 0xe0f2fe }));
+            snowPine.position.set(px, 105, pz);
             snowPine.castShadow = true;
             worldGroup.add(snowPine);
           }
         } else if (m.id === "volcano") {
-          if (i % 3 === 0) {
-            const h = 300 + (i % 3) * 95;
-            const volc = new THREE.Mesh(new THREE.ConeGeometry(190, h, 12), new THREE.MeshStandardMaterial({ color: 0x291d1b }));
+          if (i % 4 === 0) {
+            // Volcán en erupción con cráter de magma
+            const h = 340 + (i % 3) * 110;
+            const volc = new THREE.Mesh(new THREE.ConeGeometry(220, h, 12), new THREE.MeshStandardMaterial({ color: 0x291d1b }));
             volc.position.set(px, h / 2, pz);
             volc.castShadow = true;
-            const lava = new THREE.Mesh(new THREE.CylinderGeometry(44, 54, 18, 12), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+            const lava = new THREE.Mesh(new THREE.CylinderGeometry(52, 64, 20, 12), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
             lava.position.set(px, h - 5, pz);
             worldGroup.add(volc, lava);
+          } else if (i % 4 === 1) {
+            // Torre fortaleza de obsidiana con antorcha de lava
+            const tower = new THREE.Mesh(new THREE.BoxGeometry(115, 195, 115), new THREE.MeshStandardMaterial({ color: 0x1c1917 }));
+            tower.position.set(px, 97, pz);
+            tower.castShadow = true;
+            const brazier = new THREE.Mesh(new THREE.SphereGeometry(28, 10, 10), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+            brazier.position.set(px, 212, pz);
+            worldGroup.add(tower, brazier);
           } else {
-            const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(62, 0), new THREE.MeshStandardMaterial({ color: 0x44403c }));
-            rock.position.set(px, 36, pz);
+            const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(74, 0), new THREE.MeshStandardMaterial({ color: 0x44403c }));
+            rock.position.set(px, 42, pz);
             rock.castShadow = true;
             worldGroup.add(rock);
           }
         } else if (m.id === "temple") {
-          if (i % 3 === 0) {
-            const base = new THREE.Mesh(new THREE.BoxGeometry(215, 76, 215), new THREE.MeshStandardMaterial({ color: 0xa8a29e }));
-            base.position.set(px, 38, pz);
+          if (i % 4 === 0) {
+            // Pirámide escalonada maya con templo dorado superior
+            const pyr = new THREE.Group();
+            const base = new THREE.Mesh(new THREE.BoxGeometry(245, 86, 245), new THREE.MeshStandardMaterial({ color: 0xa8a29e }));
+            base.position.y = 43;
             base.castShadow = true;
-            const mid = new THREE.Mesh(new THREE.BoxGeometry(148, 70, 148), new THREE.MeshStandardMaterial({ color: 0x78716c }));
-            mid.position.set(px, 110, pz);
-            const top = new THREE.Mesh(new THREE.BoxGeometry(82, 56, 82), new THREE.MeshStandardMaterial({ color: 0xd97706 }));
-            top.position.set(px, 170, pz);
-            worldGroup.add(base, mid, top);
-          } else {
-            const col = new THREE.Mesh(new THREE.CylinderGeometry(20, 24, 150, 12), new THREE.MeshStandardMaterial({ color: 0xd6d3d1 }));
-            col.position.set(px, 75, pz);
+            const mid = new THREE.Mesh(new THREE.BoxGeometry(168, 78, 168), new THREE.MeshStandardMaterial({ color: 0x78716c }));
+            mid.position.y = 122;
+            const top = new THREE.Mesh(new THREE.BoxGeometry(92, 64, 92), new THREE.MeshStandardMaterial({ color: 0xd97706 }));
+            top.position.y = 190;
+            pyr.add(base, mid, top);
+            pyr.position.set(px, 0, pz);
+            worldGroup.add(pyr);
+          } else if (i % 4 === 1) {
+            // Columna antigua con pebetero encendido
+            const col = new THREE.Mesh(new THREE.CylinderGeometry(24, 28, 175, 12), new THREE.MeshStandardMaterial({ color: 0xd6d3d1 }));
+            col.position.set(px, 87, pz);
             col.castShadow = true;
-            const fire = new THREE.Mesh(new THREE.SphereGeometry(18, 10, 10), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
-            fire.position.set(px, 160, pz);
+            const fire = new THREE.Mesh(new THREE.SphereGeometry(22, 10, 10), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+            fire.position.set(px, 186, pz);
             worldGroup.add(col, fire);
+          } else {
+            // Árbol frondoso de selva antigua
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(16, 24, 130, 10), new THREE.MeshStandardMaterial({ color: 0x451a03 }));
+            trunk.position.set(px, 65, pz);
+            const canopy = new THREE.Mesh(new THREE.DodecahedronGeometry(95, 1), new THREE.MeshStandardMaterial({ color: 0x15803d }));
+            canopy.position.set(px, 155, pz);
+            canopy.castShadow = true;
+            worldGroup.add(trunk, canopy);
           }
         } else if (m.id === "city") {
-          const w = 148 + (i % 3) * 45;
-          const h = 250 + (i % 5) * 125;
-          const bldg = new THREE.Mesh(
-            new THREE.BoxGeometry(w, h, w),
-            new THREE.MeshStandardMaterial({ map: buildingTex, roughness: 0.35 })
-          );
-          bldg.position.set(px, h / 2, pz);
-          bldg.castShadow = true;
-          const roofTrim = new THREE.Mesh(
-            new THREE.BoxGeometry(w + 10, 16, w + 10),
-            new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0x38bdf8 : 0xfacc15 })
-          );
-          roofTrim.position.set(px, h - 18, pz);
-          worldGroup.add(bldg, roofTrim);
+          if (i % 4 === 0) {
+            // Árbol urbano en parque con jardinera
+            const planter = new THREE.Mesh(new THREE.BoxGeometry(75, 22, 75), new THREE.MeshStandardMaterial({ color: 0x94a3b8 }));
+            planter.position.set(px, 11, pz);
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(10, 12, 85, 8), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+            trunk.position.set(px, 55, pz);
+            const crown = new THREE.Mesh(new THREE.SphereGeometry(56, 12, 12), new THREE.MeshStandardMaterial({ color: 0x22c55e }));
+            crown.position.set(px, 112, pz);
+            worldGroup.add(planter, trunk, crown);
+          } else {
+            // Rascacielos iluminado de distintos tamaños
+            const w = 165 + (i % 3) * 55;
+            const h = 290 + (i % 5) * 145;
+            const bldg = new THREE.Mesh(
+              new THREE.BoxGeometry(w, h, w),
+              new THREE.MeshStandardMaterial({ map: buildingTex, roughness: 0.35 })
+            );
+            bldg.position.set(px, h / 2, pz);
+            bldg.castShadow = true;
+            const roofTrim = new THREE.Mesh(
+              new THREE.BoxGeometry(w + 12, 18, w + 12),
+              new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0x38bdf8 : 0xfacc15 })
+            );
+            roofTrim.position.set(px, h - 20, pz);
+            worldGroup.add(bldg, roofTrim);
+          }
         } else if (m.id === "speedway") {
-          const stand = new THREE.Mesh(
-            new THREE.BoxGeometry(195, 98, 108),
-            new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0xdc2626 : 0x2563eb })
-          );
-          stand.position.set(px, 49, pz);
-          stand.castShadow = true;
-          const canopy = new THREE.Mesh(
-            new THREE.BoxGeometry(205, 14, 122),
-            new THREE.MeshStandardMaterial({ color: 0xffffff })
-          );
-          canopy.position.set(px, 104, pz);
-          worldGroup.add(stand, canopy);
+          if (i % 3 === 0) {
+            // Tribuna de espectadores GP
+            const stand = new THREE.Mesh(
+              new THREE.BoxGeometry(225, 112, 120),
+              new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0xdc2626 : 0x2563eb })
+            );
+            stand.position.set(px, 56, pz);
+            stand.castShadow = true;
+            const canopy = new THREE.Mesh(
+              new THREE.BoxGeometry(235, 16, 134),
+              new THREE.MeshStandardMaterial({ color: 0xffffff })
+            );
+            canopy.position.set(px, 118, pz);
+            worldGroup.add(stand, canopy);
+          } else {
+            // Árbol ornamental del autódromo
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(12, 16, 85, 8), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+            trunk.position.set(px, 42, pz);
+            const crown = new THREE.Mesh(new THREE.SphereGeometry(68, 12, 12), new THREE.MeshStandardMaterial({ color: 0x16a34a }));
+            crown.position.set(px, 108, pz);
+            crown.castShadow = true;
+            worldGroup.add(trunk, crown);
+          }
         }
       }
     }
@@ -2451,36 +2546,71 @@
         worldGroup.remove(worldGroup.children[0]);
       }
 
-      scene.background = new THREE.Color(m.skyColor);
-      scene.fog = new THREE.Fog(m.fogColor, 1700, 6500);
+      scene.background = new THREE.Color(m.skyHorizon);
+      scene.fog = new THREE.Fog(m.fogColor, 2600, 9200);
 
+      // Terreno base en Y = 0
       const groundTex = makeRichGroundTexture(m.groundColor, m.groundAccent, m.id);
       const ground = new THREE.Mesh(
-        new THREE.PlaneGeometry(16500, 16500),
+        new THREE.PlaneGeometry(24000, 24000),
         new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.9 })
       );
       ground.rotation.x = -Math.PI / 2;
-      ground.position.set(3400, -1.5, 2200);
+      ground.position.set(4500, 0, 2900);
       ground.receiveShadow = true;
       worldGroup.add(ground);
 
       if (m.hasOcean) {
         const ocean = new THREE.Mesh(
-          new THREE.PlaneGeometry(24000, 24000),
+          new THREE.PlaneGeometry(32000, 32000),
           new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.22, metalness: 0.2 })
         );
         ocean.rotation.x = -Math.PI / 2;
-        ocean.position.set(3400, -2.5, 2200);
+        ocean.position.set(4500, -1.2, 2900);
         worldGroup.add(ocean);
       }
 
+      // Materiales con polygonOffset para eliminar 100% cualquier parpadeo visual (Z-fighting)
       const roadTex = makeDetailedAsphaltTexture(m.asphaltColor, m.id);
-      const roadMat = new THREE.MeshStandardMaterial({ map: roadTex, roughness: 0.72 });
-      const curbMatA = new THREE.MeshStandardMaterial({ color: m.curbA, roughness: 0.5 });
-      const curbMatB = new THREE.MeshStandardMaterial({ color: m.curbB, roughness: 0.5 });
-      const roadWidth = m.roadHalf * 2;
-      const curbWidth = roadWidth + 42;
+      const roadMat = new THREE.MeshStandardMaterial({
+        map: roadTex,
+        roughness: 0.72,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2
+      });
+      const curbMatA = new THREE.MeshStandardMaterial({
+        color: m.curbA,
+        roughness: 0.5,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1
+      });
+      const curbMatB = new THREE.MeshStandardMaterial({
+        color: m.curbB,
+        roughness: 0.5,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1
+      });
 
+      const roadWidth = m.roadHalf * 2;
+      const curbRadius = m.roadHalf + 24;
+
+      // Capa 1 (Y = 0.6): Bordillos exteriores (Pianos) suaves y continuos
+      for (let i = 0; i < m.points.length; i++) {
+        const a = m.points[i];
+        const curbDisk = new THREE.Mesh(
+          new THREE.CircleGeometry(curbRadius, 24),
+          i % 2 === 0 ? curbMatA : curbMatB
+        );
+        curbDisk.rotation.x = -Math.PI / 2;
+        curbDisk.position.set(a.x, 0.6, a.z);
+        curbDisk.receiveShadow = true;
+        worldGroup.add(curbDisk);
+      }
+
+      // Capa 2 (Y = 1.25): Calzada de asfalto plana sin solapamientos verticales
       for (let i = 0; i < m.points.length; i++) {
         const a = m.points[i];
         const b = m.points[(i + 1) % m.points.length];
@@ -2491,64 +2621,56 @@
         const midX = (a.x + b.x) / 2;
         const midZ = (a.z + b.z) / 2;
 
-        const curbDisk = new THREE.Mesh(
-          new THREE.CylinderGeometry(curbWidth / 2, curbWidth / 2, 1.4, 16),
-          i % 2 === 0 ? curbMatA : curbMatB
-        );
-        curbDisk.position.set(a.x, -0.3, a.z);
-        curbDisk.receiveShadow = true;
-        worldGroup.add(curbDisk);
-
-        const joint = new THREE.Mesh(
-          new THREE.CylinderGeometry(m.roadHalf, m.roadHalf, 1.8, 20),
-          roadMat
-        );
-        joint.position.set(a.x, 0.2, a.z);
+        const joint = new THREE.Mesh(new THREE.CircleGeometry(m.roadHalf, 24), roadMat);
+        joint.rotation.x = -Math.PI / 2;
+        joint.position.set(a.x, 1.25, a.z);
         joint.receiveShadow = true;
         worldGroup.add(joint);
 
-        const seg = new THREE.Mesh(new THREE.BoxGeometry(roadWidth, 1.8, len + 4), roadMat);
-        seg.position.set(midX, 0.2, midZ);
-        seg.rotation.y = angle;
+        const seg = new THREE.Mesh(new THREE.PlaneGeometry(roadWidth, len + 2), roadMat);
+        seg.rotation.x = -Math.PI / 2;
+        seg.rotation.z = -angle;
+        seg.position.set(midX, 1.25, midZ);
         seg.receiveShadow = true;
         worldGroup.add(seg);
       }
 
-      // Arco de Meta 3D con bandera a cuadros HD y focos superiores
+      // Arco de Meta 3D con bandera a cuadros HD (Y = 2.1)
       const archGroup = new THREE.Group();
       const pillarMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35 });
-      const pL = new THREE.Mesh(new THREE.BoxGeometry(28, 185, 28), pillarMat);
-      pL.position.set(0, 92, -m.roadHalf - 22);
+      const pL = new THREE.Mesh(new THREE.BoxGeometry(32, 210, 32), pillarMat);
+      pL.position.set(0, 105, -m.roadHalf - 26);
       pL.castShadow = true;
       const pR = pL.clone();
-      pR.position.z = m.roadHalf + 22;
+      pR.position.z = m.roadHalf + 26;
       const topBar = new THREE.Mesh(
-        new THREE.BoxGeometry(34, 40, roadWidth + 74),
+        new THREE.BoxGeometry(38, 44, roadWidth + 84),
         new THREE.MeshStandardMaterial({ map: checkerTex })
       );
-      topBar.position.set(0, 178, 0);
+      topBar.position.set(0, 202, 0);
       topBar.castShadow = true;
       const checkerStrip = new THREE.Mesh(
-        new THREE.BoxGeometry(52, 2.2, roadWidth),
+        new THREE.PlaneGeometry(58, roadWidth),
         new THREE.MeshBasicMaterial({ map: checkerTex })
       );
-      checkerStrip.position.set(0, 1.1, 0);
+      checkerStrip.rotation.x = -Math.PI / 2;
+      checkerStrip.position.set(0, 2.1, 0);
       archGroup.add(pL, pR, topBar, checkerStrip);
       archGroup.position.set(m.finishLine.x, 0, m.finishLine.z);
       worldGroup.add(archGroup);
 
-      // Almohadillas de Turbo con textura de chevrones neón
+      // Almohadillas de Turbo (Y = 2.0)
       const boostMat = new THREE.MeshBasicMaterial({ map: boostPadTex });
       m.boosts.forEach(pad => {
-        const boostMesh = new THREE.Mesh(new THREE.BoxGeometry(110, 2.4, 96), boostMat);
-        boostMesh.position.set(pad.x, 1.2, pad.z);
-        boostMesh.rotation.y = Math.PI / 2 - pad.angle;
+        const boostMesh = new THREE.Mesh(new THREE.PlaneGeometry(125, 110), boostMat);
+        boostMesh.rotation.x = -Math.PI / 2;
+        boostMesh.rotation.z = -(Math.PI / 2 - pad.angle);
+        boostMesh.position.set(pad.x, 2.0, pad.z);
         worldGroup.add(boostMesh);
       });
 
       buildShortcuts3D(m);
       buildTunnels3D(m);
-      buildRamps3D(m);
       addMapProps(m);
     }
 
@@ -2635,7 +2757,7 @@
           const kartMesh = createKartMesh3D(msg.color);
           scene.add(kartMesh);
 
-          const camera = new THREE.PerspectiveCamera(64, 16 / 9, 1, 7800);
+          const camera = new THREE.PerspectiveCamera(64, 16 / 9, 1, 16000);
 
           const playerObj = {
             id: conn.peer,
@@ -2646,7 +2768,7 @@
             camera,
             input: { steer: 0, gas: false, brake: false },
             smoothSteer: 0,
-            x: 0, y: 0, vy: 0, z: 0, angle: 0, speed: 0,
+            x: 0, z: 0, angle: 0, speed: 0,
             lap: 1, checkpoint: false,
             item: null,
             turboTimer: 0, spinTimer: 0, slowTimer: 0, shieldTimer: 0
@@ -2737,7 +2859,7 @@
     function spawnItemBoxes3D() {
       itemBoxes.forEach(b => scene.remove(b.mesh));
       const m = getActiveMap();
-      const boxGeo = new THREE.BoxGeometry(40, 40, 40);
+      const boxGeo = new THREE.BoxGeometry(44, 44, 44);
       const boxMat = new THREE.MeshStandardMaterial({
         map: itemBoxTex,
         roughness: 0.22,
@@ -2745,7 +2867,7 @@
       });
       itemBoxes = m.boxes.map(b => {
         const mesh = new THREE.Mesh(boxGeo, boxMat);
-        mesh.position.set(b.x, 28, b.z);
+        mesh.position.set(b.x, 30, b.z);
         mesh.castShadow = true;
         scene.add(mesh);
         return { x: b.x, z: b.z, active: true, respawn: 0, mesh };
@@ -2763,14 +2885,14 @@
         player.shieldTimer = 290;
       } else if (power === "OIL") {
         const hzMesh = new THREE.Mesh(
-          new THREE.CylinderGeometry(32, 32, 2.5, 18),
+          new THREE.CylinderGeometry(34, 34, 2.5, 18),
           new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.2 })
         );
-        const hx = player.x - Math.cos(player.angle) * 65;
-        const hz = player.z - Math.sin(player.angle) * 65;
-        hzMesh.position.set(hx, 1.8, hz);
+        const hx = player.x - Math.cos(player.angle) * 68;
+        const hz = player.z - Math.sin(player.angle) * 68;
+        hzMesh.position.set(hx, 2.4, hz);
         scene.add(hzMesh);
-        hazards.push({ x: hx, y: 0, z: hz, owner: player.id, life: 900, mesh: hzMesh });
+        hazards.push({ x: hx, z: hz, owner: player.id, life: 900, mesh: hzMesh });
       } else if (power === "ZAP") {
         players.forEach(other => {
           if (other.id !== player.id && other.shieldTimer <= 0) {
@@ -2847,8 +2969,6 @@
       players.forEach((p, i) => {
         const slot = m.startGrid[i] || m.startGrid[0];
         p.x = slot.x;
-        p.y = 0;
-        p.vy = 0;
         p.z = slot.z;
         p.angle = slot.angle;
         p.speed = 0;
@@ -2899,7 +3019,7 @@
       const mesh = new THREE.Mesh(geo, mat);
       mesh.position.set(
         p.x - Math.cos(p.angle) * 28 + (Math.random() - 0.5) * 10,
-        p.y + 10,
+        11.5,
         p.z - Math.sin(p.angle) * 28 + (Math.random() - 0.5) * 10
       );
       scene.add(mesh);
@@ -2917,13 +3037,12 @@
           }
         } else {
           box.mesh.rotation.y += 0.04;
-          box.mesh.position.y = 28 + Math.sin(now / 220) * 4.5;
+          box.mesh.position.y = 30 + Math.sin(now / 220) * 4.5;
         }
       });
 
-      // Animación suave de globos aerostáticos
       animatedProps.forEach(ap => {
-        ap.mesh.position.y = ap.baseY + Math.sin(now / 900 + ap.phase) * 28;
+        ap.mesh.position.y = ap.baseY + Math.sin(now / 900 + ap.phase) * 32;
         ap.mesh.rotation.y += 0.003;
       });
 
@@ -2964,39 +3083,20 @@
             const speedFactor = Math.min(1, Math.abs(p.speed) / 4.5 + 0.35);
             p.angle += p.smoothSteer * 0.052 * speedFactor;
 
-            let maxSpeed = 16.5;
-            if (p.turboTimer > 0) maxSpeed = 24.0;
-            if (p.slowTimer > 0) maxSpeed = 8.5;
+            let maxSpeed = 17.5;
+            if (p.turboTimer > 0) maxSpeed = 25.0;
+            if (p.slowTimer > 0) maxSpeed = 9.0;
 
-            if (p.input.gas) p.speed += 0.62;
-            else if (p.input.brake) p.speed -= 0.56;
+            if (p.input.gas) p.speed += 0.65;
+            else if (p.input.brake) p.speed -= 0.58;
             else p.speed *= 0.965;
 
-            p.speed = Math.max(-5.5, Math.min(maxSpeed, p.speed));
+            p.speed = Math.max(-5.8, Math.min(maxSpeed, p.speed));
           }
 
           p.x += Math.cos(p.angle) * p.speed;
           p.z += Math.sin(p.angle) * p.speed;
           spawnExhaustParticle(p);
-
-          // Física de salto en rampas simples 3D
-          if (m.ramps) {
-            m.ramps.forEach(r => {
-              if (p.y <= 2 && Math.abs(p.speed) > 6.5 && Math.hypot(p.x - r.x, p.z - r.z) < 110) {
-                p.vy = 6.2;
-                p.turboTimer = Math.max(p.turboTimer, 45);
-              }
-            });
-          }
-
-          if (p.y > 0 || p.vy > 0) {
-            p.y += p.vy;
-            p.vy -= 0.30;
-            if (p.y <= 0) {
-              p.y = 0;
-              p.vy = 0;
-            }
-          }
 
           // Verificar si está dentro de algún Atajo (Shortcut)
           let inShortcut = false;
@@ -3019,7 +3119,7 @@
 
           // Límite suave de borde de pista principal (si no está en atajo)
           if (!inShortcut) {
-            const maxOffset = m.roadHalf - 26;
+            const maxOffset = m.roadHalf - 28;
             const trackInfo = getClosestTrackInfo(p.x, p.z, m.points);
             if (trackInfo.dist > maxOffset) {
               const nx = (p.x - trackInfo.cx) / trackInfo.dist;
@@ -3032,14 +3132,14 @@
 
           // Almohadillas Turbo
           m.boosts.forEach(pad => {
-            if (p.y <= 6 && Math.hypot(p.x - pad.x, p.z - pad.z) < 72) {
+            if (Math.hypot(p.x - pad.x, p.z - pad.z) < 78) {
               p.turboTimer = Math.max(p.turboTimer, 62);
             }
           });
 
           // Cajas Misteriosas
           itemBoxes.forEach(box => {
-            if (box.active && Math.hypot(p.x - box.x, p.z - box.z) < 60) {
+            if (box.active && Math.hypot(p.x - box.x, p.z - box.z) < 64) {
               box.active = false;
               box.mesh.visible = false;
               box.respawn = 220;
@@ -3052,7 +3152,7 @@
 
           // Trampas de Aceite
           hazards.forEach((h, idx) => {
-            if (h.owner !== p.id && p.y < 14 && Math.hypot(p.x - h.x, p.z - h.z) < 46) {
+            if (h.owner !== p.id && Math.hypot(p.x - h.x, p.z - h.z) < 48) {
               scene.remove(h.mesh);
               hazards.splice(idx, 1);
               if (p.shieldTimer <= 0) {
@@ -3064,7 +3164,7 @@
 
           // Vueltas configurables
           if (p.z > m.checkpointZ) p.checkpoint = true;
-          if (p.checkpoint && p.z < m.finishMaxZ && Math.abs(p.x - m.finishLine.x) < 210) {
+          if (p.checkpoint && p.z < m.finishMaxZ && Math.abs(p.x - m.finishLine.x) < 250) {
             p.checkpoint = false;
             p.lap++;
             p.conn.send({ type: "LAP_UPDATE", lap: Math.min(p.lap, totalLaps), totalLaps });
@@ -3077,11 +3177,11 @@
           }
         }
 
-        // Sincronizar modelo 3D del Kart + inclinación de suspensión
-        p.mesh.position.set(p.x, 1.5 + p.y, p.z);
+        // Sincronizar modelo 3D del Kart en superficie plana (Y = 1.6)
+        p.mesh.position.set(p.x, 1.6, p.z);
         p.mesh.rotation.y = Math.PI / 2 - p.angle;
         p.mesh.userData.bodyTilt.rotation.z = p.smoothSteer * 0.14;
-        p.mesh.userData.bodyTilt.rotation.x = -p.vy * 0.04;
+        p.mesh.userData.bodyTilt.rotation.x = 0;
 
         const scale = p.slowTimer > 0 ? 0.68 : 1;
         p.mesh.scale.set(scale, scale, scale);
@@ -3175,9 +3275,9 @@
       if (count === 0) {
         renderer.setViewport(0, 0, w, h);
         renderer.setScissor(0, 0, w, h);
-        const demoCam = new THREE.PerspectiveCamera(60, w / h, 1, 7800);
-        demoCam.position.set(3400, 2650, 4600);
-        demoCam.lookAt(3400, 0, 2200);
+        const demoCam = new THREE.PerspectiveCamera(60, w / h, 1, 16000);
+        demoCam.position.set(4500, 3450, 6100);
+        demoCam.lookAt(4500, 0, 2900);
         renderer.render(scene, demoCam);
         return;
       }
@@ -3203,16 +3303,16 @@
           cssTop = row * vh;
         }
 
-        const camDist = p.turboTimer > 0 ? 128 : 110;
-        const camHeight = 50 + p.y * 0.85;
+        const camDist = p.turboTimer > 0 ? 132 : 114;
+        const camHeight = 52;
         const sideOffset = p.smoothSteer * 14;
         const targetCamX = p.x - Math.cos(p.angle) * camDist - Math.sin(p.angle) * sideOffset;
         const targetCamZ = p.z - Math.sin(p.angle) * camDist + Math.cos(p.angle) * sideOffset;
 
         p.camera.position.lerp(new THREE.Vector3(targetCamX, camHeight, targetCamZ), 0.24);
-        const lookX = p.x + Math.cos(p.angle) * 135;
-        const lookZ = p.z + Math.sin(p.angle) * 135;
-        p.camera.lookAt(lookX, 16 + p.y * 0.8, lookZ);
+        const lookX = p.x + Math.cos(p.angle) * 140;
+        const lookZ = p.z + Math.sin(p.angle) * 140;
+        p.camera.lookAt(lookX, 17, lookZ);
         p.camera.aspect = vw / vh;
         p.camera.updateProjectionMatrix();
 
