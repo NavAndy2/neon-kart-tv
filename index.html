@@ -32,7 +32,7 @@
     #tvView { display: none; width: 100%; height: 100%; position: relative; }
     #tvLobby {
       position: absolute; inset: 0; z-index: 20;
-      background: radial-gradient(circle at center, #1b133b 0%, #06040e 100%);
+      background: radial-gradient(circle at center, rgba(27, 19, 59, 0.92) 0%, rgba(6, 4, 14, 0.96) 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 20px; text-align: center;
     }
@@ -112,17 +112,29 @@
     .btn-start:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
     .btn-start:not(:disabled):active { transform: scale(0.97); }
 
-    /* OVERLAYS POR PANTALLA DIVIDIDA EN 3D */
+    /* OVERLAYS POR PANTALLA DIVIDIDA EN 3D + MINIMAPA */
     #splitHudLayer {
       position: absolute; inset: 0; z-index: 10; pointer-events: none;
     }
     .viewport-hud {
       position: absolute;
-      border: 2px solid rgba(255, 255, 255, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.22);
       padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .vp-top-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      width: 100%;
+    }
+    .vp-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      width: 100%;
     }
     .vp-badge {
       background: rgba(8, 6, 20, 0.82);
@@ -134,6 +146,15 @@
       backdrop-filter: blur(4px);
       display: flex; align-items: center; gap: 10px;
     }
+    .vp-speed-pill {
+      background: rgba(8, 6, 20, 0.78);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.82rem;
+      color: var(--cyan);
+    }
     .vp-item-box {
       background: rgba(8, 6, 20, 0.85);
       border: 2px solid var(--gold);
@@ -141,6 +162,14 @@
       border-radius: 14px;
       display: flex; align-items: center; justify-content: center;
       font-size: 1.9rem;
+    }
+    .vp-minimap-box {
+      background: rgba(6, 4, 16, 0.78);
+      border: 2px solid rgba(0, 240, 255, 0.45);
+      border-radius: 14px;
+      padding: 4px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
     }
     canvas#raceCanvas3D { display: block; width: 100%; height: 100%; }
 
@@ -255,18 +284,19 @@
     }
     .pad-deck {
       flex: 1; display: grid;
-      grid-template-columns: 1.2fr 0.9fr 1.2fr;
+      grid-template-columns: 1.25fr 0.85fr 1.25fr;
       gap: 12px; align-items: center;
     }
     .joystick-zone {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       height: 100%; position: relative;
+      touch-action: none;
     }
     .joystick-base {
-      width: 176px; height: 176px; border-radius: 50%;
+      width: 186px; height: 186px; border-radius: 50%;
       background: radial-gradient(circle, #181330 35%, #0b0818 100%);
-      border: 3px solid rgba(0, 240, 255, 0.35);
-      box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 240, 255, 0.18);
+      border: 3px solid rgba(0, 240, 255, 0.4);
+      box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 240, 255, 0.22);
       position: relative;
       display: flex; align-items: center; justify-content: center;
       touch-action: none;
@@ -274,22 +304,22 @@
     .joystick-base::before {
       content: "◀        ▶";
       position: absolute; font-size: 0.85rem; font-weight: 900;
-      color: rgba(0, 240, 255, 0.35); letter-spacing: 28px;
+      color: rgba(0, 240, 255, 0.35); letter-spacing: 32px;
       pointer-events: none;
     }
     .joystick-ring {
-      width: 118px; height: 118px; border-radius: 50%;
-      border: 1px dashed rgba(255,255,255,0.14);
+      width: 124px; height: 124px; border-radius: 50%;
+      border: 1px dashed rgba(255,255,255,0.16);
       pointer-events: none;
     }
     .joystick-knob {
-      width: 74px; height: 74px; border-radius: 50%;
+      width: 78px; height: 78px; border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #ffffff, #00f0ff 55%, #007799 100%);
       border: 3px solid #ffffff;
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 240, 255, 0.65);
       position: absolute;
       transform: translate(0px, 0px);
-      transition: transform 0.08s ease-out;
+      transition: transform 0.06s ease-out;
       pointer-events: none;
       display: flex; align-items: center; justify-content: center;
     }
@@ -319,7 +349,7 @@
     }
     @keyframes spinBorder { 100% { filter: hue-rotate(360deg); } }
     .btn-power {
-      width: 146px; height: 146px; border-radius: 50%;
+      width: 142px; height: 142px; border-radius: 50%;
       border: 3px solid rgba(255, 255, 255, 0.14);
       background: radial-gradient(circle at 35% 25%, #231b47 0%, #0d091f 80%);
       color: #777; font-weight: 900;
@@ -341,7 +371,7 @@
     }
 
     .pedal-zone {
-      display: flex; gap: 14px; height: 100%; max-height: 205px;
+      display: flex; gap: 14px; height: 100%; max-height: 215px;
       align-items: stretch; justify-content: center; padding: 6px 0;
     }
     .pedal-btn {
@@ -416,7 +446,7 @@
                   🌃 Cyber Circuito
                 </div>
                 <div id="tvSelectedMapDesc" style="font-size:0.8rem; color:#bbb;">
-                  Ciudad nocturna neón con rectas de alta velocidad y chicanes.
+                  Gran metrópoli nocturna con rascacielos neón, arcos luminosos y rectas largas.
                 </div>
               </div>
               <div id="tvSelectedMapIcon" style="font-size:2.4rem;">🌃</div>
@@ -504,7 +534,7 @@
       </div>
 
       <div class="pad-deck">
-        <div class="joystick-zone">
+        <div class="joystick-zone" id="joystickZone">
           <div class="joystick-base" id="joystickBase">
             <div class="joystick-ring"></div>
             <div class="joystick-knob" id="joystickKnob"></div>
@@ -515,8 +545,8 @@
         <div class="center-zone">
           <div class="power-orb-wrap" id="powerOrbWrap">
             <button class="btn-power" id="btnItem">
-              <span id="itemEmoji" style="font-size:3.1rem;">📦</span>
-              <span id="itemLabel" style="font-size:0.78rem; letter-spacing:1px;">SIN PODER</span>
+              <span id="itemEmoji" style="font-size:3rem;">📦</span>
+              <span id="itemLabel" style="font-size:0.76rem; letter-spacing:1px;">SIN PODER</span>
             </button>
           </div>
           <span class="zone-caption">HABILIDAD</span>
@@ -555,7 +585,7 @@
   ];
 
   // =========================================================================
-  // 4 CIRCUITOS 3D GRANDES (COORDENADAS X, Z EN EL PLANO 3D)
+  // 4 CIRCUITOS 3D GRANDES Y LIMPIOS (COORDENADAS X, Z AMPLIADAS)
   // =========================================================================
   const MAPS = [
     {
@@ -563,48 +593,49 @@
       icon: "🌃",
       name: "Cyber Circuito",
       shortName: "Cyber GP",
-      desc: "Ciudad nocturna neón con rascacielos luminosos y curvas rápidas.",
-      roadHalf: 155,
-      skyColor: 0x09061a,
-      fogColor: 0x09061a,
-      groundColor: 0x0b1622,
-      asphaltColor: 0x1e1a36,
+      desc: "Gran metrópoli nocturna con rascacielos neón, arcos luminosos y rectas largas.",
+      roadHalf: 195,
+      skyColor: 0x070518,
+      fogColor: 0x070518,
+      groundColor: 0x0a1324,
+      asphaltColor: 0x1a1733,
       curbA: 0xffffff,
       curbB: 0xff2e93,
-      wallColor: 0x00f0ff,
-      finishLine: { x: 880, z: 210 },
+      finishLine: { x: 1700, z: 380 },
+      checkpointZ: 1750,
+      finishMaxZ: 720,
       startGrid: [
-        { x: 760, z: 165, angle: 0 },
-        { x: 760, z: 255, angle: 0 },
-        { x: 680, z: 165, angle: 0 },
-        { x: 680, z: 255, angle: 0 }
+        { x: 1480, z: 320, angle: 0 },
+        { x: 1480, z: 440, angle: 0 },
+        { x: 1340, z: 320, angle: 0 },
+        { x: 1340, z: 440, angle: 0 }
       ],
-      points: [
-        { x: 500,  z: 210 },
-        { x: 1680, z: 210 },
-        { x: 1970, z: 360 },
-        { x: 1970, z: 740 },
-        { x: 1690, z: 920 },
-        { x: 1900, z: 1110 },
-        { x: 1320, z: 1140 },
-        { x: 1080, z: 940 },
-        { x: 820,  z: 1140 },
-        { x: 270,  z: 1100 },
-        { x: 220,  z: 620 },
-        { x: 320,  z: 310 }
+      controlPoints: [
+        { x: 900,  z: 380 },
+        { x: 3200, z: 380 },
+        { x: 3850, z: 680 },
+        { x: 3850, z: 1450 },
+        { x: 3250, z: 1800 },
+        { x: 3700, z: 2220 },
+        { x: 2550, z: 2300 },
+        { x: 2100, z: 1850 },
+        { x: 1550, z: 2300 },
+        { x: 480,  z: 2200 },
+        { x: 380,  z: 1200 },
+        { x: 540,  z: 560 }
       ],
       boosts: [
-        { x: 1250, z: 210, angle: 0 },
-        { x: 1580, z: 1130, angle: Math.PI },
-        { x: 245,  z: 820, angle: -Math.PI / 2 }
+        { x: 2450, z: 380, angle: 0 },
+        { x: 3100, z: 2280, angle: Math.PI },
+        { x: 430,  z: 1650, angle: -Math.PI / 2 }
       ],
       boxes: [
-        { x: 1460, z: 210 },
-        { x: 1970, z: 550 },
-        { x: 1795, z: 1015 },
-        { x: 1080, z: 940 },
-        { x: 245,  z: 880 },
-        { x: 270,  z: 460 }
+        { x: 2850, z: 380 },
+        { x: 3850, z: 1080 },
+        { x: 3480, z: 2010 },
+        { x: 2100, z: 1850 },
+        { x: 430,  z: 1720 },
+        { x: 460,  z: 880 }
       ]
     },
     {
@@ -612,48 +643,49 @@
       icon: "🌋",
       name: "Volcán Inferno",
       shortName: "Volcán",
-      desc: "Curvas cerradas alrededor de volcanes activos y lava incandescente.",
-      roadHalf: 150,
-      skyColor: 0x240905,
-      fogColor: 0x240905,
-      groundColor: 0x1c0d0a,
-      asphaltColor: 0x291e20,
+      desc: "Circuito volcánico con cráteres de lava, rocas gigantes y curvas técnicas.",
+      roadHalf: 190,
+      skyColor: 0x240804,
+      fogColor: 0x240804,
+      groundColor: 0x1f0d09,
+      asphaltColor: 0x291c1e,
       curbA: 0xffd166,
       curbB: 0xff4500,
-      wallColor: 0xff6b00,
-      finishLine: { x: 920, z: 200 },
+      finishLine: { x: 1750, z: 360 },
+      checkpointZ: 1750,
+      finishMaxZ: 700,
       startGrid: [
-        { x: 800, z: 155, angle: 0 },
-        { x: 800, z: 245, angle: 0 },
-        { x: 720, z: 155, angle: 0 },
-        { x: 720, z: 245, angle: 0 }
+        { x: 1520, z: 300, angle: 0 },
+        { x: 1520, z: 420, angle: 0 },
+        { x: 1380, z: 300, angle: 0 },
+        { x: 1380, z: 420, angle: 0 }
       ],
-      points: [
-        { x: 460,  z: 200 },
-        { x: 1740, z: 200 },
-        { x: 1980, z: 420 },
-        { x: 1620, z: 610 },
-        { x: 1980, z: 840 },
-        { x: 1760, z: 1120 },
-        { x: 1160, z: 1120 },
-        { x: 1160, z: 760 },
-        { x: 840,  z: 760 },
-        { x: 840,  z: 1120 },
-        { x: 250,  z: 1120 },
-        { x: 220,  z: 450 }
+      controlPoints: [
+        { x: 850,  z: 360 },
+        { x: 3350, z: 360 },
+        { x: 3880, z: 820 },
+        { x: 3150, z: 1200 },
+        { x: 3880, z: 1680 },
+        { x: 3450, z: 2250 },
+        { x: 2250, z: 2250 },
+        { x: 2250, z: 1500 },
+        { x: 1600, z: 1500 },
+        { x: 1600, z: 2250 },
+        { x: 450,  z: 2250 },
+        { x: 400,  z: 880 }
       ],
       boosts: [
-        { x: 1320, z: 200, angle: 0 },
-        { x: 1460, z: 1120, angle: Math.PI },
-        { x: 235,  z: 760, angle: -Math.PI / 2 }
+        { x: 2550, z: 360, angle: 0 },
+        { x: 2850, z: 2250, angle: Math.PI },
+        { x: 425,  z: 1520, angle: -Math.PI / 2 }
       ],
       boxes: [
-        { x: 1520, z: 200 },
-        { x: 1800, z: 515 },
-        { x: 1870, z: 980 },
-        { x: 1000, z: 760 },
-        { x: 540,  z: 1120 },
-        { x: 235,  z: 620 }
+        { x: 2950, z: 360 },
+        { x: 3520, z: 1010 },
+        { x: 3660, z: 1960 },
+        { x: 1920, z: 1500 },
+        { x: 1020, z: 2250 },
+        { x: 425,  z: 1220 }
       ]
     },
     {
@@ -661,48 +693,49 @@
       icon: "❄️",
       name: "Glaciar Ártico",
       shortName: "Glaciar",
-      desc: "Pista helada entre montañas nevadas y cristales gigantes de hielo.",
-      roadHalf: 162,
-      skyColor: 0x0a2540,
-      fogColor: 0x0a2540,
-      groundColor: 0xdbeafe,
+      desc: "Pista amplia entre bosques nevados, iglús y cristales gigantes de hielo.",
+      roadHalf: 205,
+      skyColor: 0x0b2948,
+      fogColor: 0x0b2948,
+      groundColor: 0xe0f2fe,
       asphaltColor: 0x1e3a5f,
       curbA: 0xffffff,
       curbB: 0x38bdf8,
-      wallColor: 0x7dd3fc,
-      finishLine: { x: 960, z: 205 },
+      finishLine: { x: 1850, z: 380 },
+      checkpointZ: 1750,
+      finishMaxZ: 720,
       startGrid: [
-        { x: 840, z: 158, angle: 0 },
-        { x: 840, z: 252, angle: 0 },
-        { x: 760, z: 158, angle: 0 },
-        { x: 760, z: 252, angle: 0 }
+        { x: 1620, z: 315, angle: 0 },
+        { x: 1620, z: 445, angle: 0 },
+        { x: 1470, z: 315, angle: 0 },
+        { x: 1470, z: 445, angle: 0 }
       ],
-      points: [
-        { x: 420,  z: 205 },
-        { x: 1540, z: 205 },
-        { x: 1940, z: 340 },
-        { x: 1960, z: 660 },
-        { x: 1520, z: 690 },
-        { x: 1460, z: 950 },
-        { x: 1880, z: 1110 },
-        { x: 1120, z: 1140 },
-        { x: 920,  z: 910 },
-        { x: 580,  z: 1130 },
-        { x: 230,  z: 950 },
-        { x: 230,  z: 420 }
+      controlPoints: [
+        { x: 800,  z: 380 },
+        { x: 3000, z: 380 },
+        { x: 3800, z: 660 },
+        { x: 3850, z: 1320 },
+        { x: 2950, z: 1380 },
+        { x: 2850, z: 1900 },
+        { x: 3700, z: 2220 },
+        { x: 2150, z: 2280 },
+        { x: 1780, z: 1800 },
+        { x: 1120, z: 2250 },
+        { x: 420,  z: 1880 },
+        { x: 420,  z: 820 }
       ],
       boosts: [
-        { x: 1260, z: 205, angle: 0 },
-        { x: 1500, z: 1125, angle: Math.PI },
-        { x: 230,  z: 680, angle: -Math.PI / 2 }
+        { x: 2450, z: 380, angle: 0 },
+        { x: 2920, z: 2250, angle: Math.PI },
+        { x: 420,  z: 1350, angle: -Math.PI / 2 }
       ],
       boxes: [
-        { x: 1420, z: 205 },
-        { x: 1950, z: 500 },
-        { x: 1490, z: 820 },
-        { x: 920,  z: 910 },
-        { x: 400,  z: 1040 },
-        { x: 230,  z: 580 }
+        { x: 2750, z: 380 },
+        { x: 3825, z: 990 },
+        { x: 2900, z: 1640 },
+        { x: 1780, z: 1800 },
+        { x: 760,  z: 2060 },
+        { x: 420,  z: 1120 }
       ]
     },
     {
@@ -710,57 +743,66 @@
       icon: "🌴",
       name: "Costa Tropical",
       shortName: "Tropical",
-      desc: "Isla paradisíaca estilo Crash con palmeras, arena dorada y mar turquesa.",
-      roadHalf: 156,
+      desc: "Isla estilo Crash con palmeras, cabañas tiki, playa dorada y mar turquesa.",
+      roadHalf: 198,
       skyColor: 0x0284c7,
       fogColor: 0x38bdf8,
       groundColor: 0xfde047,
       asphaltColor: 0x262938,
       curbA: 0xffffff,
       curbB: 0x10b981,
-      wallColor: 0xf59e0b,
-      finishLine: { x: 900, z: 205 },
+      finishLine: { x: 1750, z: 380 },
+      checkpointZ: 1750,
+      finishMaxZ: 720,
       startGrid: [
-        { x: 780, z: 160, angle: 0 },
-        { x: 780, z: 250, angle: 0 },
-        { x: 700, z: 160, angle: 0 },
-        { x: 700, z: 250, angle: 0 }
+        { x: 1520, z: 320, angle: 0 },
+        { x: 1520, z: 440, angle: 0 },
+        { x: 1380, z: 320, angle: 0 },
+        { x: 1380, z: 440, angle: 0 }
       ],
-      points: [
-        { x: 380,  z: 205 },
-        { x: 1820, z: 205 },
-        { x: 1980, z: 450 },
-        { x: 1840, z: 740 },
-        { x: 1420, z: 640 },
-        { x: 1220, z: 840 },
-        { x: 1680, z: 1110 },
-        { x: 960,  z: 1130 },
-        { x: 760,  z: 880 },
-        { x: 460,  z: 1120 },
-        { x: 220,  z: 880 },
-        { x: 220,  z: 410 }
+      controlPoints: [
+        { x: 750,  z: 380 },
+        { x: 3550, z: 380 },
+        { x: 3880, z: 880 },
+        { x: 3600, z: 1450 },
+        { x: 2780, z: 1260 },
+        { x: 2380, z: 1660 },
+        { x: 3280, z: 2220 },
+        { x: 1880, z: 2260 },
+        { x: 1480, z: 1740 },
+        { x: 880,  z: 2240 },
+        { x: 400,  z: 1740 },
+        { x: 400,  z: 800 }
       ],
       boosts: [
-        { x: 1360, z: 205, angle: 0 },
-        { x: 1320, z: 1120, angle: Math.PI },
-        { x: 220,  z: 650, angle: -Math.PI / 2 }
+        { x: 2650, z: 380, angle: 0 },
+        { x: 2580, z: 2240, angle: Math.PI },
+        { x: 400,  z: 1280, angle: -Math.PI / 2 }
       ],
       boxes: [
-        { x: 1560, z: 205 },
-        { x: 1910, z: 600 },
-        { x: 1320, z: 740 },
-        { x: 760,  z: 880 },
-        { x: 340,  z: 1000 },
-        { x: 220,  z: 560 }
+        { x: 3050, z: 380 },
+        { x: 3740, z: 1160 },
+        { x: 2580, z: 1460 },
+        { x: 1480, z: 1740 },
+        { x: 640,  z: 1990 },
+        { x: 400,  z: 1100 }
       ]
     }
   ];
+
+  // Suavizar cada pista con Catmull-Rom para curvas fluidas sin cortes bruscos
+  MAPS.forEach(m => {
+    const vectors = m.controlPoints.map(p => new THREE.Vector3(p.x, 0, p.z));
+    const curve = new THREE.CatmullRomCurve3(vectors, true, "catmullrom", 0.35);
+    const sampled = curve.getSpacedPoints(180);
+    m.points = sampled.map(v => ({ x: v.x, z: v.z }));
+  });
 
   const params = new URLSearchParams(window.location.search);
   const targetRoom = params.get("room");
 
   // =========================================================================
-  // MODO 1: CELULAR (CONTROLADOR JOYSTICK)
+  // MODO 1: CELULAR (CONTROLADOR JOYSTICK DE BAJA LATENCIA)
   // =========================================================================
   if (targetRoom) {
     document.body.classList.add("is-controller");
@@ -787,10 +829,23 @@
     const peer = new Peer();
     let conn = null;
     const inputState = { steer: 0, gas: false, brake: false };
+    let inputDirty = false;
 
-    function sendInput() {
-      if (conn && conn.open) conn.send({ type: "INPUT", state: inputState });
+    function sendInput(immediate = false) {
+      inputDirty = true;
+      if (immediate && conn && conn.open) {
+        conn.send({ type: "INPUT", state: inputState });
+        inputDirty = false;
+      }
     }
+
+    // Envío fluido a 30 Hz mientras haya cambios o controles activos
+    setInterval(() => {
+      if (conn && conn.open && (inputDirty || inputState.gas || inputState.brake || inputState.steer !== 0)) {
+        conn.send({ type: "INPUT", state: inputState });
+        inputDirty = false;
+      }
+    }, 33);
 
     function renderMobileMapSelector() {
       const grid = document.getElementById("mobileMapGrid");
@@ -806,14 +861,14 @@
           currentMapId = m.id;
           renderMobileMapSelector();
           if (conn && conn.open) conn.send({ type: "SELECT_MAP", mapId: m.id });
-          if (navigator.vibrate) navigator.vibrate(40);
+          if (navigator.vibrate) navigator.vibrate(35);
         };
         grid.appendChild(card);
       });
     }
 
     peer.on("open", () => {
-      conn = peer.connect("VISIONKART-" + targetRoom);
+      conn = peer.connect("VISIONKART-" + targetRoom, { reliable: false });
       conn.on("open", () => {
         document.getElementById("padStatus").textContent = "✅ Enlazado con la TV";
         document.getElementById("padStatus").style.color = "#10b981";
@@ -847,7 +902,7 @@
             document.getElementById("guestCurrentMapLabel").textContent = `${mapObj.icon} ${mapObj.name}`;
           }
 
-          if (navigator.vibrate) navigator.vibrate(90);
+          if (navigator.vibrate) navigator.vibrate(80);
           try {
             if (document.documentElement.requestFullscreen) {
               document.documentElement.requestFullscreen().catch(() => {});
@@ -900,7 +955,7 @@
             document.getElementById("itemLabel").textContent = msg.item.name;
             btn.classList.add("ready");
             wrap.classList.add("ready");
-            if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+            if (navigator.vibrate) navigator.vibrate([50, 35, 50]);
           } else {
             document.getElementById("itemEmoji").textContent = "📦";
             document.getElementById("itemLabel").textContent = "SIN PODER";
@@ -909,7 +964,7 @@
           }
         }
 
-        if (msg.type === "VIBRATE" && navigator.vibrate) navigator.vibrate(msg.ms || 180);
+        if (msg.type === "VIBRATE" && navigator.vibrate) navigator.vibrate(msg.ms || 150);
       });
     });
 
@@ -924,10 +979,12 @@
       }
     };
 
+    // Joystick táctil ampliado a toda la zona izquierda para mayor comodidad
+    const joyZone = document.getElementById("joystickZone");
     const joyBase = document.getElementById("joystickBase");
     const joyKnob = document.getElementById("joystickKnob");
     let joyTouchId = null;
-    const maxRadius = 56;
+    const maxRadius = 60;
 
     function updateJoystick(clientX, clientY) {
       const rect = joyBase.getBoundingClientRect();
@@ -943,11 +1000,18 @@
       }
       joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
 
-      const rawSteer = dx / maxRadius;
-      const newSteer = Math.abs(rawSteer) < 0.12 ? 0 : Number(rawSteer.toFixed(2));
+      // Curva progresiva suave para controlar rectas y curvas cerradas con precisión
+      const norm = dx / maxRadius;
+      const absNorm = Math.abs(norm);
+      let curved = 0;
+      if (absNorm > 0.08) {
+        const adjusted = (absNorm - 0.08) / 0.92;
+        curved = Math.sign(norm) * Math.pow(adjusted, 1.25);
+      }
+      const newSteer = Number(curved.toFixed(3));
       if (inputState.steer !== newSteer) {
         inputState.steer = newSteer;
-        sendInput();
+        sendInput(true);
       }
     }
 
@@ -957,11 +1021,11 @@
       joyKnob.style.transform = "translate(0px, 0px)";
       if (inputState.steer !== 0) {
         inputState.steer = 0;
-        sendInput();
+        sendInput(true);
       }
     }
 
-    joyBase.addEventListener("touchstart", (e) => {
+    joyZone.addEventListener("touchstart", (e) => {
       e.preventDefault();
       if (joyTouchId === null && e.changedTouches.length > 0) {
         const t = e.changedTouches[0];
@@ -971,7 +1035,7 @@
       }
     }, { passive: false });
 
-    joyBase.addEventListener("touchmove", (e) => {
+    joyZone.addEventListener("touchmove", (e) => {
       e.preventDefault();
       for (let i = 0; i < e.changedTouches.length; i++) {
         const t = e.changedTouches[i];
@@ -982,7 +1046,7 @@
       }
     }, { passive: false });
 
-    joyBase.addEventListener("touchend", (e) => {
+    joyZone.addEventListener("touchend", (e) => {
       for (let i = 0; i < e.changedTouches.length; i++) {
         if (e.changedTouches[i].identifier === joyTouchId) {
           resetJoystick();
@@ -990,10 +1054,10 @@
         }
       }
     });
-    joyBase.addEventListener("touchcancel", resetJoystick);
+    joyZone.addEventListener("touchcancel", resetJoystick);
 
     let mouseDragging = false;
-    joyBase.addEventListener("mousedown", (e) => {
+    joyZone.addEventListener("mousedown", (e) => {
       mouseDragging = true;
       joyKnob.classList.add("dragging");
       updateJoystick(e.clientX, e.clientY);
@@ -1012,7 +1076,7 @@
         if (inputState[key] !== val) {
           inputState[key] = val;
           el.classList.toggle("pressed", val);
-          sendInput();
+          sendInput(true);
         }
       };
       el.addEventListener("touchstart", set(true), { passive: false });
@@ -1035,7 +1099,7 @@
   }
 
   // =========================================================================
-  // MODO 2: TELEVISIÓN (MOTOR 3D THREE.JS + CÁMARA 3ª PERSONA + SPLIT-SCREEN)
+  // MODO 2: TELEVISIÓN (MOTOR 3D THREE.JS + AMBIENTACIÓN CRASH + MINIMAPA)
   // =========================================================================
   else {
     document.getElementById("tvView").style.display = "block";
@@ -1055,7 +1119,6 @@
     let itemBoxes = [];
     const TOTAL_LAPS = 3;
 
-    // Configuración Three.js
     const canvas = document.getElementById("raceCanvas3D");
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -1066,11 +1129,10 @@
     const worldGroup = new THREE.Group();
     scene.add(worldGroup);
 
-    // Luces estilo Crash Team Racing (brillantes y coloridas)
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.78);
     scene.add(ambientLight);
-    const sunLight = new THREE.DirectionalLight(0xffffff, 0.9);
-    sunLight.position.set(800, 1400, 600);
+    const sunLight = new THREE.DirectionalLight(0xffffff, 0.88);
+    sunLight.position.set(1600, 2400, 1200);
     scene.add(sunLight);
 
     window.addEventListener("resize", () => {
@@ -1088,17 +1150,14 @@
       const darkMat = new THREE.MeshStandardMaterial({ color: 0x11111a, roughness: 0.7 });
       const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
 
-      // Chasis principal
       const chassis = new THREE.Mesh(new THREE.BoxGeometry(28, 11, 44), bodyMat);
       chassis.position.y = 8;
       group.add(chassis);
 
-      // Trompa delantera aerodinámica
       const nose = new THREE.Mesh(new THREE.BoxGeometry(22, 8, 16), bodyMat);
       nose.position.set(0, 7, 25);
       group.add(nose);
 
-      // Alerón trasero grande estilo karting
       const spoiler = new THREE.Mesh(new THREE.BoxGeometry(32, 4, 10), whiteMat);
       spoiler.position.set(0, 19, -20);
       group.add(spoiler);
@@ -1108,14 +1167,12 @@
       strutR.position.x = 10;
       group.add(strutL, strutR);
 
-      // Piloto + Casco
       const helmet = new THREE.Mesh(new THREE.SphereGeometry(7.5, 16, 16), whiteMat);
       helmet.position.set(0, 19, -2);
       const visor = new THREE.Mesh(new THREE.BoxGeometry(11, 4.5, 6), darkMat);
       visor.position.set(0, 19.5, 4.5);
       group.add(helmet, visor);
 
-      // 4 Ruedas anchas
       const wheelGeo = new THREE.CylinderGeometry(7, 7, 6, 14);
       wheelGeo.rotateZ(Math.PI / 2);
       const wheels = [];
@@ -1129,7 +1186,6 @@
         wheels.push(w);
       });
 
-      // Llama de Turbo
       const flame = new THREE.Mesh(
         new THREE.ConeGeometry(6, 26, 10),
         new THREE.MeshBasicMaterial({ color: 0x00f0ff })
@@ -1139,7 +1195,6 @@
       flame.visible = false;
       group.add(flame);
 
-      // Escudo Protector 3D
       const shield = new THREE.Mesh(
         new THREE.SphereGeometry(32, 18, 18),
         new THREE.MeshBasicMaterial({ color: 0x10b981, wireframe: true, transparent: true, opacity: 0.45 })
@@ -1152,31 +1207,187 @@
       return group;
     }
 
-    // Construir la pista y ambientación 3D del mapa seleccionado
+    // Helper para construir props detallados de cada mapa
+    function addMapProps(m) {
+      for (let i = 0; i < 85; i++) {
+        const px = ((i * 547) % 5200) - 500;
+        const pz = ((i * 733) % 3600) - 500;
+        const info = getClosestTrackInfo(px, pz, m.points);
+        // Mantener margen amplio fuera de la pista limpia
+        if (info.dist < m.roadHalf + 150) continue;
+
+        if (m.id === "cyber") {
+          // Edificios futuristas con ventanas iluminadas
+          const w = 110 + (i % 3) * 35;
+          const h = 180 + (i % 6) * 95;
+          const d = 110 + ((i + 1) % 3) * 35;
+          const neonColor = i % 2 === 0 ? 0x00f0ff : 0xff2e93;
+
+          const bldg = new THREE.Mesh(
+            new THREE.BoxGeometry(w, h, d),
+            new THREE.MeshStandardMaterial({ color: 0x100b26, roughness: 0.4 })
+          );
+          bldg.position.set(px, h / 2, pz);
+
+          const strip = new THREE.Mesh(
+            new THREE.BoxGeometry(w + 4, 14, d + 4),
+            new THREE.MeshBasicMaterial({ color: neonColor })
+          );
+          strip.position.set(px, h - 24, pz);
+
+          const stripMid = new THREE.Mesh(
+            new THREE.BoxGeometry(w + 3, 8, d + 3),
+            new THREE.MeshBasicMaterial({ color: 0xffd166 })
+          );
+          stripMid.position.set(px, h * 0.5, pz);
+
+          worldGroup.add(bldg, strip, stripMid);
+        } else if (m.id === "volcano") {
+          if (i % 3 === 0) {
+            // Volcán grande con cráter de lava brillante
+            const radius = 140 + (i % 3) * 45;
+            const height = 260 + (i % 2) * 80;
+            const cone = new THREE.Mesh(
+              new THREE.ConeGeometry(radius, height, 10),
+              new THREE.MeshStandardMaterial({ color: 0x36110b, roughness: 0.9 })
+            );
+            cone.position.set(px, height / 2, pz);
+            const lavaCap = new THREE.Mesh(
+              new THREE.CylinderGeometry(radius * 0.24, radius * 0.3, 18, 10),
+              new THREE.MeshBasicMaterial({ color: 0xff5500 })
+            );
+            lavaCap.position.set(px, height - 6, pz);
+            worldGroup.add(cone, lavaCap);
+          } else {
+            // Rocas volcánicas y charcos de magma
+            const rock = new THREE.Mesh(
+              new THREE.DodecahedronGeometry(45 + (i % 4) * 18, 0),
+              new THREE.MeshStandardMaterial({ color: 0x451a14, roughness: 0.85 })
+            );
+            rock.position.set(px, 30, pz);
+            worldGroup.add(rock);
+          }
+        } else if (m.id === "glacier") {
+          if (i % 4 === 0) {
+            // Iglú ártico con entrada
+            const dome = new THREE.Mesh(
+              new THREE.SphereGeometry(72, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2),
+              new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 })
+            );
+            dome.position.set(px, 0, pz);
+            const tunnel = new THREE.Mesh(
+              new THREE.CylinderGeometry(26, 26, 44, 10),
+              new THREE.MeshStandardMaterial({ color: 0xe2e8f0 })
+            );
+            tunnel.rotation.z = Math.PI / 2;
+            tunnel.position.set(px + 65, 22, pz);
+            worldGroup.add(dome, tunnel);
+          } else if (i % 2 === 0) {
+            // Pino nevado en capas
+            const trunk = new THREE.Mesh(
+              new THREE.CylinderGeometry(9, 13, 45, 7),
+              new THREE.MeshStandardMaterial({ color: 0x5c3a21 })
+            );
+            trunk.position.set(px, 22, pz);
+            const tier1 = new THREE.Mesh(
+              new THREE.ConeGeometry(55, 75, 8),
+              new THREE.MeshStandardMaterial({ color: 0x0f5132 })
+            );
+            tier1.position.set(px, 72, pz);
+            const snowCap = new THREE.Mesh(
+              new THREE.ConeGeometry(42, 60, 8),
+              new THREE.MeshStandardMaterial({ color: 0xffffff })
+            );
+            snowCap.position.set(px, 112, pz);
+            worldGroup.add(trunk, tier1, snowCap);
+          } else {
+            // Cristal de hielo gigante
+            const crystal = new THREE.Mesh(
+              new THREE.ConeGeometry(46, 175, 5),
+              new THREE.MeshStandardMaterial({ color: 0x7dd3fc, emissive: 0x0284c7, emissiveIntensity: 0.25 })
+            );
+            crystal.position.set(px, 87, pz);
+            worldGroup.add(crystal);
+          }
+        } else if (m.id === "tropical") {
+          if (i % 4 === 0) {
+            // Cabaña Tiki playera (paredes de madera + techo de paja cónico)
+            const cabin = new THREE.Mesh(
+              new THREE.BoxGeometry(88, 65, 88),
+              new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.8 })
+            );
+            cabin.position.set(px, 32, pz);
+            const roof = new THREE.Mesh(
+              new THREE.ConeGeometry(76, 52, 6),
+              new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.9 })
+            );
+            roof.position.set(px, 88, pz);
+            const door = new THREE.Mesh(
+              new THREE.BoxGeometry(24, 42, 4),
+              new THREE.MeshBasicMaterial({ color: 0x291509 })
+            );
+            door.position.set(px, 21, pz + 45);
+            worldGroup.add(cabin, roof, door);
+          } else {
+            // Palmera tropical con copa de hojas y cocos
+            const trunk = new THREE.Mesh(
+              new THREE.CylinderGeometry(8, 14, 140, 8),
+              new THREE.MeshStandardMaterial({ color: 0x78350f })
+            );
+            trunk.position.set(px, 70, pz);
+            const crown1 = new THREE.Mesh(
+              new THREE.ConeGeometry(68, 38, 7),
+              new THREE.MeshStandardMaterial({ color: 0x10b981 })
+            );
+            crown1.position.set(px, 142, pz);
+            const crown2 = new THREE.Mesh(
+              new THREE.ConeGeometry(54, 34, 7),
+              new THREE.MeshStandardMaterial({ color: 0x059669 })
+            );
+            crown2.rotation.y = 0.5;
+            crown2.position.set(px, 155, pz);
+            worldGroup.add(trunk, crown1, crown2);
+          }
+        }
+      }
+    }
+
+    // Construir la pista LIMPIA (sin muros extra que se crucen ni se traspasen)
     function build3DTrack(m) {
       while (worldGroup.children.length > 0) {
         worldGroup.remove(worldGroup.children[0]);
       }
 
       scene.background = new THREE.Color(m.skyColor);
-      scene.fog = new THREE.Fog(m.fogColor, 650, 2600);
+      scene.fog = new THREE.Fog(m.fogColor, 950, 3800);
 
-      // Suelo gigante del mapa
+      // Suelo amplio del mapa
       const ground = new THREE.Mesh(
-        new THREE.PlaneGeometry(6000, 6000),
+        new THREE.PlaneGeometry(9000, 9000),
         new THREE.MeshStandardMaterial({ color: m.groundColor, roughness: 0.9 })
       );
       ground.rotation.x = -Math.PI / 2;
-      ground.position.set(1100, -1, 650);
+      ground.position.set(2100, -1.5, 1300);
       worldGroup.add(ground);
 
-      // Segmentos de carretera 3D + Muros laterales luminosos
-      const roadMat = new THREE.MeshStandardMaterial({ color: m.asphaltColor, roughness: 0.75 });
-      const curbMatA = new THREE.MeshStandardMaterial({ color: m.curbA });
-      const curbMatB = new THREE.MeshStandardMaterial({ color: m.curbB });
-      const wallMat = new THREE.MeshStandardMaterial({ color: m.wallColor, emissive: m.wallColor, emissiveIntensity: 0.25 });
+      // En Costa Tropical añadir océano turquesa rodeando la isla
+      if (m.id === "tropical") {
+        const ocean = new THREE.Mesh(
+          new THREE.PlaneGeometry(14000, 14000),
+          new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.3 })
+        );
+        ocean.rotation.x = -Math.PI / 2;
+        ocean.position.set(2100, -2.5, 1300);
+        worldGroup.add(ocean);
+      }
 
+      // Cinta continua y limpia de carretera + bordillo plano al ras del suelo
+      const roadMat = new THREE.MeshStandardMaterial({ color: m.asphaltColor, roughness: 0.8 });
+      const curbMatA = new THREE.MeshStandardMaterial({ color: m.curbA, roughness: 0.6 });
+      const curbMatB = new THREE.MeshStandardMaterial({ color: m.curbB, roughness: 0.6 });
       const roadWidth = m.roadHalf * 2;
+      const curbWidth = roadWidth + 28;
+
       for (let i = 0; i < m.points.length; i++) {
         const a = m.points[i];
         const b = m.points[(i + 1) % m.points.length];
@@ -1187,114 +1398,63 @@
         const midX = (a.x + b.x) / 2;
         const midZ = (a.z + b.z) / 2;
 
-        // Tramo de asfalto
-        const seg = new THREE.Mesh(new THREE.BoxGeometry(roadWidth, 2, len + roadWidth * 0.7), roadMat);
+        // Bordillo plano exterior
+        const curbDisk = new THREE.Mesh(
+          new THREE.CylinderGeometry(curbWidth / 2, curbWidth / 2, 0.8, 16),
+          i % 2 === 0 ? curbMatA : curbMatB
+        );
+        curbDisk.position.set(a.x, -0.4, a.z);
+        worldGroup.add(curbDisk);
+
+        // Disco de unión circular para curvas 100% lisas y sin esquinas salidas
+        const joint = new THREE.Mesh(
+          new THREE.CylinderGeometry(m.roadHalf, m.roadHalf, 1.2, 18),
+          roadMat
+        );
+        joint.position.set(a.x, 0, a.z);
+        worldGroup.add(joint);
+
+        // Tramo recto limpio entre puntos suavizados
+        const seg = new THREE.Mesh(new THREE.BoxGeometry(roadWidth, 1.2, len), roadMat);
         seg.position.set(midX, 0, midZ);
         seg.rotation.y = angle;
         worldGroup.add(seg);
-
-        // Muros izquierdo y derecho en relieve
-        [-m.roadHalf - 8, m.roadHalf + 8].forEach(offset => {
-          const wall = new THREE.Mesh(new THREE.BoxGeometry(14, 22, len + roadWidth * 0.6), wallMat);
-          wall.position.set(
-            midX + Math.cos(angle) * offset,
-            10,
-            midZ - Math.sin(angle) * offset
-          );
-          wall.rotation.y = angle;
-          worldGroup.add(wall);
-        });
-
-        // Bordillos bicolor
-        const curb = new THREE.Mesh(
-          new THREE.BoxGeometry(roadWidth + 16, 1.5, len * 0.45),
-          i % 2 === 0 ? curbMatA : curbMatB
-        );
-        curb.position.set(midX, -0.2, midZ);
-        curb.rotation.y = angle;
-        worldGroup.add(curb);
       }
 
       // Arco de Meta 3D (START / FINISH)
       const archGroup = new THREE.Group();
       const pillarMat = new THREE.MeshStandardMaterial({ color: 0xff2e93, emissive: 0xff2e93, emissiveIntensity: 0.4 });
-      const pL = new THREE.Mesh(new THREE.BoxGeometry(18, 120, 18), pillarMat);
-      pL.position.set(0, 60, -m.roadHalf - 10);
+      const pL = new THREE.Mesh(new THREE.BoxGeometry(22, 145, 22), pillarMat);
+      pL.position.set(0, 72, -m.roadHalf - 16);
       const pR = pL.clone();
-      pR.position.z = m.roadHalf + 10;
+      pR.position.z = m.roadHalf + 16;
       const topBar = new THREE.Mesh(
-        new THREE.BoxGeometry(22, 24, roadWidth + 40),
+        new THREE.BoxGeometry(26, 28, roadWidth + 54),
         new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffd166, emissiveIntensity: 0.3 })
       );
-      topBar.position.set(0, 115, 0);
+      topBar.position.set(0, 140, 0);
       const checkerStrip = new THREE.Mesh(
-        new THREE.BoxGeometry(28, 2.5, roadWidth),
+        new THREE.BoxGeometry(34, 1.6, roadWidth),
         new THREE.MeshBasicMaterial({ color: 0xffffff })
       );
-      checkerStrip.position.set(0, 0.5, 0);
+      checkerStrip.position.set(0, 0.4, 0);
       archGroup.add(pL, pR, topBar, checkerStrip);
       archGroup.position.set(m.finishLine.x, 0, m.finishLine.z);
       worldGroup.add(archGroup);
 
-      // Almohadillas de Turbo 3D en pista
+      // Almohadillas de Turbo 3D
       m.boosts.forEach(pad => {
         const boostMesh = new THREE.Mesh(
-          new THREE.BoxGeometry(64, 3, 52),
+          new THREE.BoxGeometry(74, 1.8, 60),
           new THREE.MeshBasicMaterial({ color: 0x00f0ff })
         );
-        boostMesh.position.set(pad.x, 1.2, pad.z);
+        boostMesh.position.set(pad.x, 0.7, pad.z);
         boostMesh.rotation.y = -pad.angle;
         worldGroup.add(boostMesh);
       });
 
-      // Ambientación temática 3D alrededor de la pista
-      for (let i = 0; i < 42; i++) {
-        const px = ((i * 397) % 2600) - 200;
-        const pz = ((i * 521) % 1800) - 250;
-        const info = getClosestTrackInfo(px, pz, m.points);
-        if (info.dist < m.roadHalf + 95) continue; // No poner obstáculos dentro de la pista
-
-        if (m.id === "cyber") {
-          const h = 120 + (i % 5) * 75;
-          const bldg = new THREE.Mesh(
-            new THREE.BoxGeometry(85, h, 85),
-            new THREE.MeshStandardMaterial({
-              color: 0x130e2b,
-              emissive: i % 2 === 0 ? 0x00f0ff : 0xff2e93,
-              emissiveIntensity: 0.18
-            })
-          );
-          bldg.position.set(px, h / 2, pz);
-          worldGroup.add(bldg);
-        } else if (m.id === "volcano") {
-          const cone = new THREE.Mesh(
-            new THREE.ConeGeometry(80 + (i % 3) * 35, 190, 8),
-            new THREE.MeshStandardMaterial({ color: 0x3b120c, emissive: 0xff4500, emissiveIntensity: 0.25 })
-          );
-          cone.position.set(px, 95, pz);
-          worldGroup.add(cone);
-        } else if (m.id === "glacier") {
-          const crystal = new THREE.Mesh(
-            new THREE.ConeGeometry(45, 160 + (i % 4) * 30, 5),
-            new THREE.MeshStandardMaterial({ color: 0x7dd3fc, emissive: 0x38bdf8, emissiveIntensity: 0.2 })
-          );
-          crystal.position.set(px, 80, pz);
-          worldGroup.add(crystal);
-        } else if (m.id === "tropical") {
-          // Palmera estilizada 3D
-          const trunk = new THREE.Mesh(
-            new THREE.CylinderGeometry(7, 11, 110, 7),
-            new THREE.MeshStandardMaterial({ color: 0x92400e })
-          );
-          trunk.position.set(px, 55, pz);
-          const leaves = new THREE.Mesh(
-            new THREE.ConeGeometry(52, 36, 7),
-            new THREE.MeshStandardMaterial({ color: 0x10b981 })
-          );
-          leaves.position.set(px, 115, pz);
-          worldGroup.add(trunk, leaves);
-        }
-      }
+      // Decoración temática 3D rica fuera de la pista
+      addMapProps(m);
     }
 
     function setSelectedMap(mapId) {
@@ -1357,7 +1517,7 @@
           const kartMesh = createKartMesh3D(msg.color);
           scene.add(kartMesh);
 
-          const camera = new THREE.PerspectiveCamera(62, 16 / 9, 1, 3500);
+          const camera = new THREE.PerspectiveCamera(64, 16 / 9, 1, 4500);
 
           const playerObj = {
             id: conn.peer,
@@ -1367,6 +1527,7 @@
             mesh: kartMesh,
             camera,
             input: { steer: 0, gas: false, brake: false },
+            smoothSteer: 0,
             x: 0, z: 0, angle: 0, speed: 0,
             lap: 1, checkpoint: false,
             item: null,
@@ -1429,7 +1590,7 @@
         const abx = b.x - a.x;
         const abz = b.z - a.z;
         const lenSq = abx * abx + abz * abz;
-        let t = ((px - a.x) * abx + (pz - a.z) * abz) / lenSq;
+        let t = lenSq > 0 ? ((px - a.x) * abx + (pz - a.z) * abz) / lenSq : 0;
         t = Math.max(0, Math.min(1, t));
         const cx = a.x + t * abx;
         const cz = a.z + t * abz;
@@ -1446,7 +1607,7 @@
     function spawnItemBoxes3D() {
       itemBoxes.forEach(b => scene.remove(b.mesh));
       const m = getActiveMap();
-      const boxGeo = new THREE.BoxGeometry(28, 28, 28);
+      const boxGeo = new THREE.BoxGeometry(32, 32, 32);
       const boxMat = new THREE.MeshStandardMaterial({
         color: 0xffd166,
         emissive: 0xff8800,
@@ -1455,7 +1616,7 @@
       });
       itemBoxes = m.boxes.map(b => {
         const mesh = new THREE.Mesh(boxGeo, boxMat);
-        mesh.position.set(b.x, 22, b.z);
+        mesh.position.set(b.x, 24, b.z);
         scene.add(mesh);
         return { x: b.x, z: b.z, active: true, respawn: 0, mesh };
       });
@@ -1467,24 +1628,24 @@
       player.conn.send({ type: "ITEM_UPDATE", item: null });
 
       if (power === "TURBO") {
-        player.turboTimer = 120;
+        player.turboTimer = 130;
       } else if (power === "SHIELD") {
-        player.shieldTimer = 260;
+        player.shieldTimer = 280;
       } else if (power === "OIL") {
         const hzMesh = new THREE.Mesh(
-          new THREE.CylinderGeometry(22, 22, 3, 16),
+          new THREE.CylinderGeometry(26, 26, 2, 16),
           new THREE.MeshBasicMaterial({ color: 0xffd166 })
         );
-        const hx = player.x - Math.cos(player.angle) * 52;
-        const hz = player.z - Math.sin(player.angle) * 52;
-        hzMesh.position.set(hx, 2, hz);
+        const hx = player.x - Math.cos(player.angle) * 58;
+        const hz = player.z - Math.sin(player.angle) * 58;
+        hzMesh.position.set(hx, 1.5, hz);
         scene.add(hzMesh);
-        hazards.push({ x: hx, z: hz, owner: player.id, life: 800, mesh: hzMesh });
+        hazards.push({ x: hx, z: hz, owner: player.id, life: 900, mesh: hzMesh });
       } else if (power === "ZAP") {
         players.forEach(other => {
           if (other.id !== player.id && other.shieldTimer <= 0) {
-            other.slowTimer = 165;
-            other.conn.send({ type: "VIBRATE", ms: 280 });
+            other.slowTimer = 175;
+            other.conn.send({ type: "VIBRATE", ms: 260 });
           }
         });
       }
@@ -1506,7 +1667,7 @@
 
         if (idx === steps.length - 1) {
           canDrive = true;
-          players.forEach(p => p.conn.send({ type: "VIBRATE", ms: 150 }));
+          players.forEach(p => p.conn.send({ type: "VIBRATE", ms: 140 }));
           setTimeout(() => { overlay.style.display = "none"; }, 700);
         } else {
           idx++;
@@ -1514,6 +1675,34 @@
         }
       };
       showStep();
+    }
+
+    function setupSplitHudDOM() {
+      const hudLayer = document.getElementById("splitHudLayer");
+      hudLayer.innerHTML = "";
+      if (!raceRunning || players.length === 0) return;
+
+      players.forEach((p, idx) => {
+        const vp = document.createElement("div");
+        vp.className = "viewport-hud";
+        vp.id = `vpHud_${idx}`;
+        vp.innerHTML = `
+          <div class="vp-top-row">
+            <div class="vp-badge" style="border-color:${p.color};">
+              <span style="color:${p.color};">● ${p.name}</span>
+              <span id="vpLap_${idx}" style="color:var(--gold);">VUELTA 1/${TOTAL_LAPS}</span>
+            </div>
+            <div class="vp-item-box" id="vpItem_${idx}">📦</div>
+          </div>
+          <div class="vp-bottom-row">
+            <div class="vp-speed-pill" id="vpSpeed_${idx}">0 KM/H</div>
+            <div class="vp-minimap-box">
+              <canvas id="minimap_${idx}" width="136" height="92"></canvas>
+            </div>
+          </div>
+        `;
+        hudLayer.appendChild(vp);
+      });
     }
 
     function startRace() {
@@ -1531,6 +1720,7 @@
         p.z = slot.z;
         p.angle = slot.angle;
         p.speed = 0;
+        p.smoothSteer = 0;
         p.lap = 1;
         p.checkpoint = false;
         p.item = null;
@@ -1546,6 +1736,7 @@
       });
 
       raceRunning = true;
+      setupSplitHudDOM();
       runCountdown();
     }
 
@@ -1565,7 +1756,6 @@
     window.backToLobby = backToLobby;
 
     function updatePhysics() {
-      // Animar rotación de cajas misteriosas
       itemBoxes.forEach(box => {
         if (!box.active) {
           box.respawn--;
@@ -1575,7 +1765,7 @@
           }
         } else {
           box.mesh.rotation.y += 0.04;
-          box.mesh.position.y = 22 + Math.sin(Date.now() / 220) * 4;
+          box.mesh.position.y = 24 + Math.sin(Date.now() / 220) * 4;
         }
       });
 
@@ -1596,48 +1786,50 @@
 
           if (p.spinTimer > 0) {
             p.spinTimer--;
-            p.angle += 0.28;
-            p.speed *= 0.93;
+            p.angle += 0.26;
+            p.speed *= 0.94;
           } else {
-            const steerVal = typeof p.input.steer === "number" ? p.input.steer : 0;
-            p.angle += steerVal * 0.055;
+            const targetSteer = typeof p.input.steer === "number" ? p.input.steer : 0;
+            // Interpolación fluida de giro para una respuesta precisa con el joystick
+            p.smoothSteer += (targetSteer - p.smoothSteer) * 0.28;
+            const speedFactor = Math.min(1, Math.abs(p.speed) / 4.5 + 0.35);
+            p.angle += p.smoothSteer * 0.052 * speedFactor;
 
-            let maxSpeed = 11.2;
-            if (p.turboTimer > 0) maxSpeed = 16.5;
-            if (p.slowTimer > 0) maxSpeed = 5.8;
+            let maxSpeed = 14.5;
+            if (p.turboTimer > 0) maxSpeed = 21.0;
+            if (p.slowTimer > 0) maxSpeed = 7.5;
 
-            if (p.input.gas) p.speed += 0.44;
-            else if (p.input.brake) p.speed -= 0.40;
-            else p.speed *= 0.96;
+            if (p.input.gas) p.speed += 0.56;
+            else if (p.input.brake) p.speed -= 0.52;
+            else p.speed *= 0.965;
 
-            p.speed = Math.max(-4.2, Math.min(maxSpeed, p.speed));
+            p.speed = Math.max(-5.5, Math.min(maxSpeed, p.speed));
           }
 
           p.x += Math.cos(p.angle) * p.speed;
           p.z += Math.sin(p.angle) * p.speed;
 
-          // Muros sólidos 3D
-          const maxOffset = m.roadHalf - 26;
+          // Límite suave de borde de pista (sin muros que obstruyan la vista)
+          const maxOffset = m.roadHalf - 22;
           const trackInfo = getClosestTrackInfo(p.x, p.z, m.points);
           if (trackInfo.dist > maxOffset) {
             const nx = (p.x - trackInfo.cx) / trackInfo.dist;
             const nz = (p.z - trackInfo.cz) / trackInfo.dist;
             p.x = trackInfo.cx + nx * maxOffset;
             p.z = trackInfo.cz + nz * maxOffset;
-            p.speed *= 0.72;
-            if (Math.abs(p.speed) > 3.5) p.conn.send({ type: "VIBRATE", ms: 45 });
+            p.speed *= 0.85;
           }
 
           // Almohadillas Turbo
           m.boosts.forEach(pad => {
-            if (Math.hypot(p.x - pad.x, p.z - pad.z) < 46) {
-              p.turboTimer = Math.max(p.turboTimer, 50);
+            if (Math.hypot(p.x - pad.x, p.z - pad.z) < 58) {
+              p.turboTimer = Math.max(p.turboTimer, 55);
             }
           });
 
           // Cajas Misteriosas
           itemBoxes.forEach(box => {
-            if (box.active && Math.hypot(p.x - box.x, p.z - box.z) < 44) {
+            if (box.active && Math.hypot(p.x - box.x, p.z - box.z) < 52) {
               box.active = false;
               box.mesh.visible = false;
               box.respawn = 220;
@@ -1650,19 +1842,19 @@
 
           // Trampas de Aceite
           hazards.forEach((h, idx) => {
-            if (h.owner !== p.id && Math.hypot(p.x - h.x, p.z - h.z) < 34) {
+            if (h.owner !== p.id && Math.hypot(p.x - h.x, p.z - h.z) < 40) {
               scene.remove(h.mesh);
               hazards.splice(idx, 1);
               if (p.shieldTimer <= 0) {
-                p.spinTimer = 52;
-                p.conn.send({ type: "VIBRATE", ms: 240 });
+                p.spinTimer = 50;
+                p.conn.send({ type: "VIBRATE", ms: 220 });
               }
             }
           });
 
-          // Vueltas
-          if (p.z > 880) p.checkpoint = true;
-          if (p.checkpoint && p.z < 390 && Math.abs(p.x - m.finishLine.x) < 95) {
+          // Detección de vueltas en circuitos grandes
+          if (p.z > m.checkpointZ) p.checkpoint = true;
+          if (p.checkpoint && p.z < m.finishMaxZ && Math.abs(p.x - m.finishLine.x) < 160) {
             p.checkpoint = false;
             p.lap++;
             p.conn.send({ type: "LAP_UPDATE", lap: Math.min(p.lap, TOTAL_LAPS) });
@@ -1677,20 +1869,78 @@
 
         // Sincronizar modelo 3D del Kart
         p.mesh.position.set(p.x, 1, p.z);
-        // En Three.js +Z es frente, nuestra física usa angle=0 hacia +X
         p.mesh.rotation.y = Math.PI / 2 - p.angle;
         const scale = p.slowTimer > 0 ? 0.68 : 1;
         p.mesh.scale.set(scale, scale, scale);
 
-        const steerVal = typeof p.input.steer === "number" ? p.input.steer : 0;
-        p.mesh.userData.wheels[0].rotation.y = -steerVal * 0.45;
-        p.mesh.userData.wheels[1].rotation.y = -steerVal * 0.45;
+        p.mesh.userData.wheels[0].rotation.y = -p.smoothSteer * 0.45;
+        p.mesh.userData.wheels[1].rotation.y = -p.smoothSteer * 0.45;
         p.mesh.userData.flame.visible = p.turboTimer > 0;
         p.mesh.userData.shield.visible = p.shieldTimer > 0;
       });
     }
 
-    // Renderizado en Pantalla Dividida 3D (Cámara 3ª persona detrás de cada jugador)
+    // Dibujar minimapa en la esquina de cada cuadrícula de jugador
+    function drawPlayerMinimap(canvasEl, m, allPlayers, focusPlayer) {
+      if (!canvasEl) return;
+      const ctx = canvasEl.getContext("2d");
+      const mw = canvasEl.width;
+      const mh = canvasEl.height;
+      ctx.clearRect(0, 0, mw, mh);
+
+      // Calcular límites del circuito para centrarlo en el minimapa
+      let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+      m.points.forEach(pt => {
+        if (pt.x < minX) minX = pt.x;
+        if (pt.x > maxX) maxX = pt.x;
+        if (pt.z < minZ) minZ = pt.z;
+        if (pt.z > maxZ) maxZ = pt.z;
+      });
+      const pad = 12;
+      const scaleX = (mw - pad * 2) / Math.max(1, maxX - minX);
+      const scaleZ = (mh - pad * 2) / Math.max(1, maxZ - minZ);
+      const sc = Math.min(scaleX, scaleZ);
+      const offX = (mw - (maxX - minX) * sc) / 2;
+      const offZ = (mh - (maxZ - minZ) * sc) / 2;
+
+      const toMapX = (x) => offX + (x - minX) * sc;
+      const toMapY = (z) => offZ + (z - minZ) * sc;
+
+      // Trazo de pista
+      ctx.beginPath();
+      m.points.forEach((pt, idx) => {
+        const mx = toMapX(pt.x);
+        const my = toMapY(pt.z);
+        if (idx === 0) ctx.moveTo(mx, my);
+        else ctx.lineTo(mx, my);
+      });
+      ctx.closePath();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.32)";
+      ctx.stroke();
+
+      // Punto blanco de línea de meta
+      ctx.fillStyle = "#ffd166";
+      ctx.fillRect(toMapX(m.finishLine.x) - 2.5, toMapY(m.finishLine.z) - 2.5, 5, 5);
+
+      // Puntos de cada jugador
+      allPlayers.forEach(pl => {
+        const px = toMapX(pl.x);
+        const py = toMapY(pl.z);
+        const isMe = pl.id === focusPlayer.id;
+
+        ctx.beginPath();
+        ctx.arc(px, py, isMe ? 4.8 : 3.4, 0, Math.PI * 2);
+        ctx.fillStyle = pl.color;
+        ctx.fill();
+        if (isMe) {
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = "#ffffff";
+          ctx.stroke();
+        }
+      });
+    }
+
     function renderSplitScreen3D() {
       const w = window.innerWidth;
       const h = window.innerHeight;
@@ -1699,15 +1949,14 @@
       if (count === 0) {
         renderer.setViewport(0, 0, w, h);
         renderer.setScissor(0, 0, w, h);
-        const demoCam = new THREE.PerspectiveCamera(60, w / h, 1, 3500);
-        demoCam.position.set(1100, 950, 1450);
-        demoCam.lookAt(1100, 0, 620);
+        const demoCam = new THREE.PerspectiveCamera(60, w / h, 1, 4800);
+        demoCam.position.set(2100, 1750, 2850);
+        demoCam.lookAt(2100, 0, 1250);
         renderer.render(scene, demoCam);
         return;
       }
 
-      const hudLayer = document.getElementById("splitHudLayer");
-      let hudHtml = "";
+      const m = getActiveMap();
 
       players.forEach((p, idx) => {
         let vx = 0, vy = 0, vw = w, vh = h;
@@ -1723,21 +1972,21 @@
           const col = idx % 2;
           const row = Math.floor(idx / 2);
           vx = col * vw;
-          // WebGL tiene Y=0 abajo
           vy = (1 - row) * vh;
           cssLeft = col * vw;
           cssTop = row * vh;
         }
 
-        // Cámara detrás y ligeramente arriba del kart (estilo Crash Team Racing)
-        const camDist = p.turboTimer > 0 ? 112 : 95;
-        const camHeight = 46;
-        const targetCamX = p.x - Math.cos(p.angle) * camDist;
-        const targetCamZ = p.z - Math.sin(p.angle) * camDist;
+        // Cámara 3ª persona estilo Crash Team Racing con ligero desplazamiento lateral al girar
+        const camDist = p.turboTimer > 0 ? 120 : 102;
+        const camHeight = 48;
+        const sideOffset = p.smoothSteer * 14;
+        const targetCamX = p.x - Math.cos(p.angle) * camDist - Math.sin(p.angle) * sideOffset;
+        const targetCamZ = p.z - Math.sin(p.angle) * camDist + Math.cos(p.angle) * sideOffset;
 
-        p.camera.position.lerp(new THREE.Vector3(targetCamX, camHeight, targetCamZ), 0.22);
-        const lookX = p.x + Math.cos(p.angle) * 110;
-        const lookZ = p.z + Math.sin(p.angle) * 110;
+        p.camera.position.lerp(new THREE.Vector3(targetCamX, camHeight, targetCamZ), 0.24);
+        const lookX = p.x + Math.cos(p.angle) * 125;
+        const lookZ = p.z + Math.sin(p.angle) * 125;
         p.camera.lookAt(lookX, 16, lookZ);
         p.camera.aspect = vw / vh;
         p.camera.updateProjectionMatrix();
@@ -1747,19 +1996,25 @@
         renderer.render(scene, p.camera);
 
         if (raceRunning) {
-          hudHtml += `
-            <div class="viewport-hud" style="left:${cssLeft}px; top:${cssTop}px; width:${vw}px; height:${vh}px;">
-              <div class="vp-badge" style="border-color:${p.color};">
-                <span style="color:${p.color};">● ${p.name}</span>
-                <span style="color:var(--gold);">VUELTA ${Math.min(p.lap, TOTAL_LAPS)}/${TOTAL_LAPS}</span>
-              </div>
-              <div class="vp-item-box">${p.item ? p.item.icon : "📦"}</div>
-            </div>
-          `;
+          const vpEl = document.getElementById(`vpHud_${idx}`);
+          if (vpEl) {
+            vpEl.style.left = cssLeft + "px";
+            vpEl.style.top = cssTop + "px";
+            vpEl.style.width = vw + "px";
+            vpEl.style.height = vh + "px";
+          }
+          const lapEl = document.getElementById(`vpLap_${idx}`);
+          if (lapEl) lapEl.textContent = `VUELTA ${Math.min(p.lap, TOTAL_LAPS)}/${TOTAL_LAPS}`;
+
+          const itemEl = document.getElementById(`vpItem_${idx}`);
+          if (itemEl) itemEl.textContent = p.item ? p.item.icon : "📦";
+
+          const speedEl = document.getElementById(`vpSpeed_${idx}`);
+          if (speedEl) speedEl.textContent = `${Math.round(Math.abs(p.speed) * 11)} KM/H`;
+
+          drawPlayerMinimap(document.getElementById(`minimap_${idx}`), m, players, p);
         }
       });
-
-      if (raceRunning) hudLayer.innerHTML = hudHtml;
     }
 
     function loop() {
