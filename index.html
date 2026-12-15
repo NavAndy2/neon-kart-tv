@@ -305,7 +305,7 @@
     }
     .pad-deck {
       flex: 1; display: grid;
-      grid-template-columns: 1.1fr 1.25fr 1.1fr;
+      grid-template-columns: 1.05fr 1.35fr 1.05fr;
       gap: 10px; align-items: center;
     }
     .joystick-zone {
@@ -313,7 +313,7 @@
       height: 100%; position: relative; touch-action: none;
     }
     .joystick-base {
-      width: 176px; height: 176px; border-radius: 50%;
+      width: 172px; height: 172px; border-radius: 50%;
       background: radial-gradient(circle, #334155 30%, #1e293b 100%);
       border: 3px solid rgba(255, 255, 255, 0.35);
       box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.7), 0 8px 20px rgba(0, 0, 0, 0.4);
@@ -328,12 +328,12 @@
       pointer-events: none;
     }
     .joystick-ring {
-      width: 116px; height: 116px; border-radius: 50%;
+      width: 112px; height: 112px; border-radius: 50%;
       border: 1px dashed rgba(255,255,255,0.2);
       pointer-events: none;
     }
     .joystick-knob {
-      width: 74px; height: 74px; border-radius: 50%;
+      width: 72px; height: 72px; border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #ffffff, #38bdf8 55%, #0284c7 100%);
       border: 3px solid #ffffff;
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.65);
@@ -360,14 +360,14 @@
     }
     .pov-screen-frame {
       width: 100%;
-      max-width: 280px;
-      height: 118px;
+      max-width: 310px;
+      height: 126px;
       background: #090d16;
       border: 2.5px solid #38bdf8;
       border-radius: 16px;
       overflow: hidden;
       position: relative;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4), inset 0 0 12px rgba(0,0,0,0.85);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.42), inset 0 0 12px rgba(0,0,0,0.85);
     }
     canvas#povCanvas {
       width: 100%;
@@ -380,12 +380,12 @@
       font-size: 0.6rem;
       font-weight: 900;
       color: #38bdf8;
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.85);
       padding: 2px 7px;
       border-radius: 6px;
       letter-spacing: 0.8px;
       pointer-events: none;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.4);
     }
     .pov-speed-tag {
       position: absolute;
@@ -393,11 +393,11 @@
       font-size: 0.62rem;
       font-weight: 900;
       color: #facc15;
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.85);
       padding: 2px 7px;
       border-radius: 6px;
       pointer-events: none;
-      border: 1px solid rgba(250, 204, 21, 0.35);
+      border: 1px solid rgba(250, 204, 21, 0.4);
     }
 
     .power-orb-wrap {
@@ -410,7 +410,7 @@
       box-shadow: 0 0 22px rgba(245, 158, 11, 0.75);
     }
     .btn-power {
-      width: 102px; height: 102px; border-radius: 50%;
+      width: 96px; height: 96px; border-radius: 50%;
       border: 3px solid rgba(255, 255, 255, 0.18);
       background: radial-gradient(circle at 35% 25%, #334155 0%, #1e293b 85%);
       color: #94a3b8; font-weight: 900;
@@ -624,8 +624,8 @@
 
           <div class="power-orb-wrap" id="powerOrbWrap">
             <button class="btn-power" id="btnItem">
-              <span id="itemEmoji" style="font-size:2.3rem;">📦</span>
-              <span id="itemLabel" style="font-size:0.68rem; letter-spacing:0.8px;">SIN PODER</span>
+              <span id="itemEmoji" style="font-size:2.15rem;">📦</span>
+              <span id="itemLabel" style="font-size:0.65rem; letter-spacing:0.8px;">SIN PODER</span>
             </button>
           </div>
         </div>
@@ -1141,7 +1141,6 @@
     }
   ];
 
-  // Función auxiliar para alinear cualquier objeto a la tangente exacta de la pista más cercana
   function getTrackTangentAt(x, z, points) {
     let bestIdx = 0;
     let bestDist = Infinity;
@@ -1160,7 +1159,6 @@
     };
   }
 
-  // Escala ampliada (+68% de longitud) y muestreo suavizado de alta precisión
   const WORLD_SCALE = 1.68;
   MAPS.forEach(m => {
     m.roadHalf = Math.round(m.roadHalf * 1.15);
@@ -1432,13 +1430,13 @@
     });
 
     // =====================================================================
-    // RENDERIZADO HD DE LA CÁMARA POV EN EL CELULAR (RETINA + NEAR-PLANE CLIPPING)
+    // RENDERIZADO HD DE LA CÁMARA POV (CINTA CONTINUA UNIDA + RAYAS 3D REALES)
     // =====================================================================
     const povFrame = document.getElementById("povFrame");
     const povCanvas = document.getElementById("povCanvas");
     const povCtx = povCanvas.getContext("2d", { alpha: false });
-    let povW = 280;
-    let povH = 118;
+    let povW = 310;
+    let povH = 126;
 
     function resizePovCanvas() {
       const rect = povFrame.getBoundingClientRect();
@@ -1457,7 +1455,13 @@
       return "#" + num.toString(16).padStart(6, "0");
     }
 
-    // Recorte exacto en el plano cercano (z = nearZ) para evitar distorsiones de perspectiva
+    function shadeHex(num, factor) {
+      const r = Math.min(255, Math.max(0, Math.round(((num >> 16) & 255) * factor)));
+      const g = Math.min(255, Math.max(0, Math.round(((num >> 8) & 255) * factor)));
+      const b = Math.min(255, Math.max(0, Math.round((num & 255) * factor)));
+      return `rgb(${r},${g},${b})`;
+    }
+
     function clipSegmentToNearPlane(pA, pB, nearZ) {
       const aIn = pA.z >= nearZ;
       const bIn = pB.z >= nearZ;
@@ -1471,6 +1475,18 @@
       return aIn ? [pA, inter] : [inter, pB];
     }
 
+    // Dibuja una franja trapezoidal continua entre dos secciones transversales de la pista
+    function fillRoadQuad(ctx, s1L, s1R, s2L, s2R, fillStyle) {
+      ctx.fillStyle = fillStyle;
+      ctx.beginPath();
+      ctx.moveTo(s1L.sx, s1L.sy);
+      ctx.lineTo(s1R.sx, s1R.sy);
+      ctx.lineTo(s2R.sx, s2R.sy);
+      ctx.lineTo(s2L.sx, s2L.sy);
+      ctx.closePath();
+      ctx.fill();
+    }
+
     function renderMobilePOV() {
       requestAnimationFrame(renderMobilePOV);
       if (document.getElementById("padControls").style.display === "none") return;
@@ -1480,27 +1496,27 @@
       const m = MAPS.find(mp => mp.id === currentMapId) || MAPS[0];
 
       // 1. Cielo degradado HD
-      const horizonY = h * 0.42;
+      const horizonY = h * 0.41;
       const skyGrad = povCtx.createLinearGradient(0, 0, 0, horizonY);
       skyGrad.addColorStop(0, hexToCss(m.skyTop));
       skyGrad.addColorStop(1, hexToCss(m.skyHorizon));
       povCtx.fillStyle = skyGrad;
       povCtx.fillRect(0, 0, w, horizonY + 1);
 
-      // Montañas suaves en el horizonte para mayor profundidad visual
-      povCtx.fillStyle = m.id === "volcano" ? "#1c1917" : (m.id === "glacier" ? "#cbd5e1" : "rgba(15, 23, 42, 0.22)");
-      const yawOffset = povState.me ? ((povState.me.angle * 90) % w) : 0;
+      // Silueta de montañas en el horizonte
+      povCtx.fillStyle = m.id === "volcano" ? "#1c1917" : (m.id === "glacier" ? "#cbd5e1" : "rgba(15, 23, 42, 0.24)");
+      const yawOffset = povState.me ? ((povState.me.angle * 110) % w) : 0;
       for (let k = -1; k <= 3; k++) {
         const baseX = k * (w * 0.45) - yawOffset;
         povCtx.beginPath();
         povCtx.moveTo(baseX, horizonY);
-        povCtx.lineTo(baseX + w * 0.22, horizonY - 14);
+        povCtx.lineTo(baseX + w * 0.22, horizonY - 13);
         povCtx.lineTo(baseX + w * 0.45, horizonY);
         povCtx.closePath();
         povCtx.fill();
       }
 
-      // 2. Terreno con degradado de profundidad
+      // 2. Terreno exterior con degradado de profundidad
       const groundGrad = povCtx.createLinearGradient(0, horizonY, 0, h);
       groundGrad.addColorStop(0, hexToCss(m.groundAccent));
       groundGrad.addColorStop(1, hexToCss(m.groundColor));
@@ -1509,8 +1525,8 @@
 
       const me = povState.me;
       const focal = w * 0.68;
-      const camH = 30;
-      const nearZ = 22;
+      const camH = 31;
+      const nearZ = 20;
 
       function toCamSpace(wx, wz) {
         const dx = wx - me.x;
@@ -1547,108 +1563,174 @@
           if (d < bestDist) { bestDist = d; closestIdx = i; }
         }
 
-        const roadHalf = m.roadHalf;
-        const curbHalf = roadHalf + 30;
         const nPts = m.points.length;
-        const drawSteps = 64;
+        const drawSteps = 72;
 
-        for (let step = drawSteps; step >= 0; step--) {
-          const idx1 = (closestIdx + step - 1 + nPts) % nPts;
-          const idx2 = (closestIdx + step) % nPts;
-          const p1 = m.points[idx1];
-          const p2 = m.points[idx2];
+        // Precalcular secciones transversales continuas (vértices compartidos sin grietas)
+        const sections = [];
+        for (let step = -2; step <= drawSteps; step++) {
+          const idx = (closestIdx + step + nPts) % nPts;
+          const prev = m.points[(idx - 1 + nPts) % nPts];
+          const curr = m.points[idx];
+          const next = m.points[(idx + 1) % nPts];
 
-          const tx = p2.x - p1.x;
-          const tz = p2.z - p1.z;
-          const len = Math.hypot(tx, tz) || 1;
-          const nx = -tz / len;
-          const nz = tx / len;
+          // Normal suavizada promedio entre segmento anterior y siguiente para unión perfecta
+          let tx1 = curr.x - prev.x, tz1 = curr.z - prev.z;
+          const l1 = Math.hypot(tx1, tz1) || 1;
+          tx1 /= l1; tz1 /= l1;
 
-          const c1L = toCamSpace(p1.x - nx * curbHalf, p1.z - nz * curbHalf);
-          const c1R = toCamSpace(p1.x + nx * curbHalf, p1.z + nz * curbHalf);
-          const c2L = toCamSpace(p2.x - nx * curbHalf, p2.z - nz * curbHalf);
-          const c2R = toCamSpace(p2.x + nx * curbHalf, p2.z + nz * curbHalf);
+          let tx2 = next.x - curr.x, tz2 = next.z - curr.z;
+          const l2 = Math.hypot(tx2, tz2) || 1;
+          tx2 /= l2; tz2 /= l2;
 
-          const clipCL = clipSegmentToNearPlane(c1L, c2L, nearZ);
-          const clipCR = clipSegmentToNearPlane(c1R, c2R, nearZ);
+          let tx = tx1 + tx2, tz = tz1 + tz2;
+          const tl = Math.hypot(tx, tz) || 1;
+          tx /= tl; tz /= tl;
 
-          if (clipCL && clipCR) {
-            const sc1L = camToScreen(clipCL[0].x, clipCL[0].z);
-            const sc2L = camToScreen(clipCL[1].x, clipCL[1].z);
-            const sc1R = camToScreen(clipCR[0].x, clipCR[0].z);
-            const sc2R = camToScreen(clipCR[1].x, clipCR[1].z);
+          const nx = -tz;
+          const nz = tx;
 
-            // Bordillos limpios
-            povCtx.fillStyle = (Math.floor(idx1 / 2) % 2 === 0) ? hexToCss(m.curbA) : hexToCss(m.curbB);
-            povCtx.beginPath();
-            povCtx.moveTo(sc1L.sx, sc1L.sy);
-            povCtx.lineTo(sc1R.sx, sc1R.sy);
-            povCtx.lineTo(sc2R.sx, sc2R.sy);
-            povCtx.lineTo(sc2L.sx, sc2L.sy);
-            povCtx.closePath();
-            povCtx.fill();
+          const centerCam = toCamSpace(curr.x, curr.z);
+          // Vector normal proyectado al espacio de cámara (solo rotación)
+          const cosA = Math.cos(me.angle);
+          const sinA = Math.sin(me.angle);
+          const normCamX = -nx * sinA + nz * cosA;
+          const normCamZ = nx * cosA + nz * sinA;
+
+          sections.push({
+            globalIdx: idx,
+            centerCam,
+            normCamX,
+            normCamZ
+          });
+        }
+
+        const roadHalf = m.roadHalf;
+        const curbHalf = roadHalf + 34;
+        const edgeInner = roadHalf - 16;
+        const edgeOuter = roadHalf - 4;
+        const dashHalf = 9;
+
+        // Dibujar de atrás hacia adelante (orden pintor)
+        for (let i = sections.length - 2; i >= 0; i--) {
+          const sA = sections[i];
+          const sB = sections[i + 1];
+
+          // Construir bordes exteriores del bordillo en espacio de cámara y recortar juntos
+          const cAL = { x: sA.centerCam.x - sA.normCamX * curbHalf, z: sA.centerCam.z - sA.normCamZ * curbHalf };
+          const cAR = { x: sA.centerCam.x + sA.normCamX * curbHalf, z: sA.centerCam.z + sA.normCamZ * curbHalf };
+          const cBL = { x: sB.centerCam.x - sB.normCamX * curbHalf, z: sB.centerCam.z - sB.normCamZ * curbHalf };
+          const cBR = { x: sB.centerCam.x + sB.normCamX * curbHalf, z: sB.centerCam.z + sB.normCamZ * curbHalf };
+
+          const clipL = clipSegmentToNearPlane(cAL, cBL, nearZ);
+          const clipR = clipSegmentToNearPlane(cAR, cBR, nearZ);
+          if (!clipL || !clipR) continue;
+
+          // Interpolar fracciones tA y tB exactas en caso de recorte en el plano cercano
+          const tL0 = cBL.z !== cAL.z ? (clipL[0].z - cAL.z) / (cBL.z - cAL.z) : 0;
+          const tL1 = cBL.z !== cAL.z ? (clipL[1].z - cAL.z) / (cBL.z - cAL.z) : 1;
+          const tR0 = cBR.z !== cAR.z ? (clipR[0].z - cAR.z) / (cBR.z - cAR.z) : 0;
+          const tR1 = cBR.z !== cAR.z ? (clipR[1].z - cAR.z) / (cBR.z - cAR.z) : 1;
+          const tStart = Math.max(tL0, tR0);
+          const tEnd = Math.min(tL1, tR1);
+          if (tEnd <= tStart) continue;
+
+          function interpSection(t) {
+            const cx = sA.centerCam.x + (sB.centerCam.x - sA.centerCam.x) * t;
+            const cz = Math.max(nearZ, sA.centerCam.z + (sB.centerCam.z - sA.centerCam.z) * t);
+            const nx = sA.normCamX + (sB.normCamX - sA.normCamX) * t;
+            const nz = sA.normCamZ + (sB.normCamZ - sA.normCamZ) * t;
+            return { cx, cz, nx, nz };
           }
 
-          const r1L = toCamSpace(p1.x - nx * roadHalf, p1.z - nz * roadHalf);
-          const r1R = toCamSpace(p1.x + nx * roadHalf, p1.z + nz * roadHalf);
-          const r2L = toCamSpace(p2.x - nx * roadHalf, p2.z - nz * roadHalf);
-          const r2R = toCamSpace(p2.x + nx * roadHalf, p2.z + nz * roadHalf);
+          const sec1 = interpSection(tStart);
+          const sec2 = interpSection(tEnd);
 
-          const clipRL = clipSegmentToNearPlane(r1L, r2L, nearZ);
-          const clipRR = clipSegmentToNearPlane(r1R, r2R, nearZ);
+          function sampleWidth(sec, offset) {
+            const x = sec.cx + sec.nx * offset;
+            const z = Math.max(nearZ, sec.cz + sec.nz * offset);
+            return camToScreen(x, z);
+          }
 
-          if (clipRL && clipRR) {
-            const sr1L = camToScreen(clipRL[0].x, clipRL[0].z);
-            const sr2L = camToScreen(clipRL[1].x, clipRL[1].z);
-            const sr1R = camToScreen(clipRR[0].x, clipRR[0].z);
-            const sr2R = camToScreen(clipRR[1].x, clipRR[1].z);
+          // Factor de sombreado suave según la distancia para dar relieve realista al concreto
+          const distFactor = Math.max(0.76, 1 - (sec1.cz / 6500) * 0.24);
+          const isEvenBlock = Math.floor(sA.globalIdx / 2) % 2 === 0;
 
-            // Asfalto gris limpio sin grietas ni costuras
-            povCtx.fillStyle = hexToCss(m.asphaltColor);
-            povCtx.beginPath();
-            povCtx.moveTo(sr1L.sx, sr1L.sy);
-            povCtx.lineTo(sr1R.sx, sr1R.sy);
-            povCtx.lineTo(sr2R.sx, sr2R.sy);
-            povCtx.lineTo(sr2L.sx, sr2L.sy);
-            povCtx.closePath();
-            povCtx.fill();
+          // 1. Bordillos bicolores en ambos lados
+          const sc1CL = sampleWidth(sec1, -curbHalf);
+          const sc1CR = sampleWidth(sec1, curbHalf);
+          const sc2CL = sampleWidth(sec2, -curbHalf);
+          const sc2CR = sampleWidth(sec2, curbHalf);
+          const curbHex = isEvenBlock ? m.curbA : m.curbB;
+          fillRoadQuad(povCtx, sc1CL, sc1CR, sc2CL, sc2CR, shadeHex(curbHex, distFactor));
 
-            // Línea central amarilla discontinua suavizada
-            if (Math.floor(idx1 / 2) % 2 === 0) {
-              const m1Cam = toCamSpace(p1.x, p1.z);
-              const m2Cam = toCamSpace(p2.x, p2.z);
-              const clipM = clipSegmentToNearPlane(m1Cam, m2Cam, nearZ);
-              if (clipM) {
-                const sm1 = camToScreen(clipM[0].x, clipM[0].z);
-                const sm2 = camToScreen(clipM[1].x, clipM[1].z);
-                povCtx.strokeStyle = m.id === "glacier" ? "#7dd3fc" : "#facc15";
-                povCtx.lineWidth = Math.max(1.2, sm1.scale * 11);
-                povCtx.beginPath();
-                povCtx.moveTo(sm1.sx, sm1.sy);
-                povCtx.lineTo(sm2.sx, sm2.sy);
-                povCtx.stroke();
-              }
-            }
+          // 2. Superficie de concreto/asfalto continua (con ligero solape de 0.6px en Y para unión 100% hermética)
+          const sr1L = sampleWidth(sec1, -roadHalf);
+          const sr1R = sampleWidth(sec1, roadHalf);
+          const sr2L = sampleWidth(sec2, -roadHalf);
+          const sr2R = sampleWidth(sec2, roadHalf);
+          sr1L.sy += 0.6; sr1R.sy += 0.6;
+          sr2L.sy -= 0.6; sr2R.sy -= 0.6;
+          fillRoadQuad(povCtx, sr1L, sr1R, sr2L, sr2R, shadeHex(m.asphaltColor, distFactor));
+
+          // 3. Líneas blancas continuas de arcén proyectadas en perspectiva 3D
+          const stripeColor = shadeHex(0xf8fafc, distFactor);
+          fillRoadQuad(
+            povCtx,
+            sampleWidth(sec1, -edgeOuter), sampleWidth(sec1, -edgeInner),
+            sampleWidth(sec2, -edgeOuter), sampleWidth(sec2, -edgeInner),
+            stripeColor
+          );
+          fillRoadQuad(
+            povCtx,
+            sampleWidth(sec1, edgeInner), sampleWidth(sec1, edgeOuter),
+            sampleWidth(sec2, edgeInner), sampleWidth(sec2, edgeOuter),
+            stripeColor
+          );
+
+          // 4. Rayas centrales discontinuas proyectadas como polígonos 3D (nítidas y sin vibración)
+          if (isEvenBlock) {
+            const dashHex = m.id === "glacier" ? 0x7dd3fc : 0xfacc15;
+            fillRoadQuad(
+              povCtx,
+              sampleWidth(sec1, -dashHalf), sampleWidth(sec1, dashHalf),
+              sampleWidth(sec2, -dashHalf), sampleWidth(sec2, dashHalf),
+              shadeHex(dashHex, distFactor)
+            );
+          }
+
+          // 5. Línea de meta a cuadros si coincide con este tramo
+          const dFinish = Math.hypot(
+            m.points[sA.globalIdx].x - m.finishLine.x,
+            m.points[sA.globalIdx].z - m.finishLine.z
+          );
+          if (dFinish < 75) {
+            fillRoadQuad(
+              povCtx,
+              sampleWidth(sec1, -roadHalf), sampleWidth(sec1, roadHalf),
+              sampleWidth(sec2, -roadHalf), sampleWidth(sec2, roadHalf),
+              (sA.globalIdx % 2 === 0) ? "#ffffff" : "#111827"
+            );
           }
         }
 
-        // Proyectar elementos 3D en pista (Boosts, Cajas, Barriles, Rivales)
+        // Proyectar elementos 3D sobre la pista (Boosts, Cajas, Barriles, Rivales)
         const worldSprites = [];
         m.boosts.forEach(pad => {
           const pr = projectPOV(pad.x, pad.z);
-          if (pr && pr.forward < 3200) worldSprites.push({ type: "BOOST", pr });
+          if (pr && pr.forward < 3400) worldSprites.push({ type: "BOOST", pr });
         });
         (povState.boxes || []).forEach(b => {
           const pr = projectPOV(b.x, b.z);
-          if (pr && pr.forward < 3200) worldSprites.push({ type: "BOX", pr });
+          if (pr && pr.forward < 3400) worldSprites.push({ type: "BOX", pr });
         });
         (povState.hazards || []).forEach(hz => {
           const pr = projectPOV(hz.x, hz.z);
-          if (pr && pr.forward < 3200) worldSprites.push({ type: "OIL", pr });
+          if (pr && pr.forward < 3400) worldSprites.push({ type: "OIL", pr });
         });
         (povState.rivals || []).forEach(rv => {
           const pr = projectPOV(rv.x, rv.z);
-          if (pr && pr.forward < 3800) worldSprites.push({ type: "KART", pr, color: rv.color, shield: rv.shield });
+          if (pr && pr.forward < 4000) worldSprites.push({ type: "KART", pr, color: rv.color, shield: rv.shield });
         });
 
         worldSprites.sort((a, b) => b.pr.forward - a.pr.forward);
@@ -1656,8 +1738,8 @@
         worldSprites.forEach(item => {
           const { sx, sy, scale } = item.pr;
           if (item.type === "BOOST") {
-            const bw = Math.max(6, scale * 95);
-            const bh = Math.max(2, scale * 18);
+            const bw = Math.max(8, scale * 105);
+            const bh = Math.max(3, scale * 22);
             povCtx.fillStyle = "#38bdf8";
             povCtx.beginPath();
             povCtx.moveTo(sx - bw * 0.5, sy);
@@ -1665,15 +1747,23 @@
             povCtx.lineTo(sx + bw * 0.5, sy);
             povCtx.closePath();
             povCtx.fill();
+
+            povCtx.fillStyle = "#facc15";
+            povCtx.beginPath();
+            povCtx.moveTo(sx - bw * 0.3, sy);
+            povCtx.lineTo(sx, sy - bh * 0.6);
+            povCtx.lineTo(sx + bw * 0.3, sy);
+            povCtx.closePath();
+            povCtx.fill();
           } else if (item.type === "BOX") {
-            const sz = Math.max(5, scale * 46);
+            const sz = Math.max(6, scale * 48);
             povCtx.fillStyle = "#f59e0b";
             povCtx.fillRect(sx - sz / 2, sy - sz, sz, sz);
             povCtx.strokeStyle = "#ffffff";
-            povCtx.lineWidth = 1.2;
+            povCtx.lineWidth = 1.4;
             povCtx.strokeRect(sx - sz / 2, sy - sz, sz, sz);
           } else if (item.type === "OIL") {
-            const sz = Math.max(5, scale * 38);
+            const sz = Math.max(6, scale * 40);
             povCtx.fillStyle = "#090d16";
             povCtx.beginPath();
             povCtx.ellipse(sx, sy - 1, sz, sz * 0.34, 0, 0, Math.PI * 2);
@@ -1681,15 +1771,12 @@
             povCtx.fillStyle = "#facc15";
             povCtx.fillRect(sx - sz * 0.32, sy - sz * 0.95, sz * 0.64, sz * 0.85);
           } else if (item.type === "KART") {
-            const kw = Math.max(10, scale * 48);
-            const kh = Math.max(6, scale * 25);
-            // Llantas del rival
+            const kw = Math.max(11, scale * 50);
+            const kh = Math.max(6, scale * 26);
             povCtx.fillStyle = "#18181b";
             povCtx.fillRect(sx - kw * 0.58, sy - kh * 0.6, kw * 1.16, kh * 0.6);
-            // Carrocería
             povCtx.fillStyle = item.color;
             povCtx.fillRect(sx - kw / 2, sy - kh, kw, kh);
-            // Alerón
             povCtx.fillStyle = "#ffffff";
             povCtx.fillRect(sx - kw * 0.54, sy - kh * 1.26, kw * 1.08, kh * 0.24);
             if (item.shield) {
@@ -1702,30 +1789,47 @@
           }
         });
 
-        // Trompa del propio Kart con ruedas delanteras que giran con el joystick
-        const tiltX = (me.steer || 0) * 16;
-        const wheelTurn = (me.steer || 0) * 6;
+        // Trompa del propio Kart con ruedas delanteras dinámicas
+        const tiltX = (me.steer || 0) * 18;
+        const wheelTurn = (me.steer || 0) * 7;
 
-        // Ruedas delanteras visibles en las esquinas inferiores
+        // Brazos de suspensión
+        povCtx.strokeStyle = "#334155";
+        povCtx.lineWidth = 3;
+        povCtx.beginPath();
+        povCtx.moveTo(w * 0.38 + tiltX, h - 8);
+        povCtx.lineTo(w * 0.28 + tiltX + wheelTurn, h - 8);
+        povCtx.moveTo(w * 0.62 + tiltX, h - 8);
+        povCtx.lineTo(w * 0.72 + tiltX + wheelTurn, h - 8);
+        povCtx.stroke();
+
+        // Ruedas delanteras
         povCtx.fillStyle = "#18181b";
-        povCtx.fillRect(w * 0.26 + tiltX + wheelTurn, h - 16, 16, 16);
-        povCtx.fillRect(w * 0.74 - 16 + tiltX + wheelTurn, h - 16, 16, 16);
+        povCtx.fillRect(w * 0.24 + tiltX + wheelTurn, h - 18, 18, 18);
+        povCtx.fillRect(w * 0.76 - 18 + tiltX + wheelTurn, h - 18, 18, 18);
 
-        // Capó central del kart
+        // Capó central aerodinámico
         povCtx.fillStyle = me.color || "#ef4444";
         povCtx.beginPath();
-        povCtx.moveTo(w * 0.34 + tiltX, h);
-        povCtx.lineTo(w * 0.43 + tiltX, h - 20);
-        povCtx.lineTo(w * 0.57 + tiltX, h - 20);
-        povCtx.lineTo(w * 0.66 + tiltX, h);
+        povCtx.moveTo(w * 0.33 + tiltX, h);
+        povCtx.lineTo(w * 0.42 + tiltX, h - 22);
+        povCtx.lineTo(w * 0.58 + tiltX, h - 22);
+        povCtx.lineTo(w * 0.67 + tiltX, h);
         povCtx.closePath();
         povCtx.fill();
 
+        // Franja deportiva central blanca
         povCtx.fillStyle = "#ffffff";
-        povCtx.fillRect(w * 0.485 + tiltX, h - 20, w * 0.03, 20);
+        povCtx.beginPath();
+        povCtx.moveTo(w * 0.47 + tiltX, h);
+        povCtx.lineTo(w * 0.485 + tiltX, h - 22);
+        povCtx.lineTo(w * 0.515 + tiltX, h - 22);
+        povCtx.lineTo(w * 0.53 + tiltX, h);
+        povCtx.closePath();
+        povCtx.fill();
 
         if (me.shield) {
-          povCtx.strokeStyle = "rgba(74, 222, 128, 0.8)";
+          povCtx.strokeStyle = "rgba(74, 222, 128, 0.85)";
           povCtx.lineWidth = 4;
           povCtx.strokeRect(2, 2, w - 4, h - 4);
         }
@@ -1953,7 +2057,6 @@
       ctx.fillStyle = `#${baseColor.getHexString()}`;
       ctx.fillRect(0, 0, 512, 512);
 
-      // Granulado sutil uniforme sin líneas ni costuras horizontales
       for (let i = 0; i < 4000; i++) {
         const x = Math.random() * 512;
         const y = Math.random() * 512;
@@ -1961,12 +2064,10 @@
         ctx.fillRect(x, y, 2, 2);
       }
 
-      // Líneas blancas continuas de arcén perfectamente alineadas
       ctx.fillStyle = "#f8fafc";
       ctx.fillRect(16, 0, 10, 512);
       ctx.fillRect(486, 0, 10, 512);
 
-      // Línea central discontinua simétrica (4 bloques exactos de 64px cada 128px para repetición perfecta)
       ctx.fillStyle = mapId === "glacier" ? "#7dd3fc" : "#facc15";
       for (let y = 32; y < 512; y += 128) {
         ctx.fillRect(251, y, 10, 64);
@@ -1998,7 +2099,6 @@
       return tex;
     }
 
-    // Geometría de cinta continua con protección contra pliegues en curvas y UV uniforme
     function createContinuousRibbonGeometry(points, halfWidth, yHeight, closed = true, uvRepeatLen = 380) {
       const n = points.length;
       const count = closed ? n + 1 : n;
@@ -2016,7 +2116,6 @@
         cumDist.push(totalPerimeter);
       }
 
-      // Ajustar repeticiones a un entero exacto para que la costura de cierre coincida al milímetro
       const totalRepeats = Math.max(1, Math.round(totalPerimeter / uvRepeatLen));
 
       for (let i = 0; i < count; i++) {
@@ -2039,7 +2138,6 @@
         const nx = -tz;
         const nz = tx;
 
-        // Miter limitado para evitar picos que sobresalgan en curvas cerradas
         const pNormX = -tz1, pNormZ = tx1;
         const dot = Math.max(0.82, nx * pNormX + nz * pNormZ);
         const offset = Math.min(halfWidth * 1.15, halfWidth / dot);
@@ -2097,7 +2195,6 @@
         const vx = pos.getX(i);
         const vz = pos.getZ(i);
         const distCenter = Math.hypot(vx, vz);
-        // Mantener completamente plano en toda el área de pistas para que nunca atraviese el asfalto
         const yJitter = distCenter > 8200 ? (Math.sin(vx * 0.002) * Math.cos(vz * 0.002)) * 28 : 0;
         pos.setY(i, yJitter);
 
@@ -2852,7 +2949,6 @@
         worldGroup.add(ocean);
       }
 
-      // 1. Bordillos continuos a y = 0.8 (sin parpadeo ni solapamiento)
       const curbTex = makeCurbTexture(m.curbA, m.curbB);
       const curbMat = new THREE.MeshStandardMaterial({
         map: curbTex,
@@ -2866,7 +2962,6 @@
       curbMesh.receiveShadow = true;
       worldGroup.add(curbMesh);
 
-      // 2. Asfalto continuo a y = 1.6 (claramente por encima de los bordillos)
       const roadTex = makeCleanAsphaltTexture(m.asphaltColor, m.id);
       const roadMat = new THREE.MeshStandardMaterial({
         map: roadTex,
@@ -2883,7 +2978,6 @@
 
       const roadWidth = m.roadHalf * 2;
 
-      // 3. Arco de Meta alineado perfectamente con la pista
       const finishSnap = getTrackTangentAt(m.finishLine.x, m.finishLine.z, m.points);
       const archGroup = new THREE.Group();
       const pillarMat = lowPolyMat(0xdc2626);
@@ -2909,7 +3003,6 @@
       archGroup.rotation.y = -finishSnap.angle;
       worldGroup.add(archGroup);
 
-      // 4. Almohadillas Turbo alineadas con el trazado exacto de cada pista
       const boostMat = new THREE.MeshBasicMaterial({
         map: boostPadTex,
         polygonOffset: true,
