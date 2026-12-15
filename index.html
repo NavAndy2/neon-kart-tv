@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NEON KART 3D TV — GRAND PRIX</title>
+  <title>GRAND PRIX 3D TV — KART RACING</title>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
-      --bg: #06040e;
-      --panel: #120e24;
-      --pink: #ff2e93;
-      --cyan: #00f0ff;
-      --gold: #ffd166;
-      --green: #10b981;
-      --red: #ff3b5c;
+      --bg: #111622;
+      --panel: #1b2234;
+      --accent: #ff6b2b;
+      --blue: #2b95ff;
+      --gold: #ffc83b;
+      --green: #16a34a;
+      --red: #dc2626;
       --text: #ffffff;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -32,46 +32,48 @@
     #tvView { display: none; width: 100%; height: 100%; position: relative; }
     #tvLobby {
       position: absolute; inset: 0; z-index: 20;
-      background: radial-gradient(circle at center, rgba(27, 19, 59, 0.92) 0%, rgba(6, 4, 14, 0.96) 100%);
+      background: linear-gradient(160deg, rgba(17, 24, 39, 0.90) 0%, rgba(15, 23, 42, 0.94) 100%);
+      backdrop-filter: blur(6px);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 20px; text-align: center;
+      padding: 18px; text-align: center;
     }
     .brand-tag {
-      font-size: 0.85rem; letter-spacing: 4px; color: var(--cyan);
+      font-size: 0.82rem; letter-spacing: 3px; color: var(--gold);
       font-weight: 800; margin-bottom: 4px;
     }
     h1 {
-      font-size: 3rem; font-weight: 900;
-      background: linear-gradient(90deg, var(--pink), var(--cyan));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-size: 2.8rem; font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 4px 0 #c2410c;
       margin-bottom: 14px;
     }
     .lobby-grid {
-      display: flex; gap: 28px; align-items: stretch; justify-content: center;
-      flex-wrap: wrap; max-width: 1080px; width: 100%;
+      display: flex; gap: 24px; align-items: stretch; justify-content: center;
+      flex-wrap: wrap; max-width: 1180px; width: 100%;
     }
     .qr-box {
       background: #ffffff; padding: 16px; border-radius: 22px;
-      box-shadow: 0 0 45px rgba(0, 240, 255, 0.4);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
     .room-code {
-      margin-top: 8px; color: #06040e; font-weight: 900;
+      margin-top: 8px; color: #111827; font-weight: 900;
       font-size: 1.4rem; letter-spacing: 3px;
     }
     .players-panel {
       background: var(--panel); border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 24px; padding: 20px; min-width: 340px; flex: 1;
+      border-radius: 24px; padding: 20px; min-width: 380px; flex: 1;
       display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
     }
     .player-slot {
       display: flex; align-items: center; justify-content: space-between;
-      background: rgba(255, 255, 255, 0.05); border-radius: 14px;
-      padding: 12px 16px; margin-bottom: 10px; font-weight: 800; font-size: 1.05rem;
-      border-left: 6px solid #333;
+      background: rgba(255, 255, 255, 0.06); border-radius: 14px;
+      padding: 11px 16px; margin-bottom: 8px; font-weight: 800; font-size: 1.02rem;
+      border-left: 6px solid #475569;
     }
     .leader-badge {
-      background: rgba(255, 209, 102, 0.2);
+      background: rgba(255, 200, 59, 0.2);
       border: 1px solid var(--gold);
       color: var(--gold);
       font-size: 0.72rem;
@@ -80,11 +82,11 @@
       margin-left: 8px;
     }
     .tv-map-banner {
-      background: rgba(0, 240, 255, 0.08);
-      border: 1.5px solid rgba(0, 240, 255, 0.4);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 200, 59, 0.45);
       border-radius: 16px;
       padding: 12px 16px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -92,25 +94,39 @@
       text-align: left;
     }
     .tv-map-pills {
-      display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      margin-bottom: 10px;
     }
     .tv-map-chip {
-      padding: 6px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 800;
-      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04);
-      color: #bbb; cursor: pointer;
+      padding: 7px 8px; border-radius: 10px; font-size: 0.76rem; font-weight: 800;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.05);
+      color: #cbd5e1; cursor: pointer; text-align: center;
     }
     .tv-map-chip.active {
-      border-color: var(--gold); background: rgba(255, 209, 102, 0.2); color: #fff;
+      border-color: var(--gold); background: rgba(255, 200, 59, 0.24); color: #fff;
+    }
+    .laps-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(0, 0, 0, 0.25); padding: 8px 14px; border-radius: 12px;
+      margin-bottom: 12px; font-size: 0.85rem; font-weight: 800;
+    }
+    .lap-pill-group { display: flex; gap: 6px; }
+    .lap-pill {
+      padding: 5px 11px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.06); color: #fff; font-weight: 900; cursor: pointer;
+    }
+    .lap-pill.active {
+      background: var(--gold); color: #111827; border-color: var(--gold);
     }
     .btn-start {
-      width: 100%; padding: 15px; border: none; border-radius: 16px;
-      background: linear-gradient(90deg, var(--pink), #ff6b35);
-      color: #fff; font-size: 1.15rem; font-weight: 900; cursor: pointer;
-      box-shadow: 0 10px 25px rgba(255, 46, 147, 0.4);
-      transition: transform 0.15s;
+      width: 100%; padding: 14px; border: none; border-radius: 16px;
+      background: linear-gradient(180deg, #ff7e36 0%, #ea580c 100%);
+      color: #fff; font-size: 1.12rem; font-weight: 900; cursor: pointer;
+      box-shadow: 0 6px 0 #9a3412, 0 10px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s;
     }
-    .btn-start:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
-    .btn-start:not(:disabled):active { transform: scale(0.97); }
+    .btn-start:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+    .btn-start:not(:disabled):active { transform: translateY(3px); }
 
     /* OVERLAYS POR PANTALLA DIVIDIDA EN 3D + MINIMAPA */
     #splitHudLayer {
@@ -118,58 +134,52 @@
     }
     .viewport-hud {
       position: absolute;
-      border: 2px solid rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.35);
       padding: 12px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
     .vp-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      width: 100%;
+      display: flex; justify-content: space-between; align-items: flex-start; width: 100%;
     }
     .vp-bottom-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      width: 100%;
+      display: flex; justify-content: space-between; align-items: flex-end; width: 100%;
     }
     .vp-badge {
-      background: rgba(8, 6, 20, 0.82);
-      border: 2px solid var(--cyan);
+      background: rgba(17, 24, 39, 0.84);
+      border: 2px solid #ffffff;
       padding: 6px 14px;
       border-radius: 12px;
       font-weight: 900;
       font-size: 0.95rem;
-      backdrop-filter: blur(4px);
       display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
     }
     .vp-speed-pill {
-      background: rgba(8, 6, 20, 0.78);
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 5px 11px;
+      background: rgba(17, 24, 39, 0.82);
+      border: 1.5px solid rgba(255,255,255,0.28);
+      padding: 5px 12px;
       border-radius: 10px;
       font-weight: 900;
-      font-size: 0.82rem;
-      color: var(--cyan);
+      font-size: 0.85rem;
+      color: #ffffff;
     }
     .vp-item-box {
-      background: rgba(8, 6, 20, 0.85);
-      border: 2px solid var(--gold);
+      background: rgba(17, 24, 39, 0.88);
+      border: 2.5px solid var(--gold);
       width: 54px; height: 54px;
       border-radius: 14px;
       display: flex; align-items: center; justify-content: center;
       font-size: 1.9rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
     }
     .vp-minimap-box {
-      background: rgba(6, 4, 16, 0.78);
-      border: 2px solid rgba(0, 240, 255, 0.45);
+      background: rgba(15, 23, 42, 0.82);
+      border: 2px solid rgba(255, 255, 255, 0.45);
       border-radius: 14px;
       padding: 4px;
-      backdrop-filter: blur(4px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
     canvas#raceCanvas3D { display: block; width: 100%; height: 100%; }
 
@@ -181,7 +191,7 @@
     }
     .countdown-num {
       font-size: 8.5rem; font-weight: 900; color: var(--gold);
-      text-shadow: 0 0 40px rgba(255, 209, 102, 0.95), 0 0 80px var(--pink);
+      text-shadow: 0 6px 0 #b45309, 0 12px 30px rgba(0,0,0,0.7);
       animation: popScale 0.45s ease-out;
     }
     @keyframes popScale {
@@ -192,21 +202,21 @@
     /* PODIO FINAL TV */
     #tvWinner {
       position: absolute; inset: 0; z-index: 30;
-      background: rgba(6, 4, 14, 0.9); backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.90); backdrop-filter: blur(8px);
       display: none; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 24px;
     }
 
-    /* ================= VISTA CELULAR (MANDO JOYSTICK PRO) ================= */
+    /* ================= VISTA CELULAR (MANDO JOYSTICK) ================= */
     #padView {
       display: none; width: 100%; height: 100%;
       flex-direction: column; justify-content: center; align-items: center;
-      background: radial-gradient(circle at top, #181136 0%, #06040e 100%);
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
       position: relative;
     }
     #rotatePrompt {
       display: none; position: fixed; inset: 0; z-index: 999;
-      background: rgba(6, 4, 14, 0.97);
+      background: rgba(15, 23, 42, 0.97);
       flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 28px;
     }
@@ -225,15 +235,15 @@
     #padJoin {
       width: 92%; max-width: 440px;
       background: var(--panel); padding: 18px 22px; border-radius: 24px;
-      border: 1px solid rgba(0, 240, 255, 0.35); text-align: center;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255, 255, 255, 0.18); text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
     }
     .pad-input {
-      width: 100%; padding: 11px; border-radius: 14px; border: 2px solid #2a224d;
-      background: #06040e; color: #fff; font-size: 1.1rem; font-weight: 800;
+      width: 100%; padding: 11px; border-radius: 14px; border: 2px solid #334155;
+      background: #0f172a; color: #fff; font-size: 1.1rem; font-weight: 800;
       text-align: center; margin: 8px 0 12px; outline: none; letter-spacing: 1px;
     }
-    .pad-input:focus { border-color: var(--cyan); }
+    .pad-input:focus { border-color: var(--gold); }
     .color-row { display: flex; justify-content: center; gap: 16px; margin-bottom: 14px; }
     .color-dot {
       width: 42px; height: 42px; border-radius: 50%; border: 3px solid transparent; cursor: pointer;
@@ -242,45 +252,56 @@
     .color-dot.selected { border-color: #fff; transform: scale(1.18); box-shadow: 0 0 15px rgba(255,255,255,0.6); }
 
     #padLobbyWait {
-      display: none; width: 94%; max-width: 680px;
-      background: var(--panel); padding: 16px 20px; border-radius: 24px;
-      border: 1px solid rgba(255, 209, 102, 0.4); text-align: center;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.65);
+      display: none; width: 95%; max-width: 760px;
+      background: var(--panel); padding: 14px 18px; border-radius: 22px;
+      border: 1px solid rgba(255, 200, 59, 0.4); text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+      max-height: 94dvh; overflow-y: auto;
     }
     .mobile-map-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-      margin: 12px 0 14px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      margin: 8px 0 10px;
     }
     .mobile-map-card {
-      background: rgba(255,255,255,0.04);
+      background: rgba(255,255,255,0.05);
       border: 2px solid rgba(255,255,255,0.14);
-      border-radius: 16px;
-      padding: 10px 8px;
+      border-radius: 14px;
+      padding: 7px 6px;
       cursor: pointer;
-      transition: transform 0.12s, border-color 0.15s, background 0.15s;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
     }
     .mobile-map-card.selected {
       border-color: var(--gold);
-      background: rgba(255, 209, 102, 0.18);
+      background: rgba(255, 200, 59, 0.22);
       transform: scale(1.03);
-      box-shadow: 0 0 18px rgba(255, 209, 102, 0.35);
     }
 
     #padControls {
       display: none; width: 100%; height: 100%;
-      flex-direction: column; padding: 10px 16px 14px; gap: 8px;
-      background:
-        radial-gradient(circle at 20% 55%, rgba(0, 240, 255, 0.08), transparent 40%),
-        radial-gradient(circle at 80% 55%, rgba(255, 46, 147, 0.08), transparent 40%),
-        linear-gradient(180deg, #0d091f 0%, #05030b 100%);
+      flex-direction: column; padding: 8px 14px 12px; gap: 8px;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
     }
     .pad-topbar {
       display: flex; justify-content: space-between; align-items: center;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      padding: 6px 16px; border-radius: 999px;
-      font-size: 0.85rem; font-weight: 900; letter-spacing: 0.5px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 5px 14px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 900;
+    }
+    .btn-leader-menu {
+      background: rgba(255, 200, 59, 0.2);
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-leader-menu.confirm {
+      background: #dc2626;
+      border-color: #ffffff;
+      color: #ffffff;
     }
     .pad-deck {
       flex: 1; display: grid;
@@ -289,14 +310,13 @@
     }
     .joystick-zone {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      height: 100%; position: relative;
-      touch-action: none;
+      height: 100%; position: relative; touch-action: none;
     }
     .joystick-base {
-      width: 186px; height: 186px; border-radius: 50%;
-      background: radial-gradient(circle, #181330 35%, #0b0818 100%);
-      border: 3px solid rgba(0, 240, 255, 0.4);
-      box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 240, 255, 0.22);
+      width: 184px; height: 184px; border-radius: 50%;
+      background: radial-gradient(circle, #334155 30%, #1e293b 100%);
+      border: 3px solid rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.7), 0 8px 20px rgba(0, 0, 0, 0.4);
       position: relative;
       display: flex; align-items: center; justify-content: center;
       touch-action: none;
@@ -304,19 +324,19 @@
     .joystick-base::before {
       content: "◀        ▶";
       position: absolute; font-size: 0.85rem; font-weight: 900;
-      color: rgba(0, 240, 255, 0.35); letter-spacing: 32px;
+      color: rgba(255, 255, 255, 0.35); letter-spacing: 32px;
       pointer-events: none;
     }
     .joystick-ring {
-      width: 124px; height: 124px; border-radius: 50%;
-      border: 1px dashed rgba(255,255,255,0.16);
+      width: 122px; height: 122px; border-radius: 50%;
+      border: 1px dashed rgba(255,255,255,0.2);
       pointer-events: none;
     }
     .joystick-knob {
       width: 78px; height: 78px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #ffffff, #00f0ff 55%, #007799 100%);
+      background: radial-gradient(circle at 30% 30%, #ffffff, #38bdf8 55%, #0284c7 100%);
       border: 3px solid #ffffff;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 240, 255, 0.65);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.65);
       position: absolute;
       transform: translate(0px, 0px);
       transition: transform 0.06s ease-out;
@@ -326,11 +346,11 @@
     .joystick-knob.dragging { transition: none; }
     .joystick-knob::after {
       content: ""; width: 24px; height: 24px; border-radius: 50%;
-      border: 2px solid rgba(6, 4, 14, 0.5);
+      border: 2px solid rgba(15, 23, 42, 0.5);
     }
     .zone-caption {
       margin-top: 6px; font-size: 0.7rem; font-weight: 800;
-      color: rgba(255,255,255,0.45); letter-spacing: 1.5px;
+      color: rgba(255,255,255,0.55); letter-spacing: 1.5px;
     }
 
     .center-zone {
@@ -339,28 +359,26 @@
     }
     .power-orb-wrap {
       padding: 6px; border-radius: 50%;
-      background: conic-gradient(from 0deg, rgba(255,255,255,0.12), rgba(255,209,102,0.3), rgba(255,255,255,0.12));
+      background: rgba(255,255,255,0.12);
       transition: all 0.25s;
     }
     .power-orb-wrap.ready {
-      background: conic-gradient(from 0deg, #ff2e93, #ffd166, #00f0ff, #ff2e93);
-      box-shadow: 0 0 32px rgba(255, 46, 147, 0.75);
-      animation: spinBorder 2.2s linear infinite;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.65);
     }
-    @keyframes spinBorder { 100% { filter: hue-rotate(360deg); } }
     .btn-power {
-      width: 142px; height: 142px; border-radius: 50%;
-      border: 3px solid rgba(255, 255, 255, 0.14);
-      background: radial-gradient(circle at 35% 25%, #231b47 0%, #0d091f 80%);
-      color: #777; font-weight: 900;
+      width: 140px; height: 140px; border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.18);
+      background: radial-gradient(circle at 35% 25%, #334155 0%, #1e293b 85%);
+      color: #94a3b8; font-weight: 900;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-      box-shadow: inset 0 -8px 16px rgba(0,0,0,0.75), 0 8px 20px rgba(0,0,0,0.6);
+      box-shadow: inset 0 -8px 16px rgba(0,0,0,0.6), 0 8px 20px rgba(0,0,0,0.45);
       touch-action: none;
       transition: transform 0.08s;
     }
     .btn-power.ready {
       border-color: #ffffff;
-      background: radial-gradient(circle at 35% 25%, #ff4da6 0%, #8a0e4d 85%);
+      background: radial-gradient(circle at 35% 25%, #fb923c 0%, #c2410c 85%);
       color: #ffffff;
       animation: pulseOrb 0.6s infinite alternate;
     }
@@ -376,14 +394,12 @@
     }
     .pedal-btn {
       border-radius: 24px;
-      border: 2px solid rgba(255,255,255,0.16);
+      border: 2px solid rgba(255,255,255,0.2);
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       padding: 14px 10px;
       font-weight: 900;
-      position: relative;
-      overflow: hidden;
       touch-action: none;
-      transition: transform 0.06s, box-shadow 0.06s, filter 0.1s;
+      transition: transform 0.06s, box-shadow 0.06s;
     }
     .pedal-grip {
       width: 65%; display: flex; flex-direction: column; gap: 5px; opacity: 0.45;
@@ -392,27 +408,27 @@
     .pedal-btn:active, .pedal-btn.pressed { transform: translateY(5px) scale(0.97); }
     .btn-brake {
       flex: 0.85;
-      background: linear-gradient(180deg, #381326 0%, #170710 100%);
-      border-color: rgba(255, 59, 92, 0.55);
-      color: #ff6b86;
-      box-shadow: 0 8px 0 #090206, 0 12px 20px rgba(255, 59, 92, 0.18);
+      background: linear-gradient(180deg, #7f1d1d 0%, #450a0a 100%);
+      border-color: rgba(248, 113, 113, 0.55);
+      color: #fca5a5;
+      box-shadow: 0 8px 0 #1f0505;
     }
     .btn-brake.pressed {
-      background: linear-gradient(180deg, #ff3b5c 0%, #b81432 100%);
+      background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
       color: #ffffff; border-color: #ffffff;
-      box-shadow: 0 2px 0 #090206, 0 0 24px rgba(255, 59, 92, 0.75);
+      box-shadow: 0 2px 0 #1f0505;
     }
     .btn-gas {
       flex: 1.25;
-      background: linear-gradient(180deg, #103d2e 0%, #071c15 100%);
-      border-color: rgba(16, 185, 129, 0.65);
-      color: #34d399;
-      box-shadow: 0 8px 0 #030d09, 0 12px 22px rgba(16, 185, 129, 0.22);
+      background: linear-gradient(180deg, #14532d 0%, #052e16 100%);
+      border-color: rgba(74, 222, 128, 0.65);
+      color: #86efac;
+      box-shadow: 0 8px 0 #02180b;
     }
     .btn-gas.pressed {
-      background: linear-gradient(180deg, #10b981 0%, #047857 100%);
-      color: #05030b; border-color: #ffffff;
-      box-shadow: 0 2px 0 #030d09, 0 0 28px rgba(16, 185, 129, 0.85);
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+      color: #052e16; border-color: #ffffff;
+      box-shadow: 0 2px 0 #02180b;
     }
   </style>
 </head>
@@ -421,18 +437,18 @@
   <!-- ==================== PANTALLA TV ==================== -->
   <div id="tvView">
     <div id="tvLobby">
-      <div class="brand-tag">VISION CORP // 3D ARCADE RACING</div>
-      <h1>NEON KART 3D</h1>
+      <div class="brand-tag">VISION CORP // 3D KART RACING</div>
+      <h1>GRAND PRIX 3D</h1>
       <div class="lobby-grid">
         <div class="qr-box">
           <div id="qrcode"></div>
           <div class="room-code" id="roomCodeText">CARGANDO...</div>
-          <small style="color:#444; margin-top:4px; font-weight:700;">Escanea con tu celular</small>
+          <small style="color:#374151; margin-top:4px; font-weight:700;">Escanea con tu celular</small>
         </div>
 
         <div class="players-panel">
           <div>
-            <h3 style="margin-bottom:10px; color:var(--cyan);">PARRILLA DE SALIDA (MÁX. 4)</h3>
+            <h3 style="margin-bottom:8px; color:var(--gold);">PARRILLA DE SALIDA (MÁX. 4)</h3>
             <div id="slotsContainer"></div>
           </div>
 
@@ -442,19 +458,24 @@
                 <div style="font-size:0.72rem; color:var(--gold); font-weight:900; letter-spacing:1px;">
                   CIRCUITO ELEGIDO POR EL LÍDER (J1)
                 </div>
-                <div id="tvSelectedMapTitle" style="font-size:1.2rem; font-weight:900; color:#fff; margin-top:2px;">
-                  🌃 Cyber Circuito
+                <div id="tvSelectedMapTitle" style="font-size:1.15rem; font-weight:900; color:#fff; margin-top:2px;">
+                  🏝️ Isla Crash Tropical
                 </div>
-                <div id="tvSelectedMapDesc" style="font-size:0.8rem; color:#bbb;">
-                  Gran metrópoli nocturna con rascacielos neón, arcos luminosos y rectas largas.
+                <div id="tvSelectedMapDesc" style="font-size:0.78rem; color:#cbd5e1;">
+                  Playas soleadas, palmeras, túnel de madera y rampas de salto.
                 </div>
               </div>
-              <div id="tvSelectedMapIcon" style="font-size:2.4rem;">🌃</div>
+              <div id="tvSelectedMapIcon" style="font-size:2.3rem;">🏝️</div>
             </div>
 
             <div class="tv-map-pills" id="tvMapChips"></div>
 
-            <button id="btnStartRace" class="btn-start" disabled>🏁 INICIAR CARRERA 3D (3 VUELTAS)</button>
+            <div class="laps-bar">
+              <span style="color:var(--gold);">🏁 VUELTAS PARA GANAR:</span>
+              <div class="lap-pill-group" id="tvLapPills"></div>
+            </div>
+
+            <button id="btnStartRace" class="btn-start" disabled>🏁 INICIAR CARRERA</button>
           </div>
         </div>
       </div>
@@ -471,10 +492,10 @@
     <div id="tvWinner">
       <div style="font-size:4.5rem;">🏆</div>
       <h1 id="winnerName" style="font-size:3.2rem; margin:10px 0;">¡GANADOR!</h1>
-      <p style="color:#ccc; margin-bottom:24px; font-size:1.1rem;">El líder puede cambiar de circuito o iniciar la revancha</p>
+      <p style="color:#cbd5e1; margin-bottom:24px; font-size:1.1rem;">El líder puede iniciar la revancha o volver al menú principal desde su celular</p>
       <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
         <button class="btn-start" style="max-width:270px;" onclick="resetRace()">🔄 REVANCHA MISMO MAPA</button>
-        <button class="btn-start" style="max-width:270px; background:linear-gradient(90deg, #00c6ff, #0072ff);" onclick="backToLobby()">🗺️ ELEGIR OTRO MAPA</button>
+        <button class="btn-start" style="max-width:270px; background:linear-gradient(180deg, #3b82f6, #1d4ed8); box-shadow:0 6px 0 #1e3a8a;" onclick="backToLobby()">🏠 MENÚ PRINCIPAL</button>
       </div>
     </div>
   </div>
@@ -483,43 +504,45 @@
   <div id="padView">
     <div id="rotatePrompt">
       <div class="phone-anim">📱</div>
-      <h2 style="color:var(--cyan); font-size:1.6rem; margin-bottom:10px;">PON TU CELULAR ECHADO</h2>
-      <p style="color:#ccc; max-width:300px; line-height:1.4;">
-        Gira tu teléfono en horizontal para usar el joystick y los pedales de carrera.
+      <h2 style="color:var(--gold); font-size:1.6rem; margin-bottom:10px;">PON TU CELULAR ECHADO</h2>
+      <p style="color:#cbd5e1; max-width:300px; line-height:1.4;">
+        Gira tu teléfono en horizontal para usar el volante joystick y los pedales.
       </p>
     </div>
 
     <!-- Paso 1: Registro -->
     <div id="padJoin">
       <div class="brand-tag">MANDO MÓVIL // SALA <span id="padRoomLabel" style="color:var(--gold);">---</span></div>
-      <p id="padStatus" style="font-size:0.85rem; color:#aaa; margin-bottom:4px;">Conectando con la TV...</p>
-      <input id="playerNameInput" class="pad-input" type="text" maxlength="10" placeholder="TU APODO (EJ. MAX)" />
+      <p id="padStatus" style="font-size:0.85rem; color:#94a3b8; margin-bottom:4px;">Conectando con la TV...</p>
+      <input id="playerNameInput" class="pad-input" type="text" maxlength="10" placeholder="TU APODO (EJ. CRASH)" />
       <div class="color-row" id="colorPicker"></div>
       <button id="btnJoinGame" class="btn-start" disabled>🏎️ REGISTRARME EN PISTA</button>
     </div>
 
-    <!-- Paso 2: Selección de Mapa (Solo Líder J1) / Espera -->
+    <!-- Paso 2: Menú Principal (Solo Líder J1) / Espera -->
     <div id="padLobbyWait">
       <div id="leaderSection" style="display:none;">
         <div class="brand-tag" style="color:var(--gold);">👑 ERES EL LÍDER DE SALA (JUGADOR 1)</div>
-        <h3 style="font-size:1.15rem; margin-bottom:2px;">ELIGE EL CIRCUITO 3D</h3>
-        <p style="font-size:0.78rem; color:#aaa;">Espera a tus amigos y selecciona el mapa para correr:</p>
         <div class="mobile-map-grid" id="mobileMapGrid"></div>
-        <button id="btnMobileStartRace" class="btn-start" style="padding:12px; font-size:1.05rem;">
+        <div class="laps-bar" style="margin-bottom:10px; padding:6px 12px;">
+          <span style="color:var(--gold); font-size:0.78rem;">🏁 VUELTAS:</span>
+          <div class="lap-pill-group" id="mobileLapPills"></div>
+        </div>
+        <button id="btnMobileStartRace" class="btn-start" style="padding:11px; font-size:1rem;">
           🏁 INICIAR CARRERA EN TV
         </button>
       </div>
 
-      <div id="guestWaitSection" style="display:none; padding:16px 8px;">
-        <div style="font-size:2.5rem; margin-bottom:6px;">🏎️</div>
-        <h3 id="guestWelcomeTitle" style="color:var(--cyan); margin-bottom:6px;">¡LISTO EN PARRILLA!</h3>
-        <p style="color:#ccc; font-size:0.9rem; margin-bottom:12px;">
-          El <strong>Jugador 1 (Líder)</strong> está eligiendo el circuito 3D en su celular...
+      <div id="guestWaitSection" style="display:none; padding:14px 8px;">
+        <div style="font-size:2.4rem; margin-bottom:6px;">🏎️</div>
+        <h3 id="guestWelcomeTitle" style="color:var(--gold); margin-bottom:6px;">¡LISTO EN PARRILLA!</h3>
+        <p style="color:#cbd5e1; font-size:0.88rem; margin-bottom:10px;">
+          El <strong>Jugador 1 (Líder)</strong> está eligiendo circuito y vueltas...
         </p>
-        <div style="background:rgba(255,209,102,0.12); border:1px solid var(--gold); border-radius:14px; padding:10px; display:inline-block;">
-          <span style="font-size:0.75rem; color:var(--gold); font-weight:800;">MAPA ACTUAL EN TV:</span>
-          <div id="guestCurrentMapLabel" style="font-size:1.05rem; font-weight:900; color:#fff; margin-top:2px;">
-            🌃 Cyber Circuito
+        <div style="background:rgba(255,200,59,0.12); border:1px solid var(--gold); border-radius:14px; padding:10px; display:inline-block;">
+          <span style="font-size:0.75rem; color:var(--gold); font-weight:800;">CONFIGURACIÓN EN TV:</span>
+          <div id="guestCurrentMapLabel" style="font-size:1rem; font-weight:900; color:#fff; margin-top:2px;">
+            🏝️ Isla Crash Tropical • 3 Vueltas
           </div>
         </div>
       </div>
@@ -528,8 +551,11 @@
     <!-- Paso 3: GamePad Horizontal -->
     <div id="padControls">
       <div class="pad-topbar">
-        <span id="hudDriverName" style="color:var(--cyan);">🏎️ PILOTO</span>
-        <span id="hudTrackMobile" style="color:rgba(255,255,255,0.65); font-size:0.75rem;">CYBER CIRCUITO</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button id="btnLeaderMenu" class="btn-leader-menu" style="display:none;">🏠 MENÚ</button>
+          <span id="hudDriverName" style="color:#fff;">🏎️ PILOTO</span>
+        </div>
+        <span id="hudTrackMobile" style="color:#cbd5e1; font-size:0.75rem;">ISLA CRASH</span>
         <span id="hudLapMobile" style="color:var(--gold);">VUELTA 1/3</span>
       </div>
 
@@ -567,7 +593,7 @@
             <div class="pedal-grip"><span></span><span></span><span></span><span></span></div>
             <div style="text-align:center;">
               <div style="font-size:1.2rem;">ACELERAR</div>
-              <div style="font-size:0.68rem; opacity:0.85;">NITRO GAS</div>
+              <div style="font-size:0.68rem; opacity:0.85;">GAS</div>
             </div>
           </button>
         </div>
@@ -576,7 +602,8 @@
   </div>
 
 <script>
-  const COLORS = ["#ff2e93", "#00f0ff", "#ffd166", "#10b981"];
+  const COLORS = ["#ef4444", "#2563eb", "#eab308", "#16a34a"];
+  const LAP_OPTIONS = [1, 2, 3, 5, 7];
   const POWERS = [
     { id: "TURBO",  icon: "🚀", name: "NITRO" },
     { id: "OIL",    icon: "🍌", name: "ACEITE" },
@@ -585,107 +612,182 @@
   ];
 
   // =========================================================================
-  // 4 CIRCUITOS 3D GRANDES Y LIMPIOS (COORDENADAS X, Z AMPLIADAS)
+  // 8 CIRCUITOS 3D GIGANTES CON AMBIENTACIÓN NATURAL ESTILO CRASH + TÚNELES + RAMPAS
   // =========================================================================
   const MAPS = [
     {
-      id: "cyber",
-      icon: "🌃",
-      name: "Cyber Circuito",
-      shortName: "Cyber GP",
-      desc: "Gran metrópoli nocturna con rascacielos neón, arcos luminosos y rectas largas.",
-      roadHalf: 195,
-      skyColor: 0x070518,
-      fogColor: 0x070518,
-      groundColor: 0x0a1324,
-      asphaltColor: 0x1a1733,
+      id: "tropical",
+      icon: "🏝️",
+      name: "Isla Crash Tropical",
+      shortName: "Isla Crash",
+      desc: "Playas soleadas, palmeras, cabañas tiki, túnel de madera y rampas.",
+      roadHalf: 215,
+      skyColor: 0x38bdf8,
+      fogColor: 0x7dd3fc,
+      groundColor: 0xfde047,
+      hasOcean: true,
+      asphaltColor: 0x334155,
       curbA: 0xffffff,
-      curbB: 0xff2e93,
-      finishLine: { x: 1700, z: 380 },
-      checkpointZ: 1750,
-      finishMaxZ: 720,
+      curbB: 0xea580c,
+      tunnelColor: 0x78350f,
+      finishLine: { x: 2200, z: 460 },
+      checkpointZ: 2200,
+      finishMaxZ: 900,
       startGrid: [
-        { x: 1480, z: 320, angle: 0 },
-        { x: 1480, z: 440, angle: 0 },
-        { x: 1340, z: 320, angle: 0 },
-        { x: 1340, z: 440, angle: 0 }
+        { x: 1920, z: 390, angle: 0 },
+        { x: 1920, z: 530, angle: 0 },
+        { x: 1760, z: 390, angle: 0 },
+        { x: 1760, z: 530, angle: 0 }
       ],
       controlPoints: [
-        { x: 900,  z: 380 },
-        { x: 3200, z: 380 },
-        { x: 3850, z: 680 },
-        { x: 3850, z: 1450 },
-        { x: 3250, z: 1800 },
-        { x: 3700, z: 2220 },
-        { x: 2550, z: 2300 },
-        { x: 2100, z: 1850 },
-        { x: 1550, z: 2300 },
-        { x: 480,  z: 2200 },
-        { x: 380,  z: 1200 },
-        { x: 540,  z: 560 }
+        { x: 950,  z: 460 },
+        { x: 4400, z: 460 },
+        { x: 4950, z: 1050 },
+        { x: 4600, z: 1850 },
+        { x: 3550, z: 1620 },
+        { x: 3050, z: 2150 },
+        { x: 4250, z: 2850 },
+        { x: 2400, z: 2950 },
+        { x: 1900, z: 2250 },
+        { x: 1120, z: 2900 },
+        { x: 500,  z: 2250 },
+        { x: 500,  z: 1020 }
+      ],
+      tunnels: [
+        { x: 3350, z: 460, angle: 0, length: 420 },
+        { x: 500,  z: 1620, angle: Math.PI / 2, length: 380 }
+      ],
+      ramps: [
+        { x: 2700, z: 460, angle: 0 },
+        { x: 3320, z: 2900, angle: Math.PI }
       ],
       boosts: [
-        { x: 2450, z: 380, angle: 0 },
-        { x: 3100, z: 2280, angle: Math.PI },
-        { x: 430,  z: 1650, angle: -Math.PI / 2 }
+        { x: 3950, z: 460, angle: 0 },
+        { x: 1520, z: 2580, angle: Math.PI }
       ],
       boxes: [
-        { x: 2850, z: 380 },
-        { x: 3850, z: 1080 },
-        { x: 3480, z: 2010 },
-        { x: 2100, z: 1850 },
-        { x: 430,  z: 1720 },
-        { x: 460,  z: 880 }
+        { x: 2450, z: 460 },
+        { x: 4780, z: 1450 },
+        { x: 3300, z: 1880 },
+        { x: 2150, z: 2600 },
+        { x: 800,  z: 2580 },
+        { x: 500,  z: 1250 }
       ]
     },
     {
-      id: "volcano",
-      icon: "🌋",
-      name: "Volcán Inferno",
-      shortName: "Volcán",
-      desc: "Circuito volcánico con cráteres de lava, rocas gigantes y curvas técnicas.",
-      roadHalf: 190,
-      skyColor: 0x240804,
-      fogColor: 0x240804,
-      groundColor: 0x1f0d09,
-      asphaltColor: 0x291c1e,
-      curbA: 0xffd166,
-      curbB: 0xff4500,
-      finishLine: { x: 1750, z: 360 },
-      checkpointZ: 1750,
-      finishMaxZ: 700,
+      id: "canyon",
+      icon: "🏜️",
+      name: "Cañón del Desierto",
+      shortName: "Desierto",
+      desc: "Mesetas rojizas, cactus gigantes, túnel minero de piedra y saltos.",
+      roadHalf: 215,
+      skyColor: 0xfb923c,
+      fogColor: 0xfdba74,
+      groundColor: 0xd97706,
+      asphaltColor: 0x44403c,
+      curbA: 0xfef3c7,
+      curbB: 0xb91c1c,
+      tunnelColor: 0x57534e,
+      finishLine: { x: 2250, z: 460 },
+      checkpointZ: 2200,
+      finishMaxZ: 900,
       startGrid: [
-        { x: 1520, z: 300, angle: 0 },
-        { x: 1520, z: 420, angle: 0 },
-        { x: 1380, z: 300, angle: 0 },
-        { x: 1380, z: 420, angle: 0 }
+        { x: 1960, z: 390, angle: 0 },
+        { x: 1960, z: 530, angle: 0 },
+        { x: 1800, z: 390, angle: 0 },
+        { x: 1800, z: 530, angle: 0 }
       ],
       controlPoints: [
-        { x: 850,  z: 360 },
-        { x: 3350, z: 360 },
-        { x: 3880, z: 820 },
-        { x: 3150, z: 1200 },
-        { x: 3880, z: 1680 },
-        { x: 3450, z: 2250 },
-        { x: 2250, z: 2250 },
-        { x: 2250, z: 1500 },
-        { x: 1600, z: 1500 },
-        { x: 1600, z: 2250 },
-        { x: 450,  z: 2250 },
-        { x: 400,  z: 880 }
+        { x: 1050, z: 460 },
+        { x: 4250, z: 460 },
+        { x: 4950, z: 950 },
+        { x: 4950, z: 1950 },
+        { x: 4100, z: 2350 },
+        { x: 4650, z: 2920 },
+        { x: 3200, z: 2980 },
+        { x: 2650, z: 2350 },
+        { x: 1950, z: 2980 },
+        { x: 620,  z: 2850 },
+        { x: 480,  z: 1650 },
+        { x: 680,  z: 780 }
+      ],
+      tunnels: [
+        { x: 4950, z: 1450, angle: Math.PI / 2, length: 440 },
+        { x: 1280, z: 2920, angle: 0, length: 380 }
+      ],
+      ramps: [
+        { x: 3150, z: 460, angle: 0 },
+        { x: 3920, z: 2950, angle: Math.PI }
       ],
       boosts: [
-        { x: 2550, z: 360, angle: 0 },
-        { x: 2850, z: 2250, angle: Math.PI },
-        { x: 425,  z: 1520, angle: -Math.PI / 2 }
+        { x: 3750, z: 460, angle: 0 },
+        { x: 550,  z: 2250, angle: -Math.PI / 2 }
       ],
       boxes: [
-        { x: 2950, z: 360 },
-        { x: 3520, z: 1010 },
-        { x: 3660, z: 1960 },
-        { x: 1920, z: 1500 },
-        { x: 1020, z: 2250 },
-        { x: 425,  z: 1220 }
+        { x: 2800, z: 460 },
+        { x: 4950, z: 1180 },
+        { x: 4380, z: 2640 },
+        { x: 2650, z: 2350 },
+        { x: 550,  z: 2100 },
+        { x: 580,  z: 1150 }
+      ]
+    },
+    {
+      id: "forest",
+      icon: "🌲",
+      name: "Bosque Esmeralda",
+      shortName: "Bosque",
+      desc: "Pinos frondosos, cabañas de madera, túnel rústico y curvas rápidas.",
+      roadHalf: 220,
+      skyColor: 0x60a5fa,
+      fogColor: 0x93c5fd,
+      groundColor: 0x15803d,
+      asphaltColor: 0x292524,
+      curbA: 0xffffff,
+      curbB: 0x16a34a,
+      tunnelColor: 0x451a03,
+      finishLine: { x: 2200, z: 460 },
+      checkpointZ: 2200,
+      finishMaxZ: 900,
+      startGrid: [
+        { x: 1920, z: 390, angle: 0 },
+        { x: 1920, z: 530, angle: 0 },
+        { x: 1760, z: 390, angle: 0 },
+        { x: 1760, z: 530, angle: 0 }
+      ],
+      controlPoints: [
+        { x: 1000, z: 460 },
+        { x: 4350, z: 460 },
+        { x: 4950, z: 1080 },
+        { x: 4050, z: 1580 },
+        { x: 4950, z: 2180 },
+        { x: 4400, z: 2920 },
+        { x: 2900, z: 2920 },
+        { x: 2900, z: 1950 },
+        { x: 2050, z: 1950 },
+        { x: 2050, z: 2920 },
+        { x: 580,  z: 2920 },
+        { x: 520,  z: 1150 }
+      ],
+      tunnels: [
+        { x: 3450, z: 460, angle: 0, length: 420 },
+        { x: 2480, z: 1950, angle: 0, length: 360 }
+      ],
+      ramps: [
+        { x: 2800, z: 460, angle: 0 },
+        { x: 3650, z: 2920, angle: Math.PI }
+      ],
+      boosts: [
+        { x: 3950, z: 460, angle: 0 },
+        { x: 550,  z: 2000, angle: -Math.PI / 2 }
+      ],
+      boxes: [
+        { x: 2550, z: 460 },
+        { x: 4500, z: 1330 },
+        { x: 4680, z: 2550 },
+        { x: 2480, z: 1950 },
+        { x: 1300, z: 2920 },
+        { x: 550,  z: 1580 }
       ]
     },
     {
@@ -693,108 +795,297 @@
       icon: "❄️",
       name: "Glaciar Ártico",
       shortName: "Glaciar",
-      desc: "Pista amplia entre bosques nevados, iglús y cristales gigantes de hielo.",
-      roadHalf: 205,
-      skyColor: 0x0b2948,
-      fogColor: 0x0b2948,
-      groundColor: 0xe0f2fe,
+      desc: "Montañas nevadas, pinos blancos, iglús y túnel de hielo cristalino.",
+      roadHalf: 225,
+      skyColor: 0x7dd3fc,
+      fogColor: 0xbae6fd,
+      groundColor: 0xf1f5f9,
       asphaltColor: 0x1e3a5f,
       curbA: 0xffffff,
-      curbB: 0x38bdf8,
-      finishLine: { x: 1850, z: 380 },
-      checkpointZ: 1750,
-      finishMaxZ: 720,
+      curbB: 0x0284c7,
+      tunnelColor: 0x38bdf8,
+      finishLine: { x: 2300, z: 460 },
+      checkpointZ: 2200,
+      finishMaxZ: 900,
       startGrid: [
-        { x: 1620, z: 315, angle: 0 },
-        { x: 1620, z: 445, angle: 0 },
-        { x: 1470, z: 315, angle: 0 },
-        { x: 1470, z: 445, angle: 0 }
+        { x: 2020, z: 390, angle: 0 },
+        { x: 2020, z: 530, angle: 0 },
+        { x: 1860, z: 390, angle: 0 },
+        { x: 1860, z: 530, angle: 0 }
       ],
       controlPoints: [
-        { x: 800,  z: 380 },
-        { x: 3000, z: 380 },
-        { x: 3800, z: 660 },
-        { x: 3850, z: 1320 },
-        { x: 2950, z: 1380 },
-        { x: 2850, z: 1900 },
-        { x: 3700, z: 2220 },
-        { x: 2150, z: 2280 },
-        { x: 1780, z: 1800 },
-        { x: 1120, z: 2250 },
-        { x: 420,  z: 1880 },
-        { x: 420,  z: 820 }
+        { x: 980,  z: 460 },
+        { x: 3900, z: 460 },
+        { x: 4880, z: 850 },
+        { x: 4920, z: 1700 },
+        { x: 3780, z: 1780 },
+        { x: 3650, z: 2450 },
+        { x: 4750, z: 2880 },
+        { x: 2750, z: 2950 },
+        { x: 2280, z: 2320 },
+        { x: 1450, z: 2900 },
+        { x: 540,  z: 2420 },
+        { x: 540,  z: 1050 }
+      ],
+      tunnels: [
+        { x: 3250, z: 460, angle: 0, length: 400 },
+        { x: 540,  z: 1720, angle: Math.PI / 2, length: 420 }
+      ],
+      ramps: [
+        { x: 2750, z: 460, angle: 0 },
+        { x: 3750, z: 2920, angle: Math.PI }
       ],
       boosts: [
-        { x: 2450, z: 380, angle: 0 },
-        { x: 2920, z: 2250, angle: Math.PI },
-        { x: 420,  z: 1350, angle: -Math.PI / 2 }
+        { x: 3650, z: 460, angle: 0 },
+        { x: 1850, z: 2620, angle: Math.PI }
       ],
       boxes: [
-        { x: 2750, z: 380 },
-        { x: 3825, z: 990 },
-        { x: 2900, z: 1640 },
-        { x: 1780, z: 1800 },
-        { x: 760,  z: 2060 },
-        { x: 420,  z: 1120 }
+        { x: 2980, z: 460 },
+        { x: 4900, z: 1280 },
+        { x: 3715, z: 2110 },
+        { x: 2280, z: 2320 },
+        { x: 980,  z: 2660 },
+        { x: 540,  z: 1450 }
       ]
     },
     {
-      id: "tropical",
-      icon: "🌴",
-      name: "Costa Tropical",
-      shortName: "Tropical",
-      desc: "Isla estilo Crash con palmeras, cabañas tiki, playa dorada y mar turquesa.",
-      roadHalf: 198,
-      skyColor: 0x0284c7,
-      fogColor: 0x38bdf8,
-      groundColor: 0xfde047,
-      asphaltColor: 0x262938,
-      curbA: 0xffffff,
-      curbB: 0x10b981,
-      finishLine: { x: 1750, z: 380 },
-      checkpointZ: 1750,
-      finishMaxZ: 720,
+      id: "volcano",
+      icon: "🌋",
+      name: "Volcán Inferno",
+      shortName: "Volcán",
+      desc: "Volcanes humeantes, lava ardiente, túnel de obsidiana y saltos.",
+      roadHalf: 215,
+      skyColor: 0x7c2d12,
+      fogColor: 0x9a3412,
+      groundColor: 0x291714,
+      asphaltColor: 0x1c1917,
+      curbA: 0xfbbf24,
+      curbB: 0xdc2626,
+      tunnelColor: 0x292524,
+      finishLine: { x: 2250, z: 460 },
+      checkpointZ: 2200,
+      finishMaxZ: 900,
       startGrid: [
-        { x: 1520, z: 320, angle: 0 },
-        { x: 1520, z: 440, angle: 0 },
-        { x: 1380, z: 320, angle: 0 },
-        { x: 1380, z: 440, angle: 0 }
+        { x: 1960, z: 390, angle: 0 },
+        { x: 1960, z: 530, angle: 0 },
+        { x: 1800, z: 390, angle: 0 },
+        { x: 1800, z: 530, angle: 0 }
       ],
       controlPoints: [
-        { x: 750,  z: 380 },
-        { x: 3550, z: 380 },
-        { x: 3880, z: 880 },
-        { x: 3600, z: 1450 },
-        { x: 2780, z: 1260 },
-        { x: 2380, z: 1660 },
-        { x: 3280, z: 2220 },
-        { x: 1880, z: 2260 },
-        { x: 1480, z: 1740 },
-        { x: 880,  z: 2240 },
-        { x: 400,  z: 1740 },
-        { x: 400,  z: 800 }
+        { x: 1050, z: 460 },
+        { x: 4300, z: 460 },
+        { x: 4950, z: 1050 },
+        { x: 4050, z: 1550 },
+        { x: 4950, z: 2150 },
+        { x: 4400, z: 2900 },
+        { x: 2850, z: 2900 },
+        { x: 2850, z: 1950 },
+        { x: 2050, z: 1950 },
+        { x: 2050, z: 2900 },
+        { x: 580,  z: 2900 },
+        { x: 520,  z: 1120 }
+      ],
+      tunnels: [
+        { x: 3500, z: 460, angle: 0, length: 420 },
+        { x: 1320, z: 2900, angle: 0, length: 400 }
+      ],
+      ramps: [
+        { x: 2850, z: 460, angle: 0 },
+        { x: 3620, z: 2900, angle: Math.PI }
       ],
       boosts: [
-        { x: 2650, z: 380, angle: 0 },
-        { x: 2580, z: 2240, angle: Math.PI },
-        { x: 400,  z: 1280, angle: -Math.PI / 2 }
+        { x: 3980, z: 460, angle: 0 },
+        { x: 550,  z: 2020, angle: -Math.PI / 2 }
       ],
       boxes: [
-        { x: 3050, z: 380 },
-        { x: 3740, z: 1160 },
-        { x: 2580, z: 1460 },
-        { x: 1480, z: 1740 },
-        { x: 640,  z: 1990 },
-        { x: 400,  z: 1100 }
+        { x: 2650, z: 460 },
+        { x: 4500, z: 1300 },
+        { x: 4680, z: 2520 },
+        { x: 2450, z: 1950 },
+        { x: 1050, z: 2900 },
+        { x: 550,  z: 1580 }
+      ]
+    },
+    {
+      id: "temple",
+      icon: "🏛️",
+      name: "Templo Ruinas",
+      shortName: "Templo",
+      desc: "Pirámides antiguas, columnas de piedra, túnel templo y rectas rápidas.",
+      roadHalf: 218,
+      skyColor: 0x34d399,
+      fogColor: 0x6ee7b7,
+      groundColor: 0x3f6212,
+      asphaltColor: 0x57534e,
+      curbA: 0xfde68a,
+      curbB: 0x92400e,
+      tunnelColor: 0x78716c,
+      finishLine: { x: 2250, z: 460 },
+      checkpointZ: 2200,
+      finishMaxZ: 900,
+      startGrid: [
+        { x: 1960, z: 390, angle: 0 },
+        { x: 1960, z: 530, angle: 0 },
+        { x: 1800, z: 390, angle: 0 },
+        { x: 1800, z: 530, angle: 0 }
+      ],
+      controlPoints: [
+        { x: 980,  z: 460 },
+        { x: 4400, z: 460 },
+        { x: 4950, z: 950 },
+        { x: 4950, z: 2100 },
+        { x: 4100, z: 2900 },
+        { x: 2950, z: 2900 },
+        { x: 2500, z: 2150 },
+        { x: 2050, z: 2900 },
+        { x: 650,  z: 2900 },
+        { x: 480,  z: 1950 },
+        { x: 950,  z: 1450 },
+        { x: 520,  z: 880 }
+      ],
+      tunnels: [
+        { x: 3450, z: 460, angle: 0, length: 450 },
+        { x: 4950, z: 1520, angle: Math.PI / 2, length: 420 }
+      ],
+      ramps: [
+        { x: 2800, z: 460, angle: 0 },
+        { x: 3520, z: 2900, angle: Math.PI }
+      ],
+      boosts: [
+        { x: 3950, z: 460, angle: 0 },
+        { x: 1350, z: 2900, angle: Math.PI }
+      ],
+      boxes: [
+        { x: 2600, z: 460 },
+        { x: 4950, z: 1200 },
+        { x: 4520, z: 2500 },
+        { x: 2500, z: 2150 },
+        { x: 1350, z: 2900 },
+        { x: 720,  z: 1180 }
+      ]
+    },
+    {
+      id: "city",
+      icon: "🏙️",
+      name: "Metrópoli Central",
+      shortName: "Ciudad",
+      desc: "Avenidas amplias de día, rascacielos modernos, parques y túnel vial.",
+      roadHalf: 225,
+      skyColor: 0x3b82f6,
+      fogColor: 0x93c5fd,
+      groundColor: 0x475569,
+      asphaltColor: 0x1e293b,
+      curbA: 0xffffff,
+      curbB: 0xfacc15,
+      tunnelColor: 0x334155,
+      finishLine: { x: 2250, z: 460 },
+      checkpointZ: 2200,
+      finishMaxZ: 900,
+      startGrid: [
+        { x: 1960, z: 390, angle: 0 },
+        { x: 1960, z: 530, angle: 0 },
+        { x: 1800, z: 390, angle: 0 },
+        { x: 1800, z: 530, angle: 0 }
+      ],
+      controlPoints: [
+        { x: 900,  z: 460 },
+        { x: 4500, z: 460 },
+        { x: 4950, z: 900 },
+        { x: 4950, z: 2450 },
+        { x: 4500, z: 2920 },
+        { x: 3100, z: 2920 },
+        { x: 2700, z: 2100 },
+        { x: 2300, z: 2920 },
+        { x: 900,  z: 2920 },
+        { x: 480,  z: 2450 },
+        { x: 480,  z: 900 }
+      ],
+      tunnels: [
+        { x: 3550, z: 460, angle: 0, length: 460 },
+        { x: 1600, z: 2920, angle: 0, length: 440 }
+      ],
+      ramps: [
+        { x: 2850, z: 460, angle: 0 },
+        { x: 3800, z: 2920, angle: Math.PI }
+      ],
+      boosts: [
+        { x: 4100, z: 460, angle: 0 },
+        { x: 480,  z: 1680, angle: -Math.PI / 2 }
+      ],
+      boxes: [
+        { x: 2650, z: 460 },
+        { x: 4950, z: 1680 },
+        { x: 3800, z: 2920 },
+        { x: 2700, z: 2100 },
+        { x: 1200, z: 2920 },
+        { x: 480,  z: 1450 }
+      ]
+    },
+    {
+      id: "speedway",
+      icon: "🏁",
+      name: "Autódromo Grand Prix",
+      shortName: "Autódromo",
+      desc: "Pista profesional de campeonato con tribunas, boxes y alta velocidad.",
+      roadHalf: 230,
+      skyColor: 0x0ea5e9,
+      fogColor: 0x7dd3fc,
+      groundColor: 0x22c55e,
+      asphaltColor: 0x1f2937,
+      curbA: 0xffffff,
+      curbB: 0xef4444,
+      tunnelColor: 0x1d4ed8,
+      finishLine: { x: 2300, z: 460 },
+      checkpointZ: 2200,
+      finishMaxZ: 900,
+      startGrid: [
+        { x: 2020, z: 390, angle: 0 },
+        { x: 2020, z: 530, angle: 0 },
+        { x: 1860, z: 390, angle: 0 },
+        { x: 1860, z: 530, angle: 0 }
+      ],
+      controlPoints: [
+        { x: 950,  z: 460 },
+        { x: 4550, z: 460 },
+        { x: 4980, z: 1050 },
+        { x: 4600, z: 1750 },
+        { x: 3650, z: 1550 },
+        { x: 3350, z: 2150 },
+        { x: 4550, z: 2880 },
+        { x: 2650, z: 2940 },
+        { x: 2150, z: 2300 },
+        { x: 1550, z: 2940 },
+        { x: 520,  z: 2550 },
+        { x: 520,  z: 980 }
+      ],
+      tunnels: [
+        { x: 3550, z: 460, angle: 0, length: 420 },
+        { x: 520,  z: 1750, angle: Math.PI / 2, length: 400 }
+      ],
+      ramps: [
+        { x: 2900, z: 460, angle: 0 },
+        { x: 3550, z: 2910, angle: Math.PI }
+      ],
+      boosts: [
+        { x: 4050, z: 460, angle: 0 },
+        { x: 2150, z: 2300, angle: Math.PI }
+      ],
+      boxes: [
+        { x: 2700, z: 460 },
+        { x: 4790, z: 1400 },
+        { x: 3500, z: 1850 },
+        { x: 3950, z: 2910 },
+        { x: 1050, z: 2750 },
+        { x: 520,  z: 1350 }
       ]
     }
   ];
 
-  // Suavizar cada pista con Catmull-Rom para curvas fluidas sin cortes bruscos
+  // Suavizar cada pista con Catmull-Rom
   MAPS.forEach(m => {
     const vectors = m.controlPoints.map(p => new THREE.Vector3(p.x, 0, p.z));
     const curve = new THREE.CatmullRomCurve3(vectors, true, "catmullrom", 0.35);
-    const sampled = curve.getSpacedPoints(180);
+    const sampled = curve.getSpacedPoints(220);
     m.points = sampled.map(v => ({ x: v.x, z: v.z }));
   });
 
@@ -802,7 +1093,7 @@
   const targetRoom = params.get("room");
 
   // =========================================================================
-  // MODO 1: CELULAR (CONTROLADOR JOYSTICK DE BAJA LATENCIA)
+  // MODO 1: CELULAR (CONTROLADOR JOYSTICK + CONTROLES DE LÍDER)
   // =========================================================================
   if (targetRoom) {
     document.body.classList.add("is-controller");
@@ -811,7 +1102,9 @@
 
     let selectedColor = COLORS[0];
     let isLeader = false;
-    let currentMapId = "cyber";
+    let currentMapId = "tropical";
+    let currentLaps = 3;
+    let menuConfirmTimer = null;
 
     const colorPicker = document.getElementById("colorPicker");
     COLORS.forEach((c, idx) => {
@@ -839,7 +1132,6 @@
       }
     }
 
-    // Envío fluido a 30 Hz mientras haya cambios o controles activos
     setInterval(() => {
       if (conn && conn.open && (inputDirty || inputState.gas || inputState.brake || inputState.steer !== 0)) {
         conn.send({ type: "INPUT", state: inputState });
@@ -847,59 +1139,80 @@
       }
     }, 33);
 
-    function renderMobileMapSelector() {
+    function renderMobileLobbyControls() {
       const grid = document.getElementById("mobileMapGrid");
       grid.innerHTML = "";
       MAPS.forEach(m => {
         const card = document.createElement("div");
         card.className = "mobile-map-card" + (m.id === currentMapId ? " selected" : "");
         card.innerHTML = `
-          <span style="font-size:1.8rem;">${m.icon}</span>
-          <span style="font-size:0.78rem; font-weight:900; color:#fff;">${m.shortName}</span>
+          <span style="font-size:1.55rem;">${m.icon}</span>
+          <span style="font-size:0.72rem; font-weight:900; color:#fff;">${m.shortName}</span>
         `;
         card.onclick = () => {
           currentMapId = m.id;
-          renderMobileMapSelector();
+          renderMobileLobbyControls();
           if (conn && conn.open) conn.send({ type: "SELECT_MAP", mapId: m.id });
           if (navigator.vibrate) navigator.vibrate(35);
         };
         grid.appendChild(card);
       });
+
+      const lapBox = document.getElementById("mobileLapPills");
+      lapBox.innerHTML = "";
+      LAP_OPTIONS.forEach(num => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lap-pill" + (num === currentLaps ? " active" : "");
+        btn.textContent = num;
+        btn.onclick = () => {
+          currentLaps = num;
+          renderMobileLobbyControls();
+          if (conn && conn.open) conn.send({ type: "SELECT_LAPS", laps: num });
+          if (navigator.vibrate) navigator.vibrate(35);
+        };
+        lapBox.appendChild(btn);
+      });
+    }
+
+    function updateGuestLobbyLabel() {
+      const mapObj = MAPS.find(m => m.id === currentMapId) || MAPS[0];
+      document.getElementById("guestCurrentMapLabel").textContent =
+        `${mapObj.icon} ${mapObj.name} • ${currentLaps} ${currentLaps === 1 ? "Vuelta" : "Vueltas"}`;
     }
 
     peer.on("open", () => {
       conn = peer.connect("VISIONKART-" + targetRoom, { reliable: false });
       conn.on("open", () => {
         document.getElementById("padStatus").textContent = "✅ Enlazado con la TV";
-        document.getElementById("padStatus").style.color = "#10b981";
+        document.getElementById("padStatus").style.color = "#4ade80";
         document.getElementById("btnJoinGame").disabled = false;
       });
       conn.on("data", (msg) => {
         if (msg.type === "JOIN_OK") {
           isLeader = Boolean(msg.isLeader);
-          currentMapId = msg.mapId || "cyber";
+          currentMapId = msg.mapId || "tropical";
+          currentLaps = msg.laps || 3;
 
           document.getElementById("padJoin").style.display = "none";
           document.getElementById("padControls").style.display = "none";
           document.getElementById("padLobbyWait").style.display = "block";
 
           document.getElementById("hudDriverName").textContent = (isLeader ? "👑 " : "🏎️ ") + msg.name;
-          document.getElementById("hudDriverName").style.color = msg.color;
+          document.getElementById("btnLeaderMenu").style.display = isLeader ? "inline-block" : "none";
 
           const knob = document.getElementById("joystickKnob");
-          knob.style.background = `radial-gradient(circle at 30% 30%, #ffffff, ${msg.color} 60%, #120e24 100%)`;
-          knob.style.boxShadow = `0 8px 18px rgba(0,0,0,0.8), 0 0 22px ${msg.color}`;
+          knob.style.background = `radial-gradient(circle at 30% 30%, #ffffff, ${msg.color} 60%, #0f172a 100%)`;
 
           if (isLeader) {
             document.getElementById("leaderSection").style.display = "block";
             document.getElementById("guestWaitSection").style.display = "none";
-            renderMobileMapSelector();
+            renderMobileLobbyControls();
           } else {
             document.getElementById("leaderSection").style.display = "none";
             document.getElementById("guestWaitSection").style.display = "block";
             document.getElementById("guestWelcomeTitle").textContent = `¡HOLA, ${msg.name}!`;
-            const mapObj = MAPS.find(m => m.id === currentMapId) || MAPS[0];
-            document.getElementById("guestCurrentMapLabel").textContent = `${mapObj.icon} ${mapObj.name}`;
+            updateGuestLobbyLabel();
           }
 
           if (navigator.vibrate) navigator.vibrate(80);
@@ -915,23 +1228,28 @@
 
         if (msg.type === "PROMOTED_LEADER") {
           isLeader = true;
+          document.getElementById("btnLeaderMenu").style.display = "inline-block";
           document.getElementById("leaderSection").style.display = "block";
           document.getElementById("guestWaitSection").style.display = "none";
-          renderMobileMapSelector();
+          renderMobileLobbyControls();
         }
 
-        if (msg.type === "MAP_CHANGED") {
-          currentMapId = msg.mapId;
+        if (msg.type === "SETTINGS_CHANGED") {
+          if (msg.mapId) currentMapId = msg.mapId;
+          if (msg.laps) currentLaps = msg.laps;
           const mapObj = MAPS.find(m => m.id === currentMapId) || MAPS[0];
-          document.getElementById("guestCurrentMapLabel").textContent = `${mapObj.icon} ${mapObj.name}`;
-          document.getElementById("hudTrackMobile").textContent = mapObj.name.toUpperCase();
-          if (isLeader) renderMobileMapSelector();
+          document.getElementById("hudTrackMobile").textContent = mapObj.shortName.toUpperCase();
+          document.getElementById("hudLapMobile").textContent = `VUELTA 1/${currentLaps}`;
+          if (isLeader) renderMobileLobbyControls();
+          else updateGuestLobbyLabel();
         }
 
         if (msg.type === "RACE_STARTED") {
-          currentMapId = msg.mapId || currentMapId;
+          if (msg.mapId) currentMapId = msg.mapId;
+          if (msg.laps) currentLaps = msg.laps;
           const mapObj = MAPS.find(m => m.id === currentMapId) || MAPS[0];
-          document.getElementById("hudTrackMobile").textContent = mapObj.name.toUpperCase();
+          document.getElementById("hudTrackMobile").textContent = mapObj.shortName.toUpperCase();
+          document.getElementById("hudLapMobile").textContent = `VUELTA 1/${currentLaps}`;
           document.getElementById("padLobbyWait").style.display = "none";
           document.getElementById("padControls").style.display = "flex";
         }
@@ -939,12 +1257,14 @@
         if (msg.type === "BACK_TO_LOBBY") {
           document.getElementById("padControls").style.display = "none";
           document.getElementById("padLobbyWait").style.display = "block";
+          if (isLeader) renderMobileLobbyControls();
+          else updateGuestLobbyLabel();
         }
 
         if (msg.type === "ROOM_FULL") alert("La sala ya tiene 4 pilotos conectados.");
 
         if (msg.type === "LAP_UPDATE") {
-          document.getElementById("hudLapMobile").textContent = `VUELTA ${msg.lap}/3`;
+          document.getElementById("hudLapMobile").textContent = `VUELTA ${msg.lap}/${msg.totalLaps || currentLaps}`;
         }
 
         if (msg.type === "ITEM_UPDATE") {
@@ -975,11 +1295,32 @@
 
     document.getElementById("btnMobileStartRace").onclick = () => {
       if (conn && conn.open && isLeader) {
-        conn.send({ type: "REQUEST_START_RACE", mapId: currentMapId });
+        conn.send({ type: "REQUEST_START_RACE", mapId: currentMapId, laps: currentLaps });
       }
     };
 
-    // Joystick táctil ampliado a toda la zona izquierda para mayor comodidad
+    // Botón exclusivo del Líder para volver al Menú Principal desde la carrera
+    const btnLeaderMenu = document.getElementById("btnLeaderMenu");
+    btnLeaderMenu.onclick = () => {
+      if (!isLeader) return;
+      if (!btnLeaderMenu.classList.contains("confirm")) {
+        btnLeaderMenu.classList.add("confirm");
+        btnLeaderMenu.textContent = "¿SALIR AL MENÚ?";
+        if (navigator.vibrate) navigator.vibrate(40);
+        clearTimeout(menuConfirmTimer);
+        menuConfirmTimer = setTimeout(() => {
+          btnLeaderMenu.classList.remove("confirm");
+          btnLeaderMenu.textContent = "🏠 MENÚ";
+        }, 2800);
+      } else {
+        clearTimeout(menuConfirmTimer);
+        btnLeaderMenu.classList.remove("confirm");
+        btnLeaderMenu.textContent = "🏠 MENÚ";
+        if (conn && conn.open) conn.send({ type: "REQUEST_BACK_TO_LOBBY" });
+      }
+    };
+
+    // Joystick táctil
     const joyZone = document.getElementById("joystickZone");
     const joyBase = document.getElementById("joystickBase");
     const joyKnob = document.getElementById("joystickKnob");
@@ -1000,7 +1341,6 @@
       }
       joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
 
-      // Curva progresiva suave para controlar rectas y curvas cerradas con precisión
       const norm = dx / maxRadius;
       const absNorm = Math.abs(norm);
       let curved = 0;
@@ -1099,7 +1439,7 @@
   }
 
   // =========================================================================
-  // MODO 2: TELEVISIÓN (MOTOR 3D THREE.JS + AMBIENTACIÓN CRASH + MINIMAPA)
+  // MODO 2: TELEVISIÓN (MOTOR 3D THREE.JS + TÚNELES + RAMPAS + 8 MAPAS)
   // =========================================================================
   else {
     document.getElementById("tvView").style.display = "block";
@@ -1108,16 +1448,16 @@
 
     const joinUrl = window.location.origin + window.location.pathname + "?room=" + roomCode;
     new QRCode(document.getElementById("qrcode"), {
-      text: joinUrl, width: 195, height: 195, colorDark: "#06040e", colorLight: "#ffffff"
+      text: joinUrl, width: 190, height: 190, colorDark: "#111827", colorLight: "#ffffff"
     });
 
     const players = [];
-    let selectedMapId = "cyber";
+    let selectedMapId = "tropical";
+    let totalLaps = 3;
     let raceRunning = false;
     let canDrive = false;
     let hazards = [];
     let itemBoxes = [];
-    const TOTAL_LAPS = 3;
 
     const canvas = document.getElementById("raceCanvas3D");
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -1129,10 +1469,11 @@
     const worldGroup = new THREE.Group();
     scene.add(worldGroup);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.78);
-    scene.add(ambientLight);
-    const sunLight = new THREE.DirectionalLight(0xffffff, 0.88);
-    sunLight.position.set(1600, 2400, 1200);
+    // Iluminación diurna estilo Crash Team Racing (natural y vibrante)
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x444444, 0.85);
+    scene.add(hemiLight);
+    const sunLight = new THREE.DirectionalLight(0xfffbeb, 0.95);
+    sunLight.position.set(2200, 3200, 1600);
     scene.add(sunLight);
 
     window.addEventListener("resize", () => {
@@ -1143,250 +1484,356 @@
       return MAPS.find(m => m.id === selectedMapId) || MAPS[0];
     }
 
-    // Construir malla 3D del Kart estilizado tipo Crash
+    // Construir Kart 3D mejorado (carrocería esculpida, faros, escapes, volante, piloto y suspensión)
     function createKartMesh3D(hexColor) {
       const group = new THREE.Group();
-      const bodyMat = new THREE.MeshStandardMaterial({ color: hexColor, roughness: 0.35, metalness: 0.25 });
-      const darkMat = new THREE.MeshStandardMaterial({ color: 0x11111a, roughness: 0.7 });
-      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
+      const bodyTilt = new THREE.Group();
+      group.add(bodyTilt);
 
-      const chassis = new THREE.Mesh(new THREE.BoxGeometry(28, 11, 44), bodyMat);
-      chassis.position.y = 8;
-      group.add(chassis);
+      const paintMat = new THREE.MeshStandardMaterial({ color: hexColor, roughness: 0.3, metalness: 0.2 });
+      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35 });
+      const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.2, metalness: 0.85 });
+      const rubberMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.85 });
+      const headlightMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
 
-      const nose = new THREE.Mesh(new THREE.BoxGeometry(22, 8, 16), bodyMat);
-      nose.position.set(0, 7, 25);
-      group.add(nose);
+      // Piso y faldones laterales
+      const floorPan = new THREE.Mesh(new THREE.BoxGeometry(32, 4, 46), rubberMat);
+      floorPan.position.y = 5.5;
+      bodyTilt.add(floorPan);
 
-      const spoiler = new THREE.Mesh(new THREE.BoxGeometry(32, 4, 10), whiteMat);
-      spoiler.position.set(0, 19, -20);
-      group.add(spoiler);
-      const strutL = new THREE.Mesh(new THREE.BoxGeometry(3, 8, 5), darkMat);
-      strutL.position.set(-10, 15, -20);
-      const strutR = strutL.clone();
-      strutR.position.x = 10;
-      group.add(strutL, strutR);
+      // Cuerpo central del kart
+      const mainBody = new THREE.Mesh(new THREE.BoxGeometry(26, 10, 38), paintMat);
+      mainBody.position.set(0, 10, -2);
+      bodyTilt.add(mainBody);
 
-      const helmet = new THREE.Mesh(new THREE.SphereGeometry(7.5, 16, 16), whiteMat);
-      helmet.position.set(0, 19, -2);
-      const visor = new THREE.Mesh(new THREE.BoxGeometry(11, 4.5, 6), darkMat);
-      visor.position.set(0, 19.5, 4.5);
-      group.add(helmet, visor);
+      // Franja deportiva blanca
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(8, 10.4, 52), whiteMat);
+      stripe.position.set(0, 10.1, 4);
+      bodyTilt.add(stripe);
 
-      const wheelGeo = new THREE.CylinderGeometry(7, 7, 6, 14);
-      wheelGeo.rotateZ(Math.PI / 2);
+      // Trompa delantera aerodinámica + Parachoques
+      const nose = new THREE.Mesh(new THREE.BoxGeometry(20, 8, 18), paintMat);
+      nose.position.set(0, 8.5, 24);
+      const bumper = new THREE.Mesh(new THREE.BoxGeometry(30, 5, 6), whiteMat);
+      bumper.position.set(0, 6.5, 32);
+      bodyTilt.add(nose, bumper);
+
+      // Faros delanteros
+      const lampL = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, 3, 12), headlightMat);
+      lampL.rotation.x = Math.PI / 2;
+      lampL.position.set(-8, 11, 29);
+      const lampR = lampL.clone();
+      lampR.position.x = 8;
+      bodyTilt.add(lampL, lampR);
+
+      // Volante
+      const steeringWheel = new THREE.Mesh(new THREE.TorusGeometry(4, 1, 8, 16), rubberMat);
+      steeringWheel.position.set(0, 17, 10);
+      steeringWheel.rotation.x = -0.4;
+      bodyTilt.add(steeringWheel);
+
+      // Alerón trasero doble con soportes
+      const wingMain = new THREE.Mesh(new THREE.BoxGeometry(34, 3.5, 11), paintMat);
+      wingMain.position.set(0, 22, -21);
+      const wingEndL = new THREE.Mesh(new THREE.BoxGeometry(2, 8, 12), whiteMat);
+      wingEndL.position.set(-17, 22, -21);
+      const wingEndR = wingEndL.clone();
+      wingEndR.position.x = 17;
+      const postL = new THREE.Mesh(new THREE.BoxGeometry(3, 9, 4), chromeMat);
+      postL.position.set(-9, 17, -20);
+      const postR = postL.clone();
+      postR.position.x = 9;
+      bodyTilt.add(wingMain, wingEndL, wingEndR, postL, postR);
+
+      // Doble tubo de escape cromado trasero
+      const pipeGeo = new THREE.CylinderGeometry(2.2, 2.8, 14, 12);
+      pipeGeo.rotateX(Math.PI / 2.4);
+      const pipeL = new THREE.Mesh(pipeGeo, chromeMat);
+      pipeL.position.set(-7, 13, -24);
+      const pipeR = pipeL.clone();
+      pipeR.position.x = 7;
+      bodyTilt.add(pipeL, pipeR);
+
+      // Piloto con torso, casco y visor
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(6.5, 7.5, 10, 12), whiteMat);
+      torso.position.set(0, 15, -2);
+      const helmet = new THREE.Mesh(new THREE.SphereGeometry(8, 18, 18), paintMat);
+      helmet.position.set(0, 23, -1);
+      const visor = new THREE.Mesh(new THREE.BoxGeometry(12, 4.5, 6), rubberMat);
+      visor.position.set(0, 23.5, 5.5);
+      bodyTilt.add(torso, helmet, visor);
+
+      // 4 Ruedas anchas con rines metálicos
+      const tireGeo = new THREE.CylinderGeometry(7.5, 7.5, 6.5, 16);
+      tireGeo.rotateZ(Math.PI / 2);
+      const rimGeo = new THREE.CylinderGeometry(4, 4, 7, 12);
+      rimGeo.rotateZ(Math.PI / 2);
+
       const wheels = [];
       [
-        [-16, 7, 15], [16, 7, 15],
-        [-17, 7, -15], [17, 7, -15]
+        [-17, 7.5, 17], [17, 7.5, 17],
+        [-18, 7.5, -16], [18, 7.5, -16]
       ].forEach(([wx, wy, wz]) => {
-        const w = new THREE.Mesh(wheelGeo, darkMat);
-        w.position.set(wx, wy, wz);
-        group.add(w);
-        wheels.push(w);
+        const wGroup = new THREE.Group();
+        const tire = new THREE.Mesh(tireGeo, rubberMat);
+        const rim = new THREE.Mesh(rimGeo, chromeMat);
+        wGroup.add(tire, rim);
+        wGroup.position.set(wx, wy, wz);
+        group.add(wGroup);
+        wheels.push(wGroup);
       });
 
-      const flame = new THREE.Mesh(
-        new THREE.ConeGeometry(6, 26, 10),
-        new THREE.MeshBasicMaterial({ color: 0x00f0ff })
-      );
-      flame.rotation.x = -Math.PI / 2;
-      flame.position.set(0, 9, -34);
-      flame.visible = false;
-      group.add(flame);
+      // Llamas gemelas de Turbo
+      const flameMat = new THREE.MeshBasicMaterial({ color: 0xf97316 });
+      const flameL = new THREE.Mesh(new THREE.ConeGeometry(4.5, 24, 10), flameMat);
+      flameL.rotation.x = -Math.PI / 2;
+      flameL.position.set(-7, 14, -36);
+      const flameR = flameL.clone();
+      flameR.position.x = 7;
+      flameL.visible = false;
+      flameR.visible = false;
+      bodyTilt.add(flameL, flameR);
 
+      // Escudo Protector
       const shield = new THREE.Mesh(
-        new THREE.SphereGeometry(32, 18, 18),
-        new THREE.MeshBasicMaterial({ color: 0x10b981, wireframe: true, transparent: true, opacity: 0.45 })
+        new THREE.SphereGeometry(34, 18, 18),
+        new THREE.MeshBasicMaterial({ color: 0x22c55e, wireframe: true, transparent: true, opacity: 0.45 })
       );
-      shield.position.y = 12;
+      shield.position.y = 14;
       shield.visible = false;
       group.add(shield);
 
-      group.userData = { wheels, flame, shield };
+      group.userData = { bodyTilt, wheels, flameL, flameR, shield };
       return group;
     }
 
-    // Helper para construir props detallados de cada mapa
+    // Construir Túneles 3D sobre la pista
+    function buildTunnels3D(m) {
+      if (!m.tunnels) return;
+      const roadW = m.roadHalf * 2;
+      const tunnelRadius = m.roadHalf + 18;
+
+      m.tunnels.forEach(t => {
+        const tGroup = new THREE.Group();
+        const archMat = new THREE.MeshStandardMaterial({
+          color: m.tunnelColor || 0x475569,
+          roughness: 0.85,
+          side: THREE.DoubleSide
+        });
+        const trimMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.5 });
+
+        // Bóveda semicircular abierta por ambos extremos
+        const vault = new THREE.Mesh(
+          new THREE.CylinderGeometry(tunnelRadius, tunnelRadius, t.length, 24, 1, true, 0, Math.PI),
+          archMat
+        );
+        vault.rotation.z = Math.PI / 2;
+        vault.rotation.y = Math.PI / 2;
+        tGroup.add(vault);
+
+        // Arcos de entrada y salida reforzados
+        [-t.length / 2, t.length / 2].forEach(offsetZ => {
+          const portal = new THREE.Mesh(
+            new THREE.TorusGeometry(tunnelRadius, 12, 10, 24, Math.PI),
+            trimMat
+          );
+          portal.position.z = offsetZ;
+          tGroup.add(portal);
+        });
+
+        tGroup.position.set(t.x, 0, t.z);
+        tGroup.rotation.y = Math.PI / 2 - t.angle;
+        worldGroup.add(tGroup);
+      });
+    }
+
+    // Construir Rampas 3D de Salto sobre la pista
+    function buildRamps3D(m) {
+      if (!m.ramps) return;
+      const rampMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5 });
+      const stripeMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+      m.ramps.forEach(r => {
+        const rGroup = new THREE.Group();
+        // Cuña inclinada para saltar
+        const rampGeo = new THREE.BoxGeometry(190, 22, 135);
+        const rampMesh = new THREE.Mesh(rampGeo, rampMat);
+        rampMesh.rotation.x = -0.22;
+        rampMesh.position.set(0, 8, 0);
+
+        const chevron = new THREE.Mesh(new THREE.BoxGeometry(150, 23, 25), stripeMat);
+        chevron.rotation.x = -0.22;
+        chevron.position.set(0, 9, 25);
+
+        rGroup.add(rampMesh, chevron);
+        rGroup.position.set(r.x, 0, r.z);
+        rGroup.rotation.y = Math.PI / 2 - r.angle;
+        worldGroup.add(rGroup);
+      });
+    }
+
+    // Decoración 3D temática rica según cada uno de los 8 mapas
     function addMapProps(m) {
-      for (let i = 0; i < 85; i++) {
-        const px = ((i * 547) % 5200) - 500;
-        const pz = ((i * 733) % 3600) - 500;
+      for (let i = 0; i < 110; i++) {
+        const px = ((i * 617) % 6400) - 500;
+        const pz = ((i * 829) % 4400) - 500;
         const info = getClosestTrackInfo(px, pz, m.points);
-        // Mantener margen amplio fuera de la pista limpia
-        if (info.dist < m.roadHalf + 150) continue;
+        if (info.dist < m.roadHalf + 170) continue;
 
-        if (m.id === "cyber") {
-          // Edificios futuristas con ventanas iluminadas
-          const w = 110 + (i % 3) * 35;
-          const h = 180 + (i % 6) * 95;
-          const d = 110 + ((i + 1) % 3) * 35;
-          const neonColor = i % 2 === 0 ? 0x00f0ff : 0xff2e93;
-
-          const bldg = new THREE.Mesh(
-            new THREE.BoxGeometry(w, h, d),
-            new THREE.MeshStandardMaterial({ color: 0x100b26, roughness: 0.4 })
-          );
-          bldg.position.set(px, h / 2, pz);
-
-          const strip = new THREE.Mesh(
-            new THREE.BoxGeometry(w + 4, 14, d + 4),
-            new THREE.MeshBasicMaterial({ color: neonColor })
-          );
-          strip.position.set(px, h - 24, pz);
-
-          const stripMid = new THREE.Mesh(
-            new THREE.BoxGeometry(w + 3, 8, d + 3),
-            new THREE.MeshBasicMaterial({ color: 0xffd166 })
-          );
-          stripMid.position.set(px, h * 0.5, pz);
-
-          worldGroup.add(bldg, strip, stripMid);
-        } else if (m.id === "volcano") {
-          if (i % 3 === 0) {
-            // Volcán grande con cráter de lava brillante
-            const radius = 140 + (i % 3) * 45;
-            const height = 260 + (i % 2) * 80;
-            const cone = new THREE.Mesh(
-              new THREE.ConeGeometry(radius, height, 10),
-              new THREE.MeshStandardMaterial({ color: 0x36110b, roughness: 0.9 })
-            );
-            cone.position.set(px, height / 2, pz);
-            const lavaCap = new THREE.Mesh(
-              new THREE.CylinderGeometry(radius * 0.24, radius * 0.3, 18, 10),
-              new THREE.MeshBasicMaterial({ color: 0xff5500 })
-            );
-            lavaCap.position.set(px, height - 6, pz);
-            worldGroup.add(cone, lavaCap);
+        if (m.id === "tropical") {
+          if (i % 4 === 0) {
+            // Cabaña Tiki playera
+            const cabin = new THREE.Mesh(new THREE.BoxGeometry(95, 70, 95), new THREE.MeshStandardMaterial({ color: 0x92400e }));
+            cabin.position.set(px, 35, pz);
+            const roof = new THREE.Mesh(new THREE.ConeGeometry(82, 55, 6), new THREE.MeshStandardMaterial({ color: 0xd97706 }));
+            roof.position.set(px, 95, pz);
+            worldGroup.add(cabin, roof);
           } else {
-            // Rocas volcánicas y charcos de magma
-            const rock = new THREE.Mesh(
-              new THREE.DodecahedronGeometry(45 + (i % 4) * 18, 0),
-              new THREE.MeshStandardMaterial({ color: 0x451a14, roughness: 0.85 })
-            );
-            rock.position.set(px, 30, pz);
-            worldGroup.add(rock);
+            // Palmera con tronco y copa verde
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(9, 15, 150, 8), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+            trunk.position.set(px, 75, pz);
+            const crown = new THREE.Mesh(new THREE.ConeGeometry(72, 42, 7), new THREE.MeshStandardMaterial({ color: 0x16a34a }));
+            crown.position.set(px, 152, pz);
+            worldGroup.add(trunk, crown);
+          }
+        } else if (m.id === "canyon") {
+          if (i % 3 === 0) {
+            // Meseta rocosa del desierto
+            const w = 160 + (i % 4) * 55;
+            const h = 140 + (i % 3) * 70;
+            const mesa = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.7, w, h, 7), new THREE.MeshStandardMaterial({ color: 0xb45309 }));
+            mesa.position.set(px, h / 2, pz);
+            worldGroup.add(mesa);
+          } else {
+            // Cactus Saguaro
+            const stem = new THREE.Mesh(new THREE.CylinderGeometry(12, 14, 110, 8), new THREE.MeshStandardMaterial({ color: 0x15803d }));
+            stem.position.set(px, 55, pz);
+            const arm = new THREE.Mesh(new THREE.BoxGeometry(52, 16, 16), new THREE.MeshStandardMaterial({ color: 0x15803d }));
+            arm.position.set(px, 65, pz);
+            worldGroup.add(stem, arm);
+          }
+        } else if (m.id === "forest") {
+          if (i % 5 === 0) {
+            // Cabaña del bosque
+            const house = new THREE.Mesh(new THREE.BoxGeometry(110, 75, 95), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+            house.position.set(px, 37, pz);
+            const roof = new THREE.Mesh(new THREE.ConeGeometry(85, 55, 4), new THREE.MeshStandardMaterial({ color: 0x991b1b }));
+            roof.rotation.y = Math.PI / 4;
+            roof.position.set(px, 100, pz);
+            worldGroup.add(house, roof);
+          } else {
+            // Pino gigante de 2 niveles
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(11, 16, 65, 8), new THREE.MeshStandardMaterial({ color: 0x451a03 }));
+            trunk.position.set(px, 32, pz);
+            const leaves1 = new THREE.Mesh(new THREE.ConeGeometry(68, 95, 8), new THREE.MeshStandardMaterial({ color: 0x14532d }));
+            leaves1.position.set(px, 95, pz);
+            const leaves2 = new THREE.Mesh(new THREE.ConeGeometry(50, 80, 8), new THREE.MeshStandardMaterial({ color: 0x166534 }));
+            leaves2.position.set(px, 145, pz);
+            worldGroup.add(trunk, leaves1, leaves2);
           }
         } else if (m.id === "glacier") {
           if (i % 4 === 0) {
-            // Iglú ártico con entrada
-            const dome = new THREE.Mesh(
-              new THREE.SphereGeometry(72, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2),
-              new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 })
-            );
-            dome.position.set(px, 0, pz);
-            const tunnel = new THREE.Mesh(
-              new THREE.CylinderGeometry(26, 26, 44, 10),
-              new THREE.MeshStandardMaterial({ color: 0xe2e8f0 })
-            );
-            tunnel.rotation.z = Math.PI / 2;
-            tunnel.position.set(px + 65, 22, pz);
-            worldGroup.add(dome, tunnel);
-          } else if (i % 2 === 0) {
-            // Pino nevado en capas
-            const trunk = new THREE.Mesh(
-              new THREE.CylinderGeometry(9, 13, 45, 7),
-              new THREE.MeshStandardMaterial({ color: 0x5c3a21 })
-            );
-            trunk.position.set(px, 22, pz);
-            const tier1 = new THREE.Mesh(
-              new THREE.ConeGeometry(55, 75, 8),
-              new THREE.MeshStandardMaterial({ color: 0x0f5132 })
-            );
-            tier1.position.set(px, 72, pz);
-            const snowCap = new THREE.Mesh(
-              new THREE.ConeGeometry(42, 60, 8),
+            const igloo = new THREE.Mesh(
+              new THREE.SphereGeometry(78, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2),
               new THREE.MeshStandardMaterial({ color: 0xffffff })
             );
-            snowCap.position.set(px, 112, pz);
-            worldGroup.add(trunk, tier1, snowCap);
+            igloo.position.set(px, 0, pz);
+            worldGroup.add(igloo);
           } else {
-            // Cristal de hielo gigante
-            const crystal = new THREE.Mesh(
-              new THREE.ConeGeometry(46, 175, 5),
-              new THREE.MeshStandardMaterial({ color: 0x7dd3fc, emissive: 0x0284c7, emissiveIntensity: 0.25 })
-            );
-            crystal.position.set(px, 87, pz);
-            worldGroup.add(crystal);
+            const snowPine = new THREE.Mesh(new THREE.ConeGeometry(60, 145, 8), new THREE.MeshStandardMaterial({ color: 0xe0f2fe }));
+            snowPine.position.set(px, 72, pz);
+            worldGroup.add(snowPine);
           }
-        } else if (m.id === "tropical") {
-          if (i % 4 === 0) {
-            // Cabaña Tiki playera (paredes de madera + techo de paja cónico)
-            const cabin = new THREE.Mesh(
-              new THREE.BoxGeometry(88, 65, 88),
-              new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.8 })
-            );
-            cabin.position.set(px, 32, pz);
-            const roof = new THREE.Mesh(
-              new THREE.ConeGeometry(76, 52, 6),
-              new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.9 })
-            );
-            roof.position.set(px, 88, pz);
-            const door = new THREE.Mesh(
-              new THREE.BoxGeometry(24, 42, 4),
-              new THREE.MeshBasicMaterial({ color: 0x291509 })
-            );
-            door.position.set(px, 21, pz + 45);
-            worldGroup.add(cabin, roof, door);
+        } else if (m.id === "volcano") {
+          if (i % 3 === 0) {
+            const h = 260 + (i % 3) * 80;
+            const volc = new THREE.Mesh(new THREE.ConeGeometry(165, h, 10), new THREE.MeshStandardMaterial({ color: 0x291d1b }));
+            volc.position.set(px, h / 2, pz);
+            const lava = new THREE.Mesh(new THREE.CylinderGeometry(36, 44, 16, 10), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+            lava.position.set(px, h - 5, pz);
+            worldGroup.add(volc, lava);
           } else {
-            // Palmera tropical con copa de hojas y cocos
-            const trunk = new THREE.Mesh(
-              new THREE.CylinderGeometry(8, 14, 140, 8),
-              new THREE.MeshStandardMaterial({ color: 0x78350f })
-            );
-            trunk.position.set(px, 70, pz);
-            const crown1 = new THREE.Mesh(
-              new THREE.ConeGeometry(68, 38, 7),
-              new THREE.MeshStandardMaterial({ color: 0x10b981 })
-            );
-            crown1.position.set(px, 142, pz);
-            const crown2 = new THREE.Mesh(
-              new THREE.ConeGeometry(54, 34, 7),
-              new THREE.MeshStandardMaterial({ color: 0x059669 })
-            );
-            crown2.rotation.y = 0.5;
-            crown2.position.set(px, 155, pz);
-            worldGroup.add(trunk, crown1, crown2);
+            const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(52, 0), new THREE.MeshStandardMaterial({ color: 0x44403c }));
+            rock.position.set(px, 32, pz);
+            worldGroup.add(rock);
           }
+        } else if (m.id === "temple") {
+          if (i % 3 === 0) {
+            // Pirámide escalonada
+            const base = new THREE.Mesh(new THREE.BoxGeometry(190, 70, 190), new THREE.MeshStandardMaterial({ color: 0xa8a29e }));
+            base.position.set(px, 35, pz);
+            const mid = new THREE.Mesh(new THREE.BoxGeometry(130, 65, 130), new THREE.MeshStandardMaterial({ color: 0x78716c }));
+            mid.position.set(px, 100, pz);
+            const top = new THREE.Mesh(new THREE.BoxGeometry(70, 50, 70), new THREE.MeshStandardMaterial({ color: 0xd97706 }));
+            top.position.set(px, 155, pz);
+            worldGroup.add(base, mid, top);
+          } else {
+            const col = new THREE.Mesh(new THREE.CylinderGeometry(18, 22, 130, 10), new THREE.MeshStandardMaterial({ color: 0xd6d3d1 }));
+            col.position.set(px, 65, pz);
+            worldGroup.add(col);
+          }
+        } else if (m.id === "city") {
+          const w = 130 + (i % 3) * 40;
+          const h = 210 + (i % 5) * 105;
+          const bldg = new THREE.Mesh(
+            new THREE.BoxGeometry(w, h, w),
+            new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0x334155 : 0x1e293b, roughness: 0.4 })
+          );
+          bldg.position.set(px, h / 2, pz);
+          const roofTrim = new THREE.Mesh(
+            new THREE.BoxGeometry(w + 6, 14, w + 6),
+            new THREE.MeshStandardMaterial({ color: 0x38bdf8 })
+          );
+          roofTrim.position.set(px, h - 18, pz);
+          worldGroup.add(bldg, roofTrim);
+        } else if (m.id === "speedway") {
+          // Tribunas y torres de control del autódromo
+          const stand = new THREE.Mesh(
+            new THREE.BoxGeometry(170, 85, 95),
+            new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0xdc2626 : 0x2563eb })
+          );
+          stand.position.set(px, 42, pz);
+          const canopy = new THREE.Mesh(
+            new THREE.BoxGeometry(180, 12, 110),
+            new THREE.MeshStandardMaterial({ color: 0xffffff })
+          );
+          canopy.position.set(px, 92, pz);
+          worldGroup.add(stand, canopy);
         }
       }
     }
 
-    // Construir la pista LIMPIA (sin muros extra que se crucen ni se traspasen)
     function build3DTrack(m) {
       while (worldGroup.children.length > 0) {
         worldGroup.remove(worldGroup.children[0]);
       }
 
       scene.background = new THREE.Color(m.skyColor);
-      scene.fog = new THREE.Fog(m.fogColor, 950, 3800);
+      scene.fog = new THREE.Fog(m.fogColor, 1200, 4800);
 
-      // Suelo amplio del mapa
       const ground = new THREE.Mesh(
-        new THREE.PlaneGeometry(9000, 9000),
+        new THREE.PlaneGeometry(12000, 12000),
         new THREE.MeshStandardMaterial({ color: m.groundColor, roughness: 0.9 })
       );
       ground.rotation.x = -Math.PI / 2;
-      ground.position.set(2100, -1.5, 1300);
+      ground.position.set(2600, -1.5, 1600);
       worldGroup.add(ground);
 
-      // En Costa Tropical añadir océano turquesa rodeando la isla
-      if (m.id === "tropical") {
+      if (m.hasOcean) {
         const ocean = new THREE.Mesh(
-          new THREE.PlaneGeometry(14000, 14000),
-          new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.3 })
+          new THREE.PlaneGeometry(18000, 18000),
+          new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3 })
         );
         ocean.rotation.x = -Math.PI / 2;
-        ocean.position.set(2100, -2.5, 1300);
+        ocean.position.set(2600, -2.5, 1600);
         worldGroup.add(ocean);
       }
 
-      // Cinta continua y limpia de carretera + bordillo plano al ras del suelo
       const roadMat = new THREE.MeshStandardMaterial({ color: m.asphaltColor, roughness: 0.8 });
       const curbMatA = new THREE.MeshStandardMaterial({ color: m.curbA, roughness: 0.6 });
       const curbMatB = new THREE.MeshStandardMaterial({ color: m.curbB, roughness: 0.6 });
       const roadWidth = m.roadHalf * 2;
-      const curbWidth = roadWidth + 28;
+      const curbWidth = roadWidth + 32;
 
       for (let i = 0; i < m.points.length; i++) {
         const a = m.points[i];
@@ -1398,7 +1845,6 @@
         const midX = (a.x + b.x) / 2;
         const midZ = (a.z + b.z) / 2;
 
-        // Bordillo plano exterior
         const curbDisk = new THREE.Mesh(
           new THREE.CylinderGeometry(curbWidth / 2, curbWidth / 2, 0.8, 16),
           i % 2 === 0 ? curbMatA : curbMatB
@@ -1406,7 +1852,6 @@
         curbDisk.position.set(a.x, -0.4, a.z);
         worldGroup.add(curbDisk);
 
-        // Disco de unión circular para curvas 100% lisas y sin esquinas salidas
         const joint = new THREE.Mesh(
           new THREE.CylinderGeometry(m.roadHalf, m.roadHalf, 1.2, 18),
           roadMat
@@ -1414,27 +1859,26 @@
         joint.position.set(a.x, 0, a.z);
         worldGroup.add(joint);
 
-        // Tramo recto limpio entre puntos suavizados
         const seg = new THREE.Mesh(new THREE.BoxGeometry(roadWidth, 1.2, len), roadMat);
         seg.position.set(midX, 0, midZ);
         seg.rotation.y = angle;
         worldGroup.add(seg);
       }
 
-      // Arco de Meta 3D (START / FINISH)
+      // Arco de Meta 3D
       const archGroup = new THREE.Group();
-      const pillarMat = new THREE.MeshStandardMaterial({ color: 0xff2e93, emissive: 0xff2e93, emissiveIntensity: 0.4 });
-      const pL = new THREE.Mesh(new THREE.BoxGeometry(22, 145, 22), pillarMat);
-      pL.position.set(0, 72, -m.roadHalf - 16);
+      const pillarMat = new THREE.MeshStandardMaterial({ color: 0xdc2626 });
+      const pL = new THREE.Mesh(new THREE.BoxGeometry(24, 160, 24), pillarMat);
+      pL.position.set(0, 80, -m.roadHalf - 18);
       const pR = pL.clone();
-      pR.position.z = m.roadHalf + 16;
+      pR.position.z = m.roadHalf + 18;
       const topBar = new THREE.Mesh(
-        new THREE.BoxGeometry(26, 28, roadWidth + 54),
-        new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffd166, emissiveIntensity: 0.3 })
+        new THREE.BoxGeometry(30, 32, roadWidth + 60),
+        new THREE.MeshStandardMaterial({ color: 0xfacc15 })
       );
-      topBar.position.set(0, 140, 0);
+      topBar.position.set(0, 155, 0);
       const checkerStrip = new THREE.Mesh(
-        new THREE.BoxGeometry(34, 1.6, roadWidth),
+        new THREE.BoxGeometry(38, 1.6, roadWidth),
         new THREE.MeshBasicMaterial({ color: 0xffffff })
       );
       checkerStrip.position.set(0, 0.4, 0);
@@ -1442,19 +1886,28 @@
       archGroup.position.set(m.finishLine.x, 0, m.finishLine.z);
       worldGroup.add(archGroup);
 
-      // Almohadillas de Turbo 3D
+      // Almohadillas de Turbo
       m.boosts.forEach(pad => {
         const boostMesh = new THREE.Mesh(
-          new THREE.BoxGeometry(74, 1.8, 60),
-          new THREE.MeshBasicMaterial({ color: 0x00f0ff })
+          new THREE.BoxGeometry(82, 1.8, 66),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
         );
         boostMesh.position.set(pad.x, 0.7, pad.z);
         boostMesh.rotation.y = -pad.angle;
         worldGroup.add(boostMesh);
       });
 
-      // Decoración temática 3D rica fuera de la pista
+      buildTunnels3D(m);
+      buildRamps3D(m);
       addMapProps(m);
+    }
+
+    function broadcastSettings() {
+      players.forEach(p => {
+        if (p.conn && p.conn.open) {
+          p.conn.send({ type: "SETTINGS_CHANGED", mapId: selectedMapId, laps: totalLaps });
+        }
+      });
     }
 
     function setSelectedMap(mapId) {
@@ -1463,26 +1916,41 @@
       document.getElementById("tvSelectedMapTitle").textContent = `${m.icon} ${m.name}`;
       document.getElementById("tvSelectedMapDesc").textContent = m.desc;
       document.getElementById("tvSelectedMapIcon").textContent = m.icon;
-      renderTvMapChips();
+      renderTvLobbySelectors();
       build3DTrack(m);
-      players.forEach(p => {
-        if (p.conn && p.conn.open) p.conn.send({ type: "MAP_CHANGED", mapId });
-      });
+      broadcastSettings();
     }
 
-    function renderTvMapChips() {
+    function setTotalLaps(laps) {
+      totalLaps = laps;
+      renderTvLobbySelectors();
+      broadcastSettings();
+    }
+
+    function renderTvLobbySelectors() {
       const box = document.getElementById("tvMapChips");
       box.innerHTML = "";
       MAPS.forEach(m => {
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className = "tv-map-chip" + (m.id === selectedMapId ? " active" : "");
-        chip.textContent = `${m.icon} ${m.name}`;
+        chip.textContent = `${m.icon} ${m.shortName}`;
         chip.onclick = () => setSelectedMap(m.id);
         box.appendChild(chip);
       });
+
+      const lapBox = document.getElementById("tvLapPills");
+      lapBox.innerHTML = "";
+      LAP_OPTIONS.forEach(num => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lap-pill" + (num === totalLaps ? " active" : "");
+        btn.textContent = `${num}`;
+        btn.onclick = () => setTotalLaps(num);
+        lapBox.appendChild(btn);
+      });
     }
-    renderTvMapChips();
+    renderTvLobbySelectors();
     build3DTrack(getActiveMap());
 
     function renderLobbySlots() {
@@ -1497,7 +1965,7 @@
           const leaderTag = i === 0 ? `<span class="leader-badge">👑 LÍDER</span>` : "";
           div.innerHTML = `<span>🏎️ ${p.name}${leaderTag}</span><span style="color:${p.color};">LISTO</span>`;
         } else {
-          div.innerHTML = `<span style="color:#666;">Esperando piloto ${i + 1}...</span><span style="color:#444;">ESCANEA QR</span>`;
+          div.innerHTML = `<span style="color:#94a3b8;">Esperando piloto ${i + 1}...</span><span style="color:#64748b;">ESCANEA QR</span>`;
         }
         container.appendChild(div);
       }
@@ -1517,7 +1985,7 @@
           const kartMesh = createKartMesh3D(msg.color);
           scene.add(kartMesh);
 
-          const camera = new THREE.PerspectiveCamera(64, 16 / 9, 1, 4500);
+          const camera = new THREE.PerspectiveCamera(64, 16 / 9, 1, 5500);
 
           const playerObj = {
             id: conn.peer,
@@ -1528,7 +1996,7 @@
             camera,
             input: { steer: 0, gas: false, brake: false },
             smoothSteer: 0,
-            x: 0, z: 0, angle: 0, speed: 0,
+            x: 0, y: 0, vy: 0, z: 0, angle: 0, speed: 0,
             lap: 1, checkpoint: false,
             item: null,
             turboTimer: 0, spinTimer: 0, slowTimer: 0, shieldTimer: 0
@@ -1539,7 +2007,8 @@
             name: msg.name,
             color: msg.color,
             isLeader: isFirst,
-            mapId: selectedMapId
+            mapId: selectedMapId,
+            laps: totalLaps
           });
           renderLobbySlots();
         }
@@ -1548,10 +2017,21 @@
           if (players[0] && players[0].id === conn.peer) setSelectedMap(msg.mapId);
         }
 
+        if (msg.type === "SELECT_LAPS") {
+          if (players[0] && players[0].id === conn.peer && msg.laps) setTotalLaps(msg.laps);
+        }
+
         if (msg.type === "REQUEST_START_RACE") {
           if (players[0] && players[0].id === conn.peer) {
             if (msg.mapId) setSelectedMap(msg.mapId);
+            if (msg.laps) setTotalLaps(msg.laps);
             startRace();
+          }
+        }
+
+        if (msg.type === "REQUEST_BACK_TO_LOBBY") {
+          if (players[0] && players[0].id === conn.peer) {
+            backToLobby();
           }
         }
 
@@ -1607,16 +2087,14 @@
     function spawnItemBoxes3D() {
       itemBoxes.forEach(b => scene.remove(b.mesh));
       const m = getActiveMap();
-      const boxGeo = new THREE.BoxGeometry(32, 32, 32);
+      const boxGeo = new THREE.BoxGeometry(36, 36, 36);
       const boxMat = new THREE.MeshStandardMaterial({
-        color: 0xffd166,
-        emissive: 0xff8800,
-        emissiveIntensity: 0.45,
-        roughness: 0.2
+        color: 0xfacc15,
+        roughness: 0.25
       });
       itemBoxes = m.boxes.map(b => {
         const mesh = new THREE.Mesh(boxGeo, boxMat);
-        mesh.position.set(b.x, 24, b.z);
+        mesh.position.set(b.x, 26, b.z);
         scene.add(mesh);
         return { x: b.x, z: b.z, active: true, respawn: 0, mesh };
       });
@@ -1628,16 +2106,16 @@
       player.conn.send({ type: "ITEM_UPDATE", item: null });
 
       if (power === "TURBO") {
-        player.turboTimer = 130;
+        player.turboTimer = 135;
       } else if (power === "SHIELD") {
         player.shieldTimer = 280;
       } else if (power === "OIL") {
         const hzMesh = new THREE.Mesh(
-          new THREE.CylinderGeometry(26, 26, 2, 16),
-          new THREE.MeshBasicMaterial({ color: 0xffd166 })
+          new THREE.CylinderGeometry(28, 28, 2, 16),
+          new THREE.MeshBasicMaterial({ color: 0xfacc15 })
         );
-        const hx = player.x - Math.cos(player.angle) * 58;
-        const hz = player.z - Math.sin(player.angle) * 58;
+        const hx = player.x - Math.cos(player.angle) * 62;
+        const hz = player.z - Math.sin(player.angle) * 62;
         hzMesh.position.set(hx, 1.5, hz);
         scene.add(hzMesh);
         hazards.push({ x: hx, z: hz, owner: player.id, life: 900, mesh: hzMesh });
@@ -1690,14 +2168,14 @@
           <div class="vp-top-row">
             <div class="vp-badge" style="border-color:${p.color};">
               <span style="color:${p.color};">● ${p.name}</span>
-              <span id="vpLap_${idx}" style="color:var(--gold);">VUELTA 1/${TOTAL_LAPS}</span>
+              <span id="vpLap_${idx}" style="color:var(--gold);">VUELTA 1/${totalLaps}</span>
             </div>
             <div class="vp-item-box" id="vpItem_${idx}">📦</div>
           </div>
           <div class="vp-bottom-row">
             <div class="vp-speed-pill" id="vpSpeed_${idx}">0 KM/H</div>
             <div class="vp-minimap-box">
-              <canvas id="minimap_${idx}" width="136" height="92"></canvas>
+              <canvas id="minimap_${idx}" width="142" height="96"></canvas>
             </div>
           </div>
         `;
@@ -1717,6 +2195,8 @@
       players.forEach((p, i) => {
         const slot = m.startGrid[i] || m.startGrid[0];
         p.x = slot.x;
+        p.y = 0;
+        p.vy = 0;
         p.z = slot.z;
         p.angle = slot.angle;
         p.speed = 0;
@@ -1729,9 +2209,9 @@
         p.slowTimer = 0;
         p.shieldTimer = 0;
         if (p.conn && p.conn.open) {
-          p.conn.send({ type: "RACE_STARTED", mapId: m.id });
+          p.conn.send({ type: "RACE_STARTED", mapId: m.id, laps: totalLaps });
           p.conn.send({ type: "ITEM_UPDATE", item: null });
-          p.conn.send({ type: "LAP_UPDATE", lap: 1 });
+          p.conn.send({ type: "LAP_UPDATE", lap: 1, totalLaps });
         }
       });
 
@@ -1743,6 +2223,7 @@
     function backToLobby() {
       raceRunning = false;
       canDrive = false;
+      document.getElementById("countdownOverlay").style.display = "none";
       document.getElementById("tvWinner").style.display = "none";
       document.getElementById("tvLobby").style.display = "flex";
       document.getElementById("splitHudLayer").innerHTML = "";
@@ -1765,7 +2246,7 @@
           }
         } else {
           box.mesh.rotation.y += 0.04;
-          box.mesh.position.y = 24 + Math.sin(Date.now() / 220) * 4;
+          box.mesh.position.y = 26 + Math.sin(Date.now() / 220) * 4;
         }
       });
 
@@ -1790,17 +2271,16 @@
             p.speed *= 0.94;
           } else {
             const targetSteer = typeof p.input.steer === "number" ? p.input.steer : 0;
-            // Interpolación fluida de giro para una respuesta precisa con el joystick
             p.smoothSteer += (targetSteer - p.smoothSteer) * 0.28;
             const speedFactor = Math.min(1, Math.abs(p.speed) / 4.5 + 0.35);
             p.angle += p.smoothSteer * 0.052 * speedFactor;
 
-            let maxSpeed = 14.5;
-            if (p.turboTimer > 0) maxSpeed = 21.0;
-            if (p.slowTimer > 0) maxSpeed = 7.5;
+            let maxSpeed = 15.5;
+            if (p.turboTimer > 0) maxSpeed = 22.5;
+            if (p.slowTimer > 0) maxSpeed = 8.0;
 
-            if (p.input.gas) p.speed += 0.56;
-            else if (p.input.brake) p.speed -= 0.52;
+            if (p.input.gas) p.speed += 0.58;
+            else if (p.input.brake) p.speed -= 0.54;
             else p.speed *= 0.965;
 
             p.speed = Math.max(-5.5, Math.min(maxSpeed, p.speed));
@@ -1809,8 +2289,26 @@
           p.x += Math.cos(p.angle) * p.speed;
           p.z += Math.sin(p.angle) * p.speed;
 
-          // Límite suave de borde de pista (sin muros que obstruyan la vista)
-          const maxOffset = m.roadHalf - 22;
+          // Física de salto en rampas 3D
+          if (m.ramps) {
+            m.ramps.forEach(r => {
+              if (p.y <= 1 && Math.abs(p.speed) > 7 && Math.hypot(p.x - r.x, p.z - r.z) < 95) {
+                p.vy = 5.4;
+                p.turboTimer = Math.max(p.turboTimer, 35);
+              }
+            });
+          }
+          if (p.y > 0 || p.vy > 0) {
+            p.y += p.vy;
+            p.vy -= 0.28;
+            if (p.y <= 0) {
+              p.y = 0;
+              p.vy = 0;
+            }
+          }
+
+          // Límite suave de borde de pista
+          const maxOffset = m.roadHalf - 24;
           const trackInfo = getClosestTrackInfo(p.x, p.z, m.points);
           if (trackInfo.dist > maxOffset) {
             const nx = (p.x - trackInfo.cx) / trackInfo.dist;
@@ -1822,14 +2320,14 @@
 
           // Almohadillas Turbo
           m.boosts.forEach(pad => {
-            if (Math.hypot(p.x - pad.x, p.z - pad.z) < 58) {
+            if (Math.hypot(p.x - pad.x, p.z - pad.z) < 62) {
               p.turboTimer = Math.max(p.turboTimer, 55);
             }
           });
 
           // Cajas Misteriosas
           itemBoxes.forEach(box => {
-            if (box.active && Math.hypot(p.x - box.x, p.z - box.z) < 52) {
+            if (box.active && Math.hypot(p.x - box.x, p.z - box.z) < 55) {
               box.active = false;
               box.mesh.visible = false;
               box.respawn = 220;
@@ -1842,7 +2340,7 @@
 
           // Trampas de Aceite
           hazards.forEach((h, idx) => {
-            if (h.owner !== p.id && Math.hypot(p.x - h.x, p.z - h.z) < 40) {
+            if (h.owner !== p.id && p.y < 10 && Math.hypot(p.x - h.x, p.z - h.z) < 42) {
               scene.remove(h.mesh);
               hazards.splice(idx, 1);
               if (p.shieldTimer <= 0) {
@@ -1852,14 +2350,14 @@
             }
           });
 
-          // Detección de vueltas en circuitos grandes
+          // Vueltas configurables
           if (p.z > m.checkpointZ) p.checkpoint = true;
-          if (p.checkpoint && p.z < m.finishMaxZ && Math.abs(p.x - m.finishLine.x) < 160) {
+          if (p.checkpoint && p.z < m.finishMaxZ && Math.abs(p.x - m.finishLine.x) < 180) {
             p.checkpoint = false;
             p.lap++;
-            p.conn.send({ type: "LAP_UPDATE", lap: Math.min(p.lap, TOTAL_LAPS) });
+            p.conn.send({ type: "LAP_UPDATE", lap: Math.min(p.lap, totalLaps), totalLaps });
             p.conn.send({ type: "VIBRATE", ms: 120 });
-            if (p.lap > TOTAL_LAPS) {
+            if (p.lap > totalLaps) {
               raceRunning = false;
               document.getElementById("winnerName").textContent = "🏆 ¡GANÓ " + p.name + "!";
               document.getElementById("tvWinner").style.display = "flex";
@@ -1867,20 +2365,23 @@
           }
         }
 
-        // Sincronizar modelo 3D del Kart
-        p.mesh.position.set(p.x, 1, p.z);
+        // Sincronizar modelo 3D del Kart + inclinación de suspensión
+        p.mesh.position.set(p.x, 1 + p.y, p.z);
         p.mesh.rotation.y = Math.PI / 2 - p.angle;
+        p.mesh.userData.bodyTilt.rotation.z = p.smoothSteer * 0.14;
+        p.mesh.userData.bodyTilt.rotation.x = -p.vy * 0.04;
+
         const scale = p.slowTimer > 0 ? 0.68 : 1;
         p.mesh.scale.set(scale, scale, scale);
 
         p.mesh.userData.wheels[0].rotation.y = -p.smoothSteer * 0.45;
         p.mesh.userData.wheels[1].rotation.y = -p.smoothSteer * 0.45;
-        p.mesh.userData.flame.visible = p.turboTimer > 0;
+        p.mesh.userData.flameL.visible = p.turboTimer > 0;
+        p.mesh.userData.flameR.visible = p.turboTimer > 0;
         p.mesh.userData.shield.visible = p.shieldTimer > 0;
       });
     }
 
-    // Dibujar minimapa en la esquina de cada cuadrícula de jugador
     function drawPlayerMinimap(canvasEl, m, allPlayers, focusPlayer) {
       if (!canvasEl) return;
       const ctx = canvasEl.getContext("2d");
@@ -1888,7 +2389,6 @@
       const mh = canvasEl.height;
       ctx.clearRect(0, 0, mw, mh);
 
-      // Calcular límites del circuito para centrarlo en el minimapa
       let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
       m.points.forEach(pt => {
         if (pt.x < minX) minX = pt.x;
@@ -1906,7 +2406,6 @@
       const toMapX = (x) => offX + (x - minX) * sc;
       const toMapY = (z) => offZ + (z - minZ) * sc;
 
-      // Trazo de pista
       ctx.beginPath();
       m.points.forEach((pt, idx) => {
         const mx = toMapX(pt.x);
@@ -1916,14 +2415,12 @@
       });
       ctx.closePath();
       ctx.lineWidth = 5;
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.32)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
       ctx.stroke();
 
-      // Punto blanco de línea de meta
-      ctx.fillStyle = "#ffd166";
+      ctx.fillStyle = "#facc15";
       ctx.fillRect(toMapX(m.finishLine.x) - 2.5, toMapY(m.finishLine.z) - 2.5, 5, 5);
 
-      // Puntos de cada jugador
       allPlayers.forEach(pl => {
         const px = toMapX(pl.x);
         const py = toMapY(pl.z);
@@ -1949,9 +2446,9 @@
       if (count === 0) {
         renderer.setViewport(0, 0, w, h);
         renderer.setScissor(0, 0, w, h);
-        const demoCam = new THREE.PerspectiveCamera(60, w / h, 1, 4800);
-        demoCam.position.set(2100, 1750, 2850);
-        demoCam.lookAt(2100, 0, 1250);
+        const demoCam = new THREE.PerspectiveCamera(60, w / h, 1, 5500);
+        demoCam.position.set(2600, 2100, 3500);
+        demoCam.lookAt(2600, 0, 1600);
         renderer.render(scene, demoCam);
         return;
       }
@@ -1977,17 +2474,16 @@
           cssTop = row * vh;
         }
 
-        // Cámara 3ª persona estilo Crash Team Racing con ligero desplazamiento lateral al girar
-        const camDist = p.turboTimer > 0 ? 120 : 102;
-        const camHeight = 48;
+        const camDist = p.turboTimer > 0 ? 124 : 106;
+        const camHeight = 48 + p.y * 0.7;
         const sideOffset = p.smoothSteer * 14;
         const targetCamX = p.x - Math.cos(p.angle) * camDist - Math.sin(p.angle) * sideOffset;
         const targetCamZ = p.z - Math.sin(p.angle) * camDist + Math.cos(p.angle) * sideOffset;
 
         p.camera.position.lerp(new THREE.Vector3(targetCamX, camHeight, targetCamZ), 0.24);
-        const lookX = p.x + Math.cos(p.angle) * 125;
-        const lookZ = p.z + Math.sin(p.angle) * 125;
-        p.camera.lookAt(lookX, 16, lookZ);
+        const lookX = p.x + Math.cos(p.angle) * 130;
+        const lookZ = p.z + Math.sin(p.angle) * 130;
+        p.camera.lookAt(lookX, 16 + p.y * 0.6, lookZ);
         p.camera.aspect = vw / vh;
         p.camera.updateProjectionMatrix();
 
@@ -2004,7 +2500,7 @@
             vpEl.style.height = vh + "px";
           }
           const lapEl = document.getElementById(`vpLap_${idx}`);
-          if (lapEl) lapEl.textContent = `VUELTA ${Math.min(p.lap, TOTAL_LAPS)}/${TOTAL_LAPS}`;
+          if (lapEl) lapEl.textContent = `VUELTA ${Math.min(p.lap, totalLaps)}/${totalLaps}`;
 
           const itemEl = document.getElementById(`vpItem_${idx}`);
           if (itemEl) itemEl.textContent = p.item ? p.item.icon : "📦";
