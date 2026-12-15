@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NEON KART TV v3 — GRAND PRIX</title>
+  <title>NEON KART TV v4 — 4 CIRCUITOS GRAND PRIX</title>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
@@ -33,45 +33,81 @@
       position: absolute; inset: 0; z-index: 20;
       background: radial-gradient(circle at center, #1b133b 0%, #06040e 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 24px; text-align: center;
+      padding: 20px; text-align: center;
     }
     .brand-tag {
       font-size: 0.85rem; letter-spacing: 4px; color: var(--cyan);
-      font-weight: 800; margin-bottom: 6px;
+      font-weight: 800; margin-bottom: 4px;
     }
     h1 {
-      font-size: 3.3rem; font-weight: 900;
+      font-size: 3rem; font-weight: 900;
       background: linear-gradient(90deg, var(--pink), var(--cyan));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .lobby-grid {
-      display: flex; gap: 36px; align-items: center; justify-content: center;
-      flex-wrap: wrap; max-width: 980px; width: 100%;
+      display: flex; gap: 28px; align-items: stretch; justify-content: center;
+      flex-wrap: wrap; max-width: 1080px; width: 100%;
     }
     .qr-box {
-      background: #ffffff; padding: 18px; border-radius: 22px;
+      background: #ffffff; padding: 16px; border-radius: 22px;
       box-shadow: 0 0 45px rgba(0, 240, 255, 0.4);
-      display: flex; flex-direction: column; align-items: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
     .room-code {
-      margin-top: 10px; color: #06040e; font-weight: 900;
-      font-size: 1.45rem; letter-spacing: 3px;
+      margin-top: 8px; color: #06040e; font-weight: 900;
+      font-size: 1.4rem; letter-spacing: 3px;
     }
     .players-panel {
       background: var(--panel); border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 24px; padding: 24px; min-width: 340px; flex: 1;
+      border-radius: 24px; padding: 20px; min-width: 340px; flex: 1;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
     .player-slot {
       display: flex; align-items: center; justify-content: space-between;
       background: rgba(255, 255, 255, 0.05); border-radius: 14px;
-      padding: 14px 18px; margin-bottom: 12px; font-weight: 800; font-size: 1.1rem;
+      padding: 12px 16px; margin-bottom: 10px; font-weight: 800; font-size: 1.05rem;
       border-left: 6px solid #333;
     }
+    .leader-badge {
+      background: rgba(255, 209, 102, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-left: 8px;
+    }
+
+    /* Tarjeta de Circuito Elegido en TV */
+    .tv-map-banner {
+      background: rgba(0, 240, 255, 0.08);
+      border: 1.5px solid rgba(0, 240, 255, 0.4);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+    }
+    .tv-map-pills {
+      display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px;
+    }
+    .tv-map-chip {
+      padding: 6px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 800;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04);
+      color: #bbb; cursor: pointer;
+    }
+    .tv-map-chip.active {
+      border-color: var(--gold); background: rgba(255, 209, 102, 0.2); color: #fff;
+    }
+
     .btn-start {
-      margin-top: 10px; width: 100%; padding: 16px; border: none; border-radius: 16px;
+      width: 100%; padding: 15px; border: none; border-radius: 16px;
       background: linear-gradient(90deg, var(--pink), #ff6b35);
-      color: #fff; font-size: 1.2rem; font-weight: 900; cursor: pointer;
+      color: #fff; font-size: 1.15rem; font-weight: 900; cursor: pointer;
       box-shadow: 0 10px 25px rgba(255, 46, 147, 0.4);
       transition: transform 0.15s;
     }
@@ -86,8 +122,8 @@
     }
     .hud-cards { display: flex; gap: 10px; flex-wrap: wrap; }
     .hud-pill {
-      background: rgba(10, 8, 22, 0.9); border: 2px solid rgba(255,255,255,0.15);
-      padding: 7px 14px; border-radius: 14px; font-weight: 800; font-size: 0.95rem;
+      background: rgba(10, 8, 22, 0.88); border: 2px solid rgba(255,255,255,0.15);
+      padding: 7px 14px; border-radius: 14px; font-weight: 800; font-size: 0.92rem;
       display: flex; align-items: center; gap: 8px;
       box-shadow: 0 4px 14px rgba(0,0,0,0.55);
       backdrop-filter: blur(6px);
@@ -145,27 +181,54 @@
       body.is-controller #rotatePrompt { display: flex; }
     }
 
-    /* LOBBY DE REGISTRO EN CELULAR */
+    /* PASO 1 CELULAR: REGISTRO DE PILOTO */
     #padJoin {
       width: 92%; max-width: 440px;
-      background: var(--panel); padding: 20px 24px; border-radius: 24px;
+      background: var(--panel); padding: 18px 22px; border-radius: 24px;
       border: 1px solid rgba(0, 240, 255, 0.35); text-align: center;
       box-shadow: 0 15px 40px rgba(0,0,0,0.6);
     }
     .pad-input {
-      width: 100%; padding: 12px; border-radius: 14px; border: 2px solid #2a224d;
-      background: #06040e; color: #fff; font-size: 1.15rem; font-weight: 800;
-      text-align: center; margin: 10px 0 14px; outline: none; letter-spacing: 1px;
+      width: 100%; padding: 11px; border-radius: 14px; border: 2px solid #2a224d;
+      background: #06040e; color: #fff; font-size: 1.1rem; font-weight: 800;
+      text-align: center; margin: 8px 0 12px; outline: none; letter-spacing: 1px;
     }
     .pad-input:focus { border-color: var(--cyan); }
-    .color-row { display: flex; justify-content: center; gap: 16px; margin-bottom: 16px; }
+    .color-row { display: flex; justify-content: center; gap: 16px; margin-bottom: 14px; }
     .color-dot {
-      width: 44px; height: 44px; border-radius: 50%; border: 3px solid transparent; cursor: pointer;
+      width: 42px; height: 42px; border-radius: 50%; border: 3px solid transparent; cursor: pointer;
       transition: transform 0.15s;
     }
     .color-dot.selected { border-color: #fff; transform: scale(1.18); box-shadow: 0 0 15px rgba(255,255,255,0.6); }
 
-    /* GAMEPAD EN PARTIDA (JOYSTICK + PODER ORB + PEDALES) */
+    /* PASO 2 CELULAR: SELECCIÓN DE MAPA (LÍDER) O SALA DE ESPERA */
+    #padLobbyWait {
+      display: none; width: 94%; max-width: 680px;
+      background: var(--panel); padding: 16px 20px; border-radius: 24px;
+      border: 1px solid rgba(255, 209, 102, 0.4); text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.65);
+    }
+    .mobile-map-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      margin: 12px 0 14px;
+    }
+    .mobile-map-card {
+      background: rgba(255,255,255,0.04);
+      border: 2px solid rgba(255,255,255,0.14);
+      border-radius: 16px;
+      padding: 10px 8px;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .mobile-map-card.selected {
+      border-color: var(--gold);
+      background: rgba(255, 209, 102, 0.18);
+      transform: scale(1.03);
+      box-shadow: 0 0 18px rgba(255, 209, 102, 0.35);
+    }
+
+    /* PASO 3 CELULAR: GAMEPAD EN PARTIDA */
     #padControls {
       display: none; width: 100%; height: 100%;
       flex-direction: column; padding: 10px 16px 14px; gap: 8px;
@@ -187,7 +250,7 @@
       gap: 12px; align-items: center;
     }
 
-    /* ZONA IZQUIERDA: JOYSTICK ANALÓGICO */
+    /* JOYSTICK IZQUIERDA */
     .joystick-zone {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       height: 100%; position: relative;
@@ -196,9 +259,7 @@
       width: 176px; height: 176px; border-radius: 50%;
       background: radial-gradient(circle, #181330 35%, #0b0818 100%);
       border: 3px solid rgba(0, 240, 255, 0.35);
-      box-shadow:
-        inset 0 0 25px rgba(0, 0, 0, 0.85),
-        0 0 24px rgba(0, 240, 255, 0.18);
+      box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 240, 255, 0.18);
       position: relative;
       display: flex; align-items: center; justify-content: center;
       touch-action: none;
@@ -225,9 +286,7 @@
       pointer-events: none;
       display: flex; align-items: center; justify-content: center;
     }
-    .joystick-knob.dragging {
-      transition: none;
-    }
+    .joystick-knob.dragging { transition: none; }
     .joystick-knob::after {
       content: ""; width: 24px; height: 24px; border-radius: 50%;
       border: 2px solid rgba(6, 4, 14, 0.5);
@@ -237,7 +296,7 @@
       color: rgba(255,255,255,0.45); letter-spacing: 1.5px;
     }
 
-    /* ZONA CENTRAL: BOTÓN DE HABILIDAD / PODER */
+    /* BOTÓN CENTRAL DE PODER */
     .center-zone {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       height: 100%;
@@ -252,9 +311,7 @@
       box-shadow: 0 0 32px rgba(255, 46, 147, 0.75);
       animation: spinBorder 2.2s linear infinite;
     }
-    @keyframes spinBorder {
-      100% { filter: hue-rotate(360deg); }
-    }
+    @keyframes spinBorder { 100% { filter: hue-rotate(360deg); } }
     .btn-power {
       width: 146px; height: 146px; border-radius: 50%;
       border: 3px solid rgba(255, 255, 255, 0.14);
@@ -277,7 +334,7 @@
       to { transform: scale(1.04); }
     }
 
-    /* ZONA DERECHA: PEDALES DE ACELERAR Y RETROCEDER */
+    /* PEDALES DERECHA */
     .pedal-zone {
       display: flex; gap: 14px; height: 100%; max-height: 205px;
       align-items: stretch; justify-content: center; padding: 6px 0;
@@ -293,18 +350,11 @@
       touch-action: none;
       transition: transform 0.06s, box-shadow 0.06s, filter 0.1s;
     }
-    /* Ranuras deportivas estilo pedal de carreras */
     .pedal-grip {
       width: 65%; display: flex; flex-direction: column; gap: 5px; opacity: 0.45;
     }
-    .pedal-grip span {
-      height: 4px; border-radius: 4px; background: currentColor; display: block;
-    }
-    .pedal-btn:active, .pedal-btn.pressed {
-      transform: translateY(5px) scale(0.97);
-    }
-
-    /* Pedal Retroceso / Freno */
+    .pedal-grip span { height: 4px; border-radius: 4px; background: currentColor; display: block; }
+    .pedal-btn:active, .pedal-btn.pressed { transform: translateY(5px) scale(0.97); }
     .btn-brake {
       flex: 0.85;
       background: linear-gradient(180deg, #381326 0%, #170710 100%);
@@ -317,8 +367,6 @@
       color: #ffffff; border-color: #ffffff;
       box-shadow: 0 2px 0 #090206, 0 0 24px rgba(255, 59, 92, 0.75);
     }
-
-    /* Pedal Acelerador */
     .btn-gas {
       flex: 1.25;
       background: linear-gradient(180deg, #103d2e 0%, #071c15 100%);
@@ -346,17 +394,42 @@
           <div class="room-code" id="roomCodeText">CARGANDO...</div>
           <small style="color:#444; margin-top:4px; font-weight:700;">Escanea con tu celular</small>
         </div>
+
         <div class="players-panel">
-          <h3 style="margin-bottom:14px; color:var(--cyan);">PARRILLA DE SALIDA (MÁX. 4)</h3>
-          <div id="slotsContainer"></div>
-          <button id="btnStartRace" class="btn-start" disabled>🏁 INICIAR GRAN PREMIO (3 VUELTAS)</button>
+          <div>
+            <h3 style="margin-bottom:10px; color:var(--cyan);">PARRILLA DE SALIDA (MÁX. 4)</h3>
+            <div id="slotsContainer"></div>
+          </div>
+
+          <div>
+            <!-- Circuito actual elegido por el Jugador 1 -->
+            <div class="tv-map-banner">
+              <div>
+                <div style="font-size:0.72rem; color:var(--gold); font-weight:900; letter-spacing:1px;">
+                  CIRCUITO ELEGIDO POR EL LÍDER (J1)
+                </div>
+                <div id="tvSelectedMapTitle" style="font-size:1.2rem; font-weight:900; color:#fff; margin-top:2px;">
+                  🌃 Cyber Circuito
+                </div>
+                <div id="tvSelectedMapDesc" style="font-size:0.8rem; color:#bbb;">
+                  Rectas veloces, chicanes técnicas y estadio neón.
+                </div>
+              </div>
+              <div id="tvSelectedMapIcon" style="font-size:2.4rem;">🌃</div>
+            </div>
+
+            <!-- Botones rápidos de respaldo en TV -->
+            <div class="tv-map-pills" id="tvMapChips"></div>
+
+            <button id="btnStartRace" class="btn-start" disabled>🏁 INICIAR GRAN PREMIO (3 VUELTAS)</button>
+          </div>
         </div>
       </div>
     </div>
 
     <div id="tvHud">
       <div class="hud-cards" id="hudPlayers"></div>
-      <div class="hud-pill" style="border-color:var(--gold); color:var(--gold);">🏆 META: 3 VUELTAS</div>
+      <div class="hud-pill" id="hudMapName" style="border-color:var(--gold); color:var(--gold);">🌃 CYBER CIRCUITO • 3 VUELTAS</div>
     </div>
 
     <div id="countdownOverlay">
@@ -368,8 +441,11 @@
     <div id="tvWinner">
       <div style="font-size:4.5rem;">🏆</div>
       <h1 id="winnerName" style="font-size:3.2rem; margin:10px 0;">¡GANADOR!</h1>
-      <p style="color:#ccc; margin-bottom:24px; font-size:1.1rem;">Todos los pilotos siguen conectados para la revancha</p>
-      <button class="btn-start" style="max-width:340px;" onclick="resetRace()">🔄 REVANCHA EN PISTA</button>
+      <p style="color:#ccc; margin-bottom:24px; font-size:1.1rem;">El líder puede cambiar de circuito o repetir la carrera</p>
+      <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
+        <button class="btn-start" style="max-width:270px;" onclick="resetRace()">🔄 REVANCHA MISMO MAPA</button>
+        <button class="btn-start" style="max-width:270px; background:linear-gradient(90deg, #00c6ff, #0072ff);" onclick="backToLobby()">🗺️ ELEGIR OTRO MAPA</button>
+      </div>
     </div>
   </div>
 
@@ -384,25 +460,51 @@
       </p>
     </div>
 
-    <!-- Registro de jugador -->
+    <!-- Paso 1: Registro de jugador -->
     <div id="padJoin">
       <div class="brand-tag">MANDO MÓVIL // SALA <span id="padRoomLabel" style="color:var(--gold);">---</span></div>
       <p id="padStatus" style="font-size:0.85rem; color:#aaa; margin-bottom:4px;">Conectando con la TV...</p>
       <input id="playerNameInput" class="pad-input" type="text" maxlength="10" placeholder="TU APODO (EJ. MAX)" />
       <div class="color-row" id="colorPicker"></div>
-      <button id="btnJoinGame" class="btn-start" disabled>🏎️ ENTRAR A PISTA</button>
+      <button id="btnJoinGame" class="btn-start" disabled>🏎️ REGISTRARME EN PISTA</button>
     </div>
 
-    <!-- GamePad Horizontal con Joystick -->
+    <!-- Paso 2: Sala de espera / Selección de mapa (Solo Líder J1) -->
+    <div id="padLobbyWait">
+      <div id="leaderSection" style="display:none;">
+        <div class="brand-tag" style="color:var(--gold);">👑 ERES EL LÍDER DE SALA (JUGADOR 1)</div>
+        <h3 style="font-size:1.15rem; margin-bottom:2px;">ELIGE EL CIRCUITO PARA LA CARRERA</h3>
+        <p style="font-size:0.78rem; color:#aaa;">Espera a que se conecten tus amigos y selecciona el mapa:</p>
+        <div class="mobile-map-grid" id="mobileMapGrid"></div>
+        <button id="btnMobileStartRace" class="btn-start" style="padding:12px; font-size:1.05rem;">
+          🏁 INICIAR CARRERA EN TV
+        </button>
+      </div>
+
+      <div id="guestWaitSection" style="display:none; padding:16px 8px;">
+        <div style="font-size:2.5rem; margin-bottom:6px;">🏎️</div>
+        <h3 id="guestWelcomeTitle" style="color:var(--cyan); margin-bottom:6px;">¡LISTO EN PARRILLA!</h3>
+        <p style="color:#ccc; font-size:0.9rem; margin-bottom:12px;">
+          El <strong>Jugador 1 (Líder)</strong> está eligiendo el circuito en su celular...
+        </p>
+        <div style="background:rgba(255,209,102,0.12); border:1px solid var(--gold); border-radius:14px; padding:10px; display:inline-block;">
+          <span style="font-size:0.75rem; color:var(--gold); font-weight:800;">MAPA ACTUAL EN TV:</span>
+          <div id="guestCurrentMapLabel" style="font-size:1.05rem; font-weight:900; color:#fff; margin-top:2px;">
+            🌃 Cyber Circuito
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paso 3: GamePad Horizontal en Carrera -->
     <div id="padControls">
       <div class="pad-topbar">
         <span id="hudDriverName" style="color:var(--cyan);">🏎️ PILOTO</span>
-        <span style="color:rgba(255,255,255,0.55); font-size:0.75rem;">MIRA LA PANTALLA DE TV</span>
+        <span id="hudTrackMobile" style="color:rgba(255,255,255,0.65); font-size:0.75rem;">CYBER CIRCUITO</span>
         <span id="hudLapMobile" style="color:var(--gold);">VUELTA 1/3</span>
       </div>
 
       <div class="pad-deck">
-        <!-- Izquierda: Joystick de Dirección -->
         <div class="joystick-zone">
           <div class="joystick-base" id="joystickBase">
             <div class="joystick-ring"></div>
@@ -411,7 +513,6 @@
           <span class="zone-caption">DIRECCIÓN</span>
         </div>
 
-        <!-- Centro: Botón de Habilidad -->
         <div class="center-zone">
           <div class="power-orb-wrap" id="powerOrbWrap">
             <button class="btn-power" id="btnItem">
@@ -422,7 +523,6 @@
           <span class="zone-caption">HABILIDAD</span>
         </div>
 
-        <!-- Derecha: Pedales Estilizados -->
         <div class="pedal-zone">
           <button class="pedal-btn btn-brake" id="btnBrake">
             <span style="font-size:1.35rem;">⏪</span>
@@ -455,11 +555,216 @@
     { id: "SHIELD", icon: "🛡️", name: "ESCUDO" }
   ];
 
+  // =========================================================================
+  // DEFINICIÓN DE LOS 4 MAPAS GRANDES (MUNDO VIRTUAL 2200 x 1300)
+  // =========================================================================
+  const WORLD_W = 2200;
+  const WORLD_H = 1300;
+
+  const MAPS = [
+    {
+      id: "cyber",
+      icon: "🌃",
+      name: "Cyber Circuito",
+      shortName: "Cyber GP",
+      desc: "Circuito largo nocturno con rectas de alta velocidad, chicanes y estadio neón.",
+      roadHalf: 155,
+      bgColor: "#071017",
+      gridColor: "rgba(0, 240, 255, 0.05)",
+      wallColor: "#06040e",
+      curbA: "#e2e8f0",
+      curbB: "#ff2e93",
+      asphalt: "#1a1630",
+      laneLine: "rgba(0, 240, 255, 0.25)",
+      finishLine: { x: 880, y: 210, dir: "horizontal" },
+      startGrid: [
+        { x: 760, y: 165, angle: 0 },
+        { x: 760, y: 255, angle: 0 },
+        { x: 685, y: 165, angle: 0 },
+        { x: 685, y: 255, angle: 0 }
+      ],
+      points: [
+        { x: 500,  y: 210 },
+        { x: 1680, y: 210 },
+        { x: 1970, y: 360 },
+        { x: 1970, y: 740 },
+        { x: 1690, y: 920 },
+        { x: 1900, y: 1110 },
+        { x: 1320, y: 1140 },
+        { x: 1080, y: 940 },
+        { x: 820,  y: 1140 },
+        { x: 270,  y: 1100 },
+        { x: 220,  y: 620 },
+        { x: 320,  y: 310 }
+      ],
+      boosts: [
+        { x: 1250, y: 210, angle: 0 },
+        { x: 1580, y: 1130, angle: Math.PI },
+        { x: 245,  y: 820, angle: -Math.PI / 2 }
+      ],
+      boxes: [
+        { x: 1460, y: 210 },
+        { x: 1970, y: 550 },
+        { x: 1795, y: 1015 },
+        { x: 1080, y: 940 },
+        { x: 245,  y: 880 },
+        { x: 270,  y: 460 }
+      ]
+    },
+    {
+      id: "volcano",
+      icon: "🌋",
+      name: "Volcán Inferno",
+      shortName: "Volcán",
+      desc: "Curvas cerradas en herradura alrededor de cráteres de lava ardiente.",
+      roadHalf: 150,
+      bgColor: "#160807",
+      gridColor: "rgba(255, 107, 53, 0.06)",
+      wallColor: "#240a06",
+      curbA: "#ffd166",
+      curbB: "#ff4500",
+      asphalt: "#23191c",
+      laneLine: "rgba(255, 140, 0, 0.28)",
+      finishLine: { x: 920, y: 200, dir: "horizontal" },
+      startGrid: [
+        { x: 800, y: 155, angle: 0 },
+        { x: 800, y: 245, angle: 0 },
+        { x: 725, y: 155, angle: 0 },
+        { x: 725, y: 245, angle: 0 }
+      ],
+      points: [
+        { x: 460,  y: 200 },
+        { x: 1740, y: 200 },
+        { x: 1980, y: 420 },
+        { x: 1620, y: 610 },
+        { x: 1980, y: 840 },
+        { x: 1760, y: 1120 },
+        { x: 1160, y: 1120 },
+        { x: 1160, y: 760 },
+        { x: 840,  y: 760 },
+        { x: 840,  y: 1120 },
+        { x: 250,  y: 1120 },
+        { x: 220,  y: 450 }
+      ],
+      boosts: [
+        { x: 1320, y: 200, angle: 0 },
+        { x: 1460, y: 1120, angle: Math.PI },
+        { x: 235,  y: 760, angle: -Math.PI / 2 }
+      ],
+      boxes: [
+        { x: 1520, y: 200 },
+        { x: 1800, y: 515 },
+        { x: 1870, y: 980 },
+        { x: 1000, y: 760 },
+        { x: 540,  y: 1120 },
+        { x: 235,  y: 620 }
+      ]
+    },
+    {
+      id: "glacier",
+      icon: "❄️",
+      name: "Glaciar Ártico",
+      shortName: "Glaciar",
+      desc: "Pista helada ultra ancha con curvas en S y lagos congelados.",
+      roadHalf: 162,
+      bgColor: "#071624",
+      gridColor: "rgba(186, 230, 253, 0.06)",
+      wallColor: "#0c2740",
+      curbA: "#ffffff",
+      curbB: "#38bdf8",
+      asphalt: "#1b2e45",
+      laneLine: "rgba(186, 230, 253, 0.3)",
+      finishLine: { x: 960, y: 205, dir: "horizontal" },
+      startGrid: [
+        { x: 840, y: 158, angle: 0 },
+        { x: 840, y: 252, angle: 0 },
+        { x: 765, y: 158, angle: 0 },
+        { x: 765, y: 252, angle: 0 }
+      ],
+      points: [
+        { x: 420,  y: 205 },
+        { x: 1540, y: 205 },
+        { x: 1940, y: 340 },
+        { x: 1960, y: 660 },
+        { x: 1520, y: 690 },
+        { x: 1460, y: 950 },
+        { x: 1880, y: 1110 },
+        { x: 1120, y: 1140 },
+        { x: 920,  y: 910 },
+        { x: 580,  y: 1130 },
+        { x: 230,  y: 950 },
+        { x: 230,  y: 420 }
+      ],
+      boosts: [
+        { x: 1260, y: 205, angle: 0 },
+        { x: 1500, y: 1125, angle: Math.PI },
+        { x: 230,  y: 680, angle: -Math.PI / 2 }
+      ],
+      boxes: [
+        { x: 1420, y: 205 },
+        { x: 1950, y: 500 },
+        { x: 1490, y: 820 },
+        { x: 920,  y: 910 },
+        { x: 400,  y: 1040 },
+        { x: 230,  y: 580 }
+      ]
+    },
+    {
+      id: "tropical",
+      icon: "🌴",
+      name: "Costa Tropical",
+      shortName: "Tropical",
+      desc: "Circuito costero rodeado de mar turquesa, playas doradas y puentes.",
+      roadHalf: 156,
+      bgColor: "#06242b",
+      gridColor: "rgba(16, 185, 129, 0.06)",
+      wallColor: "#b45309",
+      curbA: "#fde047",
+      curbB: "#10b981",
+      asphalt: "#242736",
+      laneLine: "rgba(253, 224, 71, 0.28)",
+      finishLine: { x: 900, y: 205, dir: "horizontal" },
+      startGrid: [
+        { x: 780, y: 160, angle: 0 },
+        { x: 780, y: 250, angle: 0 },
+        { x: 705, y: 160, angle: 0 },
+        { x: 705, y: 250, angle: 0 }
+      ],
+      points: [
+        { x: 380,  y: 205 },
+        { x: 1820, y: 205 },
+        { x: 1980, y: 450 },
+        { x: 1840, y: 740 },
+        { x: 1420, y: 640 },
+        { x: 1220, y: 840 },
+        { x: 1680, y: 1110 },
+        { x: 960,  y: 1130 },
+        { x: 760,  y: 880 },
+        { x: 460,  y: 1120 },
+        { x: 220,  y: 880 },
+        { x: 220,  y: 410 }
+      ],
+      boosts: [
+        { x: 1360, y: 205, angle: 0 },
+        { x: 1320, y: 1120, angle: Math.PI },
+        { x: 220,  y: 650, angle: -Math.PI / 2 }
+      ],
+      boxes: [
+        { x: 1560, y: 205 },
+        { x: 1910, y: 600 },
+        { x: 1320, y: 740 },
+        { x: 760,  y: 880 },
+        { x: 340,  y: 1000 },
+        { x: 220,  y: 560 }
+      ]
+    }
+  ];
+
   const params = new URLSearchParams(window.location.search);
   const targetRoom = params.get("room");
 
   // =========================================================================
-  // MODO 1: CELULAR (JOYSTICK ANALÓGICO + PEDALES PRO)
+  // MODO 1: CELULAR (CONTROLADOR + SELECCIÓN DE MAPA POR EL LÍDER J1)
   // =========================================================================
   if (targetRoom) {
     document.body.classList.add("is-controller");
@@ -467,6 +772,9 @@
     document.getElementById("padRoomLabel").textContent = targetRoom;
 
     let selectedColor = COLORS[0];
+    let isLeader = false;
+    let currentMapId = "cyber";
+
     const colorPicker = document.getElementById("colorPicker");
     COLORS.forEach((c, idx) => {
       const dot = document.createElement("div");
@@ -482,11 +790,30 @@
 
     const peer = new Peer();
     let conn = null;
-    // steer ahora es analógico de -1 (izquierda) a +1 (derecha)
     const inputState = { steer: 0, gas: false, brake: false };
 
     function sendInput() {
       if (conn && conn.open) conn.send({ type: "INPUT", state: inputState });
+    }
+
+    function renderMobileMapSelector() {
+      const grid = document.getElementById("mobileMapGrid");
+      grid.innerHTML = "";
+      MAPS.forEach(m => {
+        const card = document.createElement("div");
+        card.className = "mobile-map-card" + (m.id === currentMapId ? " selected" : "");
+        card.innerHTML = `
+          <span style="font-size:1.8rem;">${m.icon}</span>
+          <span style="font-size:0.78rem; font-weight:900; color:#fff;">${m.shortName}</span>
+        `;
+        card.onclick = () => {
+          currentMapId = m.id;
+          renderMobileMapSelector();
+          if (conn && conn.open) conn.send({ type: "SELECT_MAP", mapId: m.id });
+          if (navigator.vibrate) navigator.vibrate(40);
+        };
+        grid.appendChild(card);
+      });
     }
 
     peer.on("open", () => {
@@ -498,15 +825,31 @@
       });
       conn.on("data", (msg) => {
         if (msg.type === "JOIN_OK") {
+          isLeader = Boolean(msg.isLeader);
+          currentMapId = msg.mapId || "cyber";
+
           document.getElementById("padJoin").style.display = "none";
-          document.getElementById("padControls").style.display = "flex";
-          document.getElementById("hudDriverName").textContent = "🏎️ " + msg.name;
+          document.getElementById("padControls").style.display = "none";
+          document.getElementById("padLobbyWait").style.display = "block";
+
+          document.getElementById("hudDriverName").textContent = (isLeader ? "👑 " : "🏎️ ") + msg.name;
           document.getElementById("hudDriverName").style.color = msg.color;
 
-          // Personalizar brillo del joystick con el color del piloto
           const knob = document.getElementById("joystickKnob");
           knob.style.background = `radial-gradient(circle at 30% 30%, #ffffff, ${msg.color} 60%, #120e24 100%)`;
           knob.style.boxShadow = `0 8px 18px rgba(0,0,0,0.8), 0 0 22px ${msg.color}`;
+
+          if (isLeader) {
+            document.getElementById("leaderSection").style.display = "block";
+            document.getElementById("guestWaitSection").style.display = "none";
+            renderMobileMapSelector();
+          } else {
+            document.getElementById("leaderSection").style.display = "none";
+            document.getElementById("guestWaitSection").style.display = "block";
+            document.getElementById("guestWelcomeTitle").textContent = `¡HOLA, ${msg.name}!`;
+            const mapObj = MAPS.find(m => m.id === currentMapId) || MAPS[0];
+            document.getElementById("guestCurrentMapLabel").textContent = `${mapObj.icon} ${mapObj.name}`;
+          }
 
           if (navigator.vibrate) navigator.vibrate(90);
           try {
@@ -518,12 +861,43 @@
             }
           } catch (e) {}
         }
+
+        if (msg.type === "PROMOTED_LEADER") {
+          isLeader = true;
+          document.getElementById("leaderSection").style.display = "block";
+          document.getElementById("guestWaitSection").style.display = "none";
+          renderMobileMapSelector();
+        }
+
+        if (msg.type === "MAP_CHANGED") {
+          currentMapId = msg.mapId;
+          const mapObj = MAPS.find(m => m.id === currentMapId) || MAPS[0];
+          document.getElementById("guestCurrentMapLabel").textContent = `${mapObj.icon} ${mapObj.name}`;
+          document.getElementById("hudTrackMobile").textContent = mapObj.name.toUpperCase();
+          if (isLeader) renderMobileMapSelector();
+        }
+
+        if (msg.type === "RACE_STARTED") {
+          currentMapId = msg.mapId || currentMapId;
+          const mapObj = MAPS.find(m => m.id === currentMapId) || MAPS[0];
+          document.getElementById("hudTrackMobile").textContent = mapObj.name.toUpperCase();
+          document.getElementById("padLobbyWait").style.display = "none";
+          document.getElementById("padControls").style.display = "flex";
+        }
+
+        if (msg.type === "BACK_TO_LOBBY") {
+          document.getElementById("padControls").style.display = "none";
+          document.getElementById("padLobbyWait").style.display = "block";
+        }
+
         if (msg.type === "ROOM_FULL") {
           alert("La sala ya tiene 4 pilotos conectados.");
         }
+
         if (msg.type === "LAP_UPDATE") {
           document.getElementById("hudLapMobile").textContent = `VUELTA ${msg.lap}/3`;
         }
+
         if (msg.type === "ITEM_UPDATE") {
           const btn = document.getElementById("btnItem");
           const wrap = document.getElementById("powerOrbWrap");
@@ -540,6 +914,7 @@
             wrap.classList.remove("ready");
           }
         }
+
         if (msg.type === "VIBRATE" && navigator.vibrate) {
           navigator.vibrate(msg.ms || 180);
         }
@@ -551,7 +926,13 @@
       conn.send({ type: "JOIN", name, color: selectedColor });
     };
 
-    // Lógica del Joystick Analógico Multitouch
+    document.getElementById("btnMobileStartRace").onclick = () => {
+      if (conn && conn.open && isLeader) {
+        conn.send({ type: "REQUEST_START_RACE", mapId: currentMapId });
+      }
+    };
+
+    // Joystick Analógico Multitouch
     const joyBase = document.getElementById("joystickBase");
     const joyKnob = document.getElementById("joystickKnob");
     let joyTouchId = null;
@@ -571,7 +952,6 @@
       }
       joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
 
-      // Zona muerta pequeña en el centro (12%) para rectas estables
       const rawSteer = dx / maxRadius;
       const newSteer = Math.abs(rawSteer) < 0.12 ? 0 : Number(rawSteer.toFixed(2));
       if (inputState.steer !== newSteer) {
@@ -621,7 +1001,6 @@
     });
     joyBase.addEventListener("touchcancel", resetJoystick);
 
-    // Soporte mouse para probar en PC
     let mouseDragging = false;
     joyBase.addEventListener("mousedown", (e) => {
       mouseDragging = true;
@@ -635,7 +1014,6 @@
       if (mouseDragging) { mouseDragging = false; resetJoystick(); }
     });
 
-    // Pedales Gas y Freno
     function bindPedal(btnId, key) {
       const el = document.getElementById(btnId);
       const set = (val) => (e) => {
@@ -666,7 +1044,7 @@
   }
 
   // =========================================================================
-  // MODO 2: TELEVISIÓN (HOST + CIRCUITO GRAND PRIX DETALLADO)
+  // MODO 2: TELEVISIÓN (HOST + 4 CIRCUITOS GRANDES + LÍDER J1)
   // =========================================================================
   else {
     document.getElementById("tvView").style.display = "block";
@@ -679,6 +1057,7 @@
     });
 
     const players = [];
+    let selectedMapId = "cyber";
     let raceRunning = false;
     let canDrive = false;
     let hazards = [];
@@ -687,37 +1066,37 @@
     let skidMarks = [];
     const TOTAL_LAPS = 3;
 
-    const WORLD_W = 1600;
-    const WORLD_H = 900;
-    const ROAD_HALF = 128;
+    function getActiveMap() {
+      return MAPS.find(m => m.id === selectedMapId) || MAPS[0];
+    }
 
-    const TRACK_POINTS = [
-      { x: 420,  y: 155 },
-      { x: 1180, y: 155 },
-      { x: 1410, y: 270 },
-      { x: 1410, y: 500 },
-      { x: 1230, y: 630 },
-      { x: 1360, y: 760 },
-      { x: 960,  y: 785 },
-      { x: 780,  y: 660 },
-      { x: 580,  y: 785 },
-      { x: 220,  y: 755 },
-      { x: 190,  y: 440 },
-      { x: 260,  y: 230 }
-    ];
+    function setSelectedMap(mapId) {
+      selectedMapId = mapId;
+      const m = getActiveMap();
+      document.getElementById("tvSelectedMapTitle").textContent = `${m.icon} ${m.name}`;
+      document.getElementById("tvSelectedMapDesc").textContent = m.desc;
+      document.getElementById("tvSelectedMapIcon").textContent = m.icon;
+      document.getElementById("hudMapName").textContent = `${m.icon} ${m.name.toUpperCase()} • 3 VUELTAS`;
+      renderTvMapChips();
+      // Sincronizar con todos los celulares
+      players.forEach(p => {
+        if (p.conn && p.conn.open) p.conn.send({ type: "MAP_CHANGED", mapId });
+      });
+    }
 
-    const BOOST_PADS = [
-      { x: 880, y: 155, angle: 0 },
-      { x: 1140, y: 780, angle: Math.PI },
-      { x: 205, y: 540, angle: -Math.PI / 2 }
-    ];
-
-    // Decoración del entorno del mapa (Gradas, Lagos, Helipuerto/Torre VIP)
-    const GRANDSTANDS = [
-      { x: 520, y: 12, w: 460, h: 28, color: "#ff2e93" },
-      { x: 1545, y: 260, w: 32, h: 280, color: "#00f0ff" },
-      { x: 22, y: 340, w: 32, h: 310, color: "#ffd166" }
-    ];
+    function renderTvMapChips() {
+      const box = document.getElementById("tvMapChips");
+      box.innerHTML = "";
+      MAPS.forEach(m => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "tv-map-chip" + (m.id === selectedMapId ? " active" : "");
+        chip.textContent = `${m.icon} ${m.name}`;
+        chip.onclick = () => setSelectedMap(m.id);
+        box.appendChild(chip);
+      });
+    }
+    renderTvMapChips();
 
     function renderLobbySlots() {
       const container = document.getElementById("slotsContainer");
@@ -728,7 +1107,8 @@
         div.className = "player-slot";
         if (p) {
           div.style.borderLeftColor = p.color;
-          div.innerHTML = `<span>🏎️ ${p.name}</span><span style="color:${p.color};">LISTO</span>`;
+          const leaderTag = i === 0 ? `<span class="leader-badge">👑 LÍDER</span>` : "";
+          div.innerHTML = `<span>🏎️ ${p.name}${leaderTag}</span><span style="color:${p.color};">LISTO</span>`;
         } else {
           div.innerHTML = `<span style="color:#666;">Esperando piloto ${i + 1}...</span><span style="color:#444;">ESCANEA QR</span>`;
         }
@@ -746,6 +1126,7 @@
             conn.send({ type: "ROOM_FULL" });
             return;
           }
+          const isFirst = players.length === 0;
           const playerObj = {
             id: conn.peer,
             conn,
@@ -758,13 +1139,35 @@
             turboTimer: 0, spinTimer: 0, slowTimer: 0, shieldTimer: 0
           };
           players.push(playerObj);
-          conn.send({ type: "JOIN_OK", name: msg.name, color: msg.color });
+          conn.send({
+            type: "JOIN_OK",
+            name: msg.name,
+            color: msg.color,
+            isLeader: isFirst,
+            mapId: selectedMapId
+          });
           renderLobbySlots();
         }
+
+        if (msg.type === "SELECT_MAP") {
+          // Solo el primer jugador registrado (líder) cambia el mapa desde el móvil
+          if (players[0] && players[0].id === conn.peer) {
+            setSelectedMap(msg.mapId);
+          }
+        }
+
+        if (msg.type === "REQUEST_START_RACE") {
+          if (players[0] && players[0].id === conn.peer) {
+            if (msg.mapId) setSelectedMap(msg.mapId);
+            startRace();
+          }
+        }
+
         if (msg.type === "INPUT") {
           const p = players.find(pl => pl.id === conn.peer);
           if (p) p.input = msg.state;
         }
+
         if (msg.type === "USE_ITEM") {
           const p = players.find(pl => pl.id === conn.peer);
           if (p && p.item && raceRunning && canDrive) activatePower(p);
@@ -775,6 +1178,10 @@
         const idx = players.findIndex(pl => pl.id === conn.peer);
         if (idx !== -1) {
           players.splice(idx, 1);
+          // Si salió el líder, promover al siguiente jugador
+          if (idx === 0 && players[0] && players[0].conn.open) {
+            players[0].conn.send({ type: "PROMOTED_LEADER" });
+          }
           renderLobbySlots();
         }
       });
@@ -789,14 +1196,14 @@
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
-    function getClosestTrackInfo(px, py) {
+    function getClosestTrackInfo(px, py, trackPoints) {
       let minDist = Infinity;
       let closestX = px;
       let closestY = py;
 
-      for (let i = 0; i < TRACK_POINTS.length; i++) {
-        const a = TRACK_POINTS[i];
-        const b = TRACK_POINTS[(i + 1) % TRACK_POINTS.length];
+      for (let i = 0; i < trackPoints.length; i++) {
+        const a = trackPoints[i];
+        const b = trackPoints[(i + 1) % trackPoints.length];
         const abx = b.x - a.x;
         const aby = b.y - a.y;
         const lenSq = abx * abx + aby * aby;
@@ -818,8 +1225,8 @@
       for (let i = 0; i < 6; i++) {
         sparks.push({
           x, y,
-          vx: (Math.random() - 0.5) * 8,
-          vy: (Math.random() - 0.5) * 8,
+          vx: (Math.random() - 0.5) * 9,
+          vy: (Math.random() - 0.5) * 9,
           life: 18,
           color
         });
@@ -827,14 +1234,8 @@
     }
 
     function spawnItemBoxes() {
-      itemBoxes = [
-        { x: 1060, y: 155, active: true, respawn: 0 },
-        { x: 1410, y: 390, active: true, respawn: 0 },
-        { x: 1295, y: 695, active: true, respawn: 0 },
-        { x: 780,  y: 660, active: true, respawn: 0 },
-        { x: 205,  y: 610, active: true, respawn: 0 },
-        { x: 225,  y: 330, active: true, respawn: 0 }
-      ];
+      const m = getActiveMap();
+      itemBoxes = m.boxes.map(b => ({ x: b.x, y: b.y, active: true, respawn: 0 }));
     }
 
     function activatePower(player) {
@@ -843,20 +1244,20 @@
       player.conn.send({ type: "ITEM_UPDATE", item: null });
 
       if (power === "TURBO") {
-        player.turboTimer = 115;
+        player.turboTimer = 120;
       } else if (power === "SHIELD") {
         player.shieldTimer = 260;
       } else if (power === "OIL") {
         hazards.push({
-          x: player.x - Math.cos(player.angle) * 44,
-          y: player.y - Math.sin(player.angle) * 44,
+          x: player.x - Math.cos(player.angle) * 48,
+          y: player.y - Math.sin(player.angle) * 48,
           owner: player.id,
-          life: 750
+          life: 800
         });
       } else if (power === "ZAP") {
         players.forEach(other => {
           if (other.id !== player.id && other.shieldTimer <= 0) {
-            other.slowTimer = 160;
+            other.slowTimer = 165;
             other.conn.send({ type: "VIBRATE", ms: 280 });
           }
         });
@@ -890,6 +1291,7 @@
     }
 
     function startRace() {
+      const m = getActiveMap();
       document.getElementById("tvLobby").style.display = "none";
       document.getElementById("tvWinner").style.display = "none";
       hazards = [];
@@ -898,9 +1300,10 @@
       spawnItemBoxes();
 
       players.forEach((p, i) => {
-        p.x = 560 - i * 48;
-        p.y = 120 + (i % 2) * 70;
-        p.angle = 0;
+        const slot = m.startGrid[i] || m.startGrid[0];
+        p.x = slot.x;
+        p.y = slot.y;
+        p.angle = slot.angle;
         p.speed = 0;
         p.lap = 1;
         p.checkpoint = false;
@@ -909,19 +1312,34 @@
         p.spinTimer = 0;
         p.slowTimer = 0;
         p.shieldTimer = 0;
-        p.conn.send({ type: "ITEM_UPDATE", item: null });
-        p.conn.send({ type: "LAP_UPDATE", lap: 1 });
+        if (p.conn && p.conn.open) {
+          p.conn.send({ type: "RACE_STARTED", mapId: m.id });
+          p.conn.send({ type: "ITEM_UPDATE", item: null });
+          p.conn.send({ type: "LAP_UPDATE", lap: 1 });
+        }
       });
 
       raceRunning = true;
       runCountdown();
     }
 
+    function backToLobby() {
+      raceRunning = false;
+      canDrive = false;
+      document.getElementById("tvWinner").style.display = "none";
+      document.getElementById("tvLobby").style.display = "flex";
+      players.forEach(p => {
+        if (p.conn && p.conn.open) p.conn.send({ type: "BACK_TO_LOBBY" });
+      });
+    }
+
     document.getElementById("btnStartRace").onclick = startRace;
     window.resetRace = startRace;
+    window.backToLobby = backToLobby;
 
     function updatePhysics() {
       if (!raceRunning) return;
+      const m = getActiveMap();
 
       itemBoxes.forEach(box => {
         if (!box.active && --box.respawn <= 0) box.active = true;
@@ -931,7 +1349,7 @@
         s.x += s.vx; s.y += s.vy;
         return --s.life > 0;
       });
-      if (skidMarks.length > 260) skidMarks.splice(0, 4);
+      if (skidMarks.length > 300) skidMarks.splice(0, 4);
 
       if (!canDrive) return;
 
@@ -945,34 +1363,32 @@
           p.angle += 0.28;
           p.speed *= 0.93;
         } else {
-          // Giro analógico suave desde el Joystick
           const steerVal = typeof p.input.steer === "number" ? p.input.steer : 0;
           const turnSpeed = 0.062;
           p.angle += steerVal * turnSpeed;
 
-          // Dejar marcas de derrape en curvas cerradas a alta velocidad
-          if (Math.abs(steerVal) > 0.65 && Math.abs(p.speed) > 6) {
+          if (Math.abs(steerVal) > 0.65 && Math.abs(p.speed) > 7) {
             skidMarks.push({ x: p.x, y: p.y, alpha: 0.35 });
           }
 
-          let maxSpeed = 8.4;
-          if (p.turboTimer > 0) maxSpeed = 12.8;
-          if (p.slowTimer > 0) maxSpeed = 4.6;
+          let maxSpeed = 10.6;
+          if (p.turboTimer > 0) maxSpeed = 15.8;
+          if (p.slowTimer > 0) maxSpeed = 5.6;
 
-          if (p.input.gas) p.speed += 0.34;
-          else if (p.input.brake) p.speed -= 0.32;
+          if (p.input.gas) p.speed += 0.42;
+          else if (p.input.brake) p.speed -= 0.38;
           else p.speed *= 0.96;
 
-          p.speed = Math.max(-3.2, Math.min(maxSpeed, p.speed));
+          p.speed = Math.max(-4.0, Math.min(maxSpeed, p.speed));
         }
 
         p.x += Math.cos(p.angle) * p.speed;
         p.y += Math.sin(p.angle) * p.speed;
 
         // Muros sólidos de pista
-        const carRadius = 22;
-        const maxOffset = ROAD_HALF - carRadius;
-        const trackInfo = getClosestTrackInfo(p.x, p.y);
+        const carRadius = 24;
+        const maxOffset = m.roadHalf - carRadius;
+        const trackInfo = getClosestTrackInfo(p.x, p.y, m.points);
 
         if (trackInfo.dist > maxOffset) {
           const nx = (p.x - trackInfo.cx) / trackInfo.dist;
@@ -980,20 +1396,20 @@
           p.x = trackInfo.cx + nx * maxOffset;
           p.y = trackInfo.cy + ny * maxOffset;
           p.speed *= 0.72;
-          spawnSparks(p.x + nx * 16, p.y + ny * 16, p.color);
-          if (Math.abs(p.speed) > 3) p.conn.send({ type: "VIBRATE", ms: 45 });
+          spawnSparks(p.x + nx * 18, p.y + ny * 18, p.color);
+          if (Math.abs(p.speed) > 3.5) p.conn.send({ type: "VIBRATE", ms: 45 });
         }
 
         // Franjas de Turbo
-        BOOST_PADS.forEach(pad => {
-          if (Math.hypot(p.x - pad.x, p.y - pad.y) < 38) {
-            p.turboTimer = Math.max(p.turboTimer, 45);
+        m.boosts.forEach(pad => {
+          if (Math.hypot(p.x - pad.x, p.y - pad.y) < 44) {
+            p.turboTimer = Math.max(p.turboTimer, 48);
           }
         });
 
         // Cajas Misteriosas
         itemBoxes.forEach(box => {
-          if (box.active && Math.hypot(p.x - box.x, p.y - box.y) < 40) {
+          if (box.active && Math.hypot(p.x - box.x, p.y - box.y) < 44) {
             box.active = false;
             box.respawn = 220;
             if (!p.item) {
@@ -1005,7 +1421,7 @@
 
         // Trampas de Aceite
         hazards.forEach((h, idx) => {
-          if (h.owner !== p.id && Math.hypot(p.x - h.x, p.y - h.y) < 30) {
+          if (h.owner !== p.id && Math.hypot(p.x - h.x, p.y - h.y) < 34) {
             hazards.splice(idx, 1);
             if (p.shieldTimer <= 0) {
               p.spinTimer = 52;
@@ -1014,9 +1430,9 @@
           }
         });
 
-        // Control de Vueltas
-        if (p.y > 620) p.checkpoint = true;
-        if (p.checkpoint && p.y < 280 && Math.abs(p.x - 680) < 75) {
+        // Control de Vueltas (Checkpoint mitad inferior Y > 880, Meta arriba en finishLine.x)
+        if (p.y > 880) p.checkpoint = true;
+        if (p.checkpoint && p.y < 390 && Math.abs(p.x - m.finishLine.x) < 95) {
           p.checkpoint = false;
           p.lap++;
           p.conn.send({ type: "LAP_UPDATE", lap: Math.min(p.lap, TOTAL_LAPS) });
@@ -1038,8 +1454,8 @@
           const dx = b.x - a.x;
           const dy = b.y - a.y;
           const dist = Math.hypot(dx, dy);
-          if (dist > 0 && dist < 44) {
-            const overlap = (44 - dist) / 2;
+          if (dist > 0 && dist < 48) {
+            const overlap = (48 - dist) / 2;
             const nx = dx / dist;
             const ny = dy / dist;
             a.x -= nx * overlap; a.y -= ny * overlap;
@@ -1061,101 +1477,90 @@
       `).join("");
     }
 
-    function drawTrackPath() {
+    function drawTrackPath(points) {
       ctx.beginPath();
-      ctx.moveTo(TRACK_POINTS[0].x, TRACK_POINTS[0].y);
-      for (let i = 1; i < TRACK_POINTS.length; i++) {
-        ctx.lineTo(TRACK_POINTS[i].x, TRACK_POINTS[i].y);
+      ctx.moveTo(points[0].x, points[0].y);
+      for (let i = 1; i < points.length; i++) {
+        ctx.lineTo(points[i].x, points[i].y);
       }
       ctx.closePath();
     }
 
-    function drawEnvironment() {
-      // Fondo verde oscuro nocturno tipo estadio cyber-kart
-      ctx.fillStyle = "#081216";
+    function drawMapEnvironment(m) {
+      ctx.fillStyle = m.bgColor;
       ctx.fillRect(0, 0, WORLD_W, WORLD_H);
 
-      // Cuadrícula táctica sutil en el césped
-      ctx.strokeStyle = "rgba(0, 240, 255, 0.045)";
-      ctx.lineWidth = 1;
-      for (let x = 0; x <= WORLD_W; x += 64) {
+      // Cuadrícula temática del terreno
+      ctx.strokeStyle = m.gridColor;
+      ctx.lineWidth = 1.5;
+      for (let x = 0; x <= WORLD_W; x += 80) {
         ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, WORLD_H); ctx.stroke();
       }
-      for (let y = 0; y <= WORLD_H; y += 64) {
+      for (let y = 0; y <= WORLD_H; y += 80) {
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WORLD_W, y); ctx.stroke();
       }
 
-      // Lago central neón con puente/isla técnica dentro del circuito
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(540, 445, 165, 95, -0.12, 0, Math.PI * 2);
-      ctx.fillStyle = "#062338";
-      ctx.fill();
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = "rgba(0, 240, 255, 0.35)";
-      ctx.stroke();
-
-      // Ondas de agua animadas
-      const wave = Math.sin(Date.now() / 600) * 8;
-      ctx.strokeStyle = "rgba(0, 240, 255, 0.18)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.ellipse(540, 445, 110 + wave, 52 + wave * 0.5, -0.12, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-
-      // Zona Paddock / Torre de Control VIP en el centro-derecha
-      ctx.save();
-      ctx.fillStyle = "#120e26";
-      ctx.strokeStyle = "rgba(255, 46, 147, 0.45)";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.roundRect(850, 355, 290, 145, 22);
-      ctx.fill();
-      ctx.stroke();
-
-      // Helipuerto / Logo Vision Corp en el paddock
-      ctx.strokeStyle = "rgba(255, 209, 102, 0.4)";
-      ctx.beginPath();
-      ctx.arc(935, 427, 42, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.fillStyle = "rgba(255, 209, 102, 0.55)";
-      ctx.font = "900 28px sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("H", 935, 428);
-
-      ctx.fillStyle = "rgba(255,255,255,0.6)";
-      ctx.font = "900 14px sans-serif";
-      ctx.fillText("VISION CORP", 1055, 415);
-      ctx.fillStyle = "#00f0ff";
-      ctx.font = "800 12px sans-serif";
-      ctx.fillText("GRAND PRIX", 1055, 438);
-      ctx.restore();
-
-      // Gradas de público con luces animadas alrededor del circuito
-      GRANDSTANDS.forEach(g => {
-        ctx.fillStyle = "#141029";
-        ctx.strokeStyle = g.color;
-        ctx.lineWidth = 2;
+      // Decoración específica según el mapa seleccionado
+      if (m.id === "cyber") {
+        // Lago neón y helipuerto Vision Corp
+        ctx.fillStyle = "#062338";
+        ctx.strokeStyle = "rgba(0, 240, 255, 0.4)";
+        ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.roundRect(g.x, g.y, g.w, g.h, 8);
-        ctx.fill();
-        ctx.stroke();
+        ctx.ellipse(680, 630, 230, 125, -0.1, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
 
-        // Puntos de público / flashes de cámara
-        for (let px = g.x + 10; px < g.x + g.w - 8; px += 14) {
-          for (let py = g.y + 8; py < g.y + g.h - 6; py += 10) {
-            const flash = Math.sin(Date.now() / 180 + px * py) > 0.85;
-            ctx.fillStyle = flash ? "#ffffff" : g.color;
-            ctx.fillRect(px, py, 4, 4);
-          }
-        }
-      });
+        ctx.fillStyle = "#120e26";
+        ctx.strokeStyle = "#ff2e93";
+        ctx.beginPath();
+        ctx.roundRect(1140, 490, 390, 185, 26);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255,0.75)";
+        ctx.font = "900 22px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("VISION CORP STADIUM", 1335, 585);
+      }
+      else if (m.id === "volcano") {
+        // Cráteres de lava brillante
+        const pulse = Math.sin(Date.now() / 400) * 12;
+        [[620, 560, 160], [1480, 880, 110], [1000, 960, 85]].forEach(([vx, vy, vr]) => {
+          ctx.fillStyle = "#450a0a";
+          ctx.beginPath(); ctx.arc(vx, vy, vr + 20, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ff4500";
+          ctx.beginPath(); ctx.arc(vx, vy, vr + pulse * 0.4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffd166";
+          ctx.beginPath(); ctx.arc(vx, vy, vr * 0.45, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+      else if (m.id === "glacier") {
+        // Lagos congelados y cristales de hielo
+        [[720, 580, 240, 130], [1740, 880, 130, 85]].forEach(([gx, gy, rx, ry]) => {
+          ctx.fillStyle = "#0ea5e9";
+          ctx.strokeStyle = "#e0f2fe";
+          ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.ellipse(gx, gy, rx, ry, 0.15, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+        });
+      }
+      else if (m.id === "tropical") {
+        // Islas de arena y palmeras
+        [[760, 540, 260, 135], [1620, 440, 130, 85]].forEach(([tx, ty, rx, ry]) => {
+          ctx.fillStyle = "#eab308";
+          ctx.strokeStyle = "#22d3ee";
+          ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.ellipse(tx, ty, rx, ry, -0.08, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+          ctx.font = "44px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("🌴", tx - 50, ty);
+          ctx.fillText("🌴", tx + 60, ty + 15);
+        });
+      }
     }
 
     function drawRace() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const m = getActiveMap();
 
       const scale = Math.min(canvas.width / WORLD_W, canvas.height / WORLD_H);
       const offsetX = (canvas.width - WORLD_W * scale) / 2;
@@ -1165,80 +1570,80 @@
       ctx.translate(offsetX, offsetY);
       ctx.scale(scale, scale);
 
-      // 0. Entorno de Estadio / Mapa Detallado
-      drawEnvironment();
+      // 0. Entorno del mapa seleccionado
+      drawMapEnvironment(m);
 
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
 
-      // 1. Muro Exterior Sólido (Contención metálica oscura + brillo)
-      drawTrackPath();
-      ctx.lineWidth = ROAD_HALF * 2 + 34;
-      ctx.strokeStyle = "#090714";
+      // 1. Muro Exterior Sólido
+      drawTrackPath(m.points);
+      ctx.lineWidth = m.roadHalf * 2 + 40;
+      ctx.strokeStyle = m.wallColor;
       ctx.stroke();
 
-      // 2. Bordillos / Pianos de Carreras (Base blanca + franjas rosa neón)
-      drawTrackPath();
-      ctx.lineWidth = ROAD_HALF * 2 + 18;
-      ctx.strokeStyle = "#e2e8f0";
+      // 2. Bordillos / Pianos Bicolor
+      drawTrackPath(m.points);
+      ctx.lineWidth = m.roadHalf * 2 + 22;
+      ctx.strokeStyle = m.curbA;
       ctx.stroke();
 
-      drawTrackPath();
-      ctx.lineWidth = ROAD_HALF * 2 + 18;
-      ctx.setLineDash([26, 26]);
-      ctx.strokeStyle = "#ff2e93";
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // 3. Asfalto Principal del Carril
-      drawTrackPath();
-      ctx.lineWidth = ROAD_HALF * 2;
-      ctx.strokeStyle = "#1b1730";
-      ctx.stroke();
-
-      // 4. Líneas guía de carril (doble carril de adelantamiento)
-      drawTrackPath();
-      ctx.lineWidth = 4;
+      drawTrackPath(m.points);
+      ctx.lineWidth = m.roadHalf * 2 + 22;
       ctx.setLineDash([32, 32]);
-      ctx.strokeStyle = "rgba(0, 240, 255, 0.22)";
+      ctx.strokeStyle = m.curbB;
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // 5. Marcas de derrape en asfalto
-      skidMarks.forEach(m => {
-        ctx.fillStyle = `rgba(5, 4, 12, ${m.alpha})`;
-        ctx.fillRect(m.x - 4, m.y - 4, 8, 8);
+      // 3. Asfalto Principal
+      drawTrackPath(m.points);
+      ctx.lineWidth = m.roadHalf * 2;
+      ctx.strokeStyle = m.asphalt;
+      ctx.stroke();
+
+      // 4. Línea central discontinua
+      drawTrackPath(m.points);
+      ctx.lineWidth = 5;
+      ctx.setLineDash([36, 36]);
+      ctx.strokeStyle = m.laneLine;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 5. Marcas de derrape
+      skidMarks.forEach(mk => {
+        ctx.fillStyle = `rgba(5, 4, 12, ${mk.alpha})`;
+        ctx.fillRect(mk.x - 5, mk.y - 5, 10, 10);
       });
 
-      // 6. Línea de Meta + Cajones de Parrilla de Salida
+      // 6. Línea de Meta + Cajones de salida
+      const fx = m.finishLine.x;
+      const fy = m.finishLine.y;
       ctx.fillStyle = "#ffffff";
-      ctx.fillRect(672, 155 - ROAD_HALF, 18, ROAD_HALF * 2);
+      ctx.fillRect(fx - 10, fy - m.roadHalf, 20, m.roadHalf * 2);
       ctx.fillStyle = "#090714";
-      for (let y = 155 - ROAD_HALF; y < 155 + ROAD_HALF; y += 24) {
-        ctx.fillRect(672, y, 9, 12);
-        ctx.fillRect(681, y + 12, 9, 12);
-      }
-      // Cajones blancos de salida detrás de meta
-      ctx.strokeStyle = "rgba(255,255,255,0.35)";
-      ctx.lineWidth = 2;
-      for (let i = 0; i < 4; i++) {
-        const gx = 540 - i * 48;
-        const gy = 105 + (i % 2) * 70;
-        ctx.strokeRect(gx, gy, 42, 30);
+      for (let y = fy - m.roadHalf; y < fy + m.roadHalf; y += 28) {
+        ctx.fillRect(fx - 10, y, 10, 14);
+        ctx.fillRect(fx, y + 14, 10, 14);
       }
 
+      ctx.strokeStyle = "rgba(255,255,255,0.35)";
+      ctx.lineWidth = 2.5;
+      m.startGrid.forEach(slot => {
+        ctx.strokeRect(slot.x - 24, slot.y - 18, 48, 36);
+      });
+
       // 7. Franjas de Turbo
-      BOOST_PADS.forEach(pad => {
+      m.boosts.forEach(pad => {
         ctx.save();
         ctx.translate(pad.x, pad.y);
         ctx.rotate(pad.angle);
         ctx.fillStyle = "rgba(0, 240, 255, 0.25)";
         ctx.strokeStyle = "#00f0ff";
         ctx.lineWidth = 3;
-        ctx.fillRect(-28, -24, 56, 48);
-        ctx.strokeRect(-28, -24, 56, 48);
+        ctx.fillRect(-32, -28, 64, 56);
+        ctx.strokeRect(-32, -28, 64, 56);
         ctx.fillStyle = "#00f0ff";
-        ctx.font = "900 22px sans-serif";
+        ctx.font = "900 24px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText("⚡⚡", 0, 0);
@@ -1248,10 +1653,10 @@
       // 8. Trampas de Aceite
       hazards.forEach(h => {
         ctx.beginPath();
-        ctx.arc(h.x, h.y, 20, 0, Math.PI * 2);
+        ctx.arc(h.x, h.y, 24, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(255, 209, 102, 0.3)";
         ctx.fill();
-        ctx.font = "24px sans-serif";
+        ctx.font = "28px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText("🍌", h.x, h.y);
@@ -1266,15 +1671,15 @@
         ctx.fillStyle = "rgba(255, 209, 102, 0.32)";
         ctx.strokeStyle = "#ffd166";
         ctx.lineWidth = 4;
-        ctx.fillRect(-19, -19, 38, 38);
-        ctx.strokeRect(-19, -19, 38, 38);
+        ctx.fillRect(-22, -22, 44, 44);
+        ctx.strokeRect(-22, -22, 44, 44);
         ctx.restore();
       });
 
-      // 10. Chispas de choque
+      // 10. Chispas
       sparks.forEach(s => {
         ctx.fillStyle = s.color;
-        ctx.fillRect(s.x - 3, s.y - 3, 6, 6);
+        ctx.fillRect(s.x - 4, s.y - 4, 8, 8);
       });
 
       // 11. Autos de Jugadores
@@ -1282,30 +1687,27 @@
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.angle);
-        const carScale = p.slowTimer > 0 ? 0.68 : 1;
+        const carScale = p.slowTimer > 0 ? 0.72 : 1.12;
         ctx.scale(carScale, carScale);
 
         if (p.turboTimer > 0) {
           ctx.fillStyle = "#00f0ff";
           ctx.beginPath();
           ctx.moveTo(-22, -10);
-          ctx.lineTo(-48 - Math.random() * 14, 0);
+          ctx.lineTo(-52 - Math.random() * 14, 0);
           ctx.lineTo(-22, 10);
           ctx.fill();
         }
 
-        // Llantas
         ctx.fillStyle = "#05030c";
         ctx.fillRect(-16, -17, 11, 5);
         ctx.fillRect(8, -17, 11, 5);
         ctx.fillRect(-16, 12, 11, 5);
         ctx.fillRect(8, 12, 11, 5);
 
-        // Alerón trasero
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(-23, -13, 5, 26);
 
-        // Chasis Neón
         ctx.shadowColor = p.color;
         ctx.shadowBlur = 18;
         ctx.fillStyle = p.color;
@@ -1313,37 +1715,34 @@
         ctx.roundRect(-20, -13, 42, 26, 8);
         ctx.fill();
 
-        // Franja deportiva central
         ctx.shadowBlur = 0;
         ctx.fillStyle = "rgba(255,255,255,0.35)";
         ctx.fillRect(-14, -3, 30, 6);
 
-        // Cabina / Visor
         ctx.fillStyle = "#06040e";
         ctx.beginPath();
         ctx.roundRect(2, -9, 11, 18, 4);
         ctx.fill();
 
-        // Escudo Protector
         if (p.shieldTimer > 0) {
           ctx.strokeStyle = "#10b981";
           ctx.lineWidth = 4;
           ctx.beginPath();
-          ctx.arc(0, 0, 32, 0, Math.PI * 2);
+          ctx.arc(0, 0, 34, 0, Math.PI * 2);
           ctx.stroke();
         }
         ctx.restore();
 
-        // Etiqueta de nombre con fondo oscuro legible
-        ctx.font = "900 14px sans-serif";
+        // Nombre sobre el auto
+        ctx.font = "900 16px sans-serif";
         ctx.textAlign = "center";
-        const textW = ctx.measureText(p.name).width + 12;
-        ctx.fillStyle = "rgba(6, 4, 14, 0.75)";
+        const textW = ctx.measureText(p.name).width + 14;
+        ctx.fillStyle = "rgba(6, 4, 14, 0.78)";
         ctx.beginPath();
-        ctx.roundRect(p.x - textW / 2, p.y - 42, textW, 18, 6);
+        ctx.roundRect(p.x - textW / 2, p.y - 48, textW, 20, 6);
         ctx.fill();
         ctx.fillStyle = "#ffffff";
-        ctx.fillText(p.name, p.x, p.y - 28);
+        ctx.fillText(p.name, p.x, p.y - 33);
       });
 
       ctx.restore();
