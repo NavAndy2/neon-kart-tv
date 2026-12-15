@@ -207,7 +207,7 @@
       text-align: center; padding: 24px;
     }
 
-    /* ================= VISTA CELULAR (MANDO JOYSTICK + POV) ================= */
+    /* ================= VISTA CELULAR (MANDO JOYSTICK + POV HD) ================= */
     #padView {
       display: none; width: 100%; height: 100%;
       flex-direction: column; justify-content: center; align-items: center;
@@ -305,7 +305,7 @@
     }
     .pad-deck {
       flex: 1; display: grid;
-      grid-template-columns: 1.15fr 1.15fr 1.15fr;
+      grid-template-columns: 1.1fr 1.25fr 1.1fr;
       gap: 10px; align-items: center;
     }
     .joystick-zone {
@@ -353,21 +353,21 @@
       color: rgba(255,255,255,0.55); letter-spacing: 1.5px;
     }
 
-    /* ZONA CENTRAL: VISOR POV EN PRIMERA PERSONA + BOTÓN DE PODER */
+    /* ZONA CENTRAL: VISOR POV HD EN PRIMERA PERSONA + BOTÓN DE PODER */
     .center-zone {
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       height: 100%; padding: 2px 0;
     }
     .pov-screen-frame {
       width: 100%;
-      max-width: 245px;
-      height: 102px;
+      max-width: 280px;
+      height: 118px;
       background: #090d16;
       border: 2.5px solid #38bdf8;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
       position: relative;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35), inset 0 0 10px rgba(0,0,0,0.8);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4), inset 0 0 12px rgba(0,0,0,0.85);
     }
     canvas#povCanvas {
       width: 100%;
@@ -376,26 +376,28 @@
     }
     .pov-hud-tag {
       position: absolute;
-      top: 4px; left: 7px;
+      top: 5px; left: 7px;
       font-size: 0.6rem;
       font-weight: 900;
       color: #38bdf8;
-      background: rgba(15, 23, 42, 0.72);
-      padding: 1px 6px;
+      background: rgba(15, 23, 42, 0.82);
+      padding: 2px 7px;
       border-radius: 6px;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       pointer-events: none;
+      border: 1px solid rgba(56, 189, 248, 0.35);
     }
     .pov-speed-tag {
       position: absolute;
-      top: 4px; right: 7px;
+      top: 5px; right: 7px;
       font-size: 0.62rem;
       font-weight: 900;
       color: #facc15;
-      background: rgba(15, 23, 42, 0.72);
-      padding: 1px 6px;
+      background: rgba(15, 23, 42, 0.82);
+      padding: 2px 7px;
       border-radius: 6px;
       pointer-events: none;
+      border: 1px solid rgba(250, 204, 21, 0.35);
     }
 
     .power-orb-wrap {
@@ -408,7 +410,7 @@
       box-shadow: 0 0 22px rgba(245, 158, 11, 0.75);
     }
     .btn-power {
-      width: 106px; height: 106px; border-radius: 50%;
+      width: 102px; height: 102px; border-radius: 50%;
       border: 3px solid rgba(255, 255, 255, 0.18);
       background: radial-gradient(circle at 35% 25%, #334155 0%, #1e293b 85%);
       color: #94a3b8; font-weight: 900;
@@ -592,7 +594,7 @@
       </div>
     </div>
 
-    <!-- Paso 3: GamePad Horizontal con Cámara POV en Primera Persona -->
+    <!-- Paso 3: GamePad Horizontal con Cámara POV HD en Primera Persona -->
     <div id="padControls">
       <div class="pad-topbar">
         <div style="display:flex; align-items:center; gap:8px;">
@@ -613,16 +615,16 @@
         </div>
 
         <div class="center-zone">
-          <!-- VISOR POV EN PRIMERA PERSONA DESDE EL KART -->
-          <div class="pov-screen-frame">
-            <canvas id="povCanvas" width="280" height="116"></canvas>
-            <span class="pov-hud-tag">🎥 POV PILOTO</span>
+          <!-- VISOR POV HD EN PRIMERA PERSONA DESDE EL KART -->
+          <div class="pov-screen-frame" id="povFrame">
+            <canvas id="povCanvas"></canvas>
+            <span class="pov-hud-tag">🎥 POV HD</span>
             <span class="pov-speed-tag" id="povSpeedTag">0 KM/H</span>
           </div>
 
           <div class="power-orb-wrap" id="powerOrbWrap">
             <button class="btn-power" id="btnItem">
-              <span id="itemEmoji" style="font-size:2.35rem;">📦</span>
+              <span id="itemEmoji" style="font-size:2.3rem;">📦</span>
               <span id="itemLabel" style="font-size:0.68rem; letter-spacing:0.8px;">SIN PODER</span>
             </button>
           </div>
@@ -662,7 +664,7 @@
   ];
 
   // =========================================================================
-  // 8 CIRCUITOS 3D AMPLIADOS (SIN ATAJOS + TRAZADOS DE LARGO RECORRIDO)
+  // 8 CIRCUITOS 3D AMPLIADOS CON CURVAS SUAVIZADAS SIN PLIEGUES NI SOLAPAMIENTOS
   // =========================================================================
   const MAPS = [
     {
@@ -693,37 +695,37 @@
         { x: 1860, z: 610, angle: 0 }
       ],
       controlPoints: [
-        { x: 950,  z: 520 },
-        { x: 5200, z: 520 },
-        { x: 6400, z: 1050 },
-        { x: 6500, z: 2250 },
-        { x: 5200, z: 2450 },
-        { x: 4650, z: 1650 },
-        { x: 3750, z: 1650 },
+        { x: 1050, z: 520 },
+        { x: 5150, z: 520 },
+        { x: 6350, z: 1120 },
+        { x: 6450, z: 2220 },
+        { x: 5250, z: 2450 },
+        { x: 4650, z: 1700 },
+        { x: 3750, z: 1700 },
         { x: 3750, z: 3250 },
-        { x: 5650, z: 3450 },
-        { x: 5400, z: 4250 },
-        { x: 2200, z: 4250 },
-        { x: 1850, z: 2700 },
-        { x: 800,  z: 3650 },
-        { x: 450,  z: 2250 },
-        { x: 550,  z: 1020 }
+        { x: 5600, z: 3450 },
+        { x: 5350, z: 4250 },
+        { x: 2250, z: 4250 },
+        { x: 1850, z: 2800 },
+        { x: 850,  z: 3600 },
+        { x: 500,  z: 2250 },
+        { x: 620,  z: 1050 }
       ],
       tunnels: [
-        { x: 6450, z: 1650, angle: Math.PI / 2, length: 520 }
+        { x: 6450, z: 1650 }
       ],
       boosts: [
-        { x: 4350, z: 520, angle: 0 },
-        { x: 3100, z: 4250, angle: Math.PI },
-        { x: 480,  z: 2250, angle: -Math.PI / 2 }
+        { x: 4350, z: 520 },
+        { x: 3100, z: 4250 },
+        { x: 500,  z: 2250 }
       ],
       boxes: [
         { x: 2650, z: 520 },
         { x: 5800, z: 800 },
-        { x: 4200, z: 1650 },
+        { x: 4200, z: 1700 },
         { x: 4850, z: 3350 },
-        { x: 1850, z: 2700 },
-        { x: 500,  z: 1600 }
+        { x: 1850, z: 2800 },
+        { x: 550,  z: 1600 }
       ]
     },
     {
@@ -753,28 +755,28 @@
         { x: 1900, z: 610, angle: 0 }
       ],
       controlPoints: [
-        { x: 900,  z: 520 },
-        { x: 5600, z: 520 },
-        { x: 6450, z: 1200 },
-        { x: 5500, z: 1950 },
-        { x: 2650, z: 1750 },
-        { x: 2100, z: 2450 },
-        { x: 5850, z: 2750 },
-        { x: 6350, z: 3650 },
+        { x: 1000, z: 520 },
+        { x: 5550, z: 520 },
+        { x: 6400, z: 1200 },
+        { x: 5450, z: 1920 },
+        { x: 2700, z: 1780 },
+        { x: 2150, z: 2450 },
+        { x: 5800, z: 2750 },
+        { x: 6300, z: 3650 },
         { x: 4950, z: 4300 },
         { x: 3250, z: 3650 },
         { x: 1850, z: 4300 },
-        { x: 580,  z: 3750 },
-        { x: 550,  z: 1450 }
+        { x: 650,  z: 3750 },
+        { x: 600,  z: 1450 }
       ],
       tunnels: [
-        { x: 4100, z: 1850, angle: 0, length: 560 },
-        { x: 550,  z: 2550, angle: Math.PI / 2, length: 520 }
+        { x: 4100, z: 1850 },
+        { x: 600,  z: 2550 }
       ],
       boosts: [
-        { x: 4650, z: 520, angle: 0 },
-        { x: 3950, z: 2600, angle: 0 },
-        { x: 3250, z: 3650, angle: Math.PI }
+        { x: 4650, z: 520 },
+        { x: 3950, z: 2600 },
+        { x: 3250, z: 3650 }
       ],
       boxes: [
         { x: 2750, z: 520 },
@@ -782,7 +784,7 @@
         { x: 3200, z: 1800 },
         { x: 4500, z: 2680 },
         { x: 2550, z: 3980 },
-        { x: 550,  z: 1900 }
+        { x: 600,  z: 1900 }
       ]
     },
     {
@@ -790,7 +792,7 @@
       icon: "🌲",
       name: "Bosque Esmeralda",
       shortName: "Bosque",
-      desc: "Extenso circuito en ocho entre pinos poligonales, cabañas y rocas Low Poly.",
+      desc: "Extenso circuito panorámico entre pinos poligonales, cabañas y rocas Low Poly.",
       roadHalf: 285,
       skyTop: 0x2563eb,
       skyHorizon: 0xbae6fd,
@@ -812,36 +814,36 @@
         { x: 1860, z: 610, angle: 0 }
       ],
       controlPoints: [
-        { x: 950,  z: 520 },
+        { x: 1050, z: 520 },
         { x: 5300, z: 520 },
-        { x: 6400, z: 1150 },
-        { x: 6200, z: 2350 },
-        { x: 4500, z: 2650 },
-        { x: 3400, z: 3950 },
+        { x: 6350, z: 1150 },
+        { x: 6150, z: 2300 },
+        { x: 4500, z: 2450 },
+        { x: 3500, z: 3750 },
         { x: 1650, z: 4250 },
-        { x: 550,  z: 3500 },
-        { x: 950,  z: 2450 },
-        { x: 2550, z: 2450 },
-        { x: 2450, z: 3350 },
+        { x: 620,  z: 3500 },
+        { x: 950,  z: 2550 },
+        { x: 2550, z: 2550 },
+        { x: 2750, z: 3350 },
         { x: 5450, z: 4150 },
-        { x: 6350, z: 3350 },
+        { x: 6300, z: 3350 },
         { x: 4950, z: 1650 },
         { x: 1650, z: 1550 },
-        { x: 550,  z: 1050 }
+        { x: 620,  z: 1050 }
       ],
       tunnels: [
-        { x: 3300, z: 1600, angle: 0, length: 540 }
+        { x: 3300, z: 1600 }
       ],
       boosts: [
-        { x: 4450, z: 520, angle: 0 },
-        { x: 1750, z: 2450, angle: 0 },
-        { x: 4100, z: 3750, angle: 0 }
+        { x: 4450, z: 520 },
+        { x: 1750, z: 2550 },
+        { x: 4100, z: 3750 }
       ],
       boxes: [
         { x: 2600, z: 520 },
-        { x: 6300, z: 1750 },
+        { x: 6250, z: 1750 },
         { x: 2550, z: 4100 },
-        { x: 1750, z: 2450 },
+        { x: 1750, z: 2550 },
         { x: 5900, z: 3750 },
         { x: 3300, z: 1600 }
       ]
@@ -873,35 +875,35 @@
         { x: 1900, z: 610, angle: 0 }
       ],
       controlPoints: [
-        { x: 950,  z: 520 },
+        { x: 1050, z: 520 },
         { x: 5400, z: 520 },
-        { x: 6450, z: 1150 },
-        { x: 6450, z: 2450 },
+        { x: 6400, z: 1150 },
+        { x: 6400, z: 2400 },
         { x: 5150, z: 2550 },
         { x: 4950, z: 3350 },
-        { x: 6250, z: 3850 },
+        { x: 6200, z: 3850 },
         { x: 4650, z: 4350 },
-        { x: 3550, z: 3250 },
+        { x: 3550, z: 3300 },
         { x: 2750, z: 4350 },
-        { x: 850,  z: 4250 },
-        { x: 520,  z: 3150 },
+        { x: 900,  z: 4250 },
+        { x: 580,  z: 3150 },
         { x: 1350, z: 2450 },
-        { x: 520,  z: 1750 },
-        { x: 580,  z: 950 }
+        { x: 580,  z: 1750 },
+        { x: 640,  z: 980 }
       ],
       tunnels: [
-        { x: 6450, z: 1800, angle: Math.PI / 2, length: 560 }
+        { x: 6400, z: 1800 }
       ],
       boosts: [
-        { x: 4550, z: 520, angle: 0 },
-        { x: 5500, z: 4100, angle: Math.PI },
-        { x: 1850, z: 4300, angle: Math.PI }
+        { x: 4550, z: 520 },
+        { x: 5500, z: 4100 },
+        { x: 1850, z: 4300 }
       ],
       boxes: [
         { x: 2650, z: 520 },
         { x: 5800, z: 2500 },
         { x: 5600, z: 3600 },
-        { x: 3550, z: 3250 },
+        { x: 3550, z: 3300 },
         { x: 950,  z: 3700 },
         { x: 920,  z: 2100 }
       ]
@@ -933,35 +935,35 @@
         { x: 1900, z: 610, angle: 0 }
       ],
       controlPoints: [
-        { x: 950,  z: 520 },
+        { x: 1050, z: 520 },
         { x: 5450, z: 520 },
-        { x: 6450, z: 1200 },
-        { x: 6350, z: 2700 },
+        { x: 6400, z: 1200 },
+        { x: 6300, z: 2700 },
         { x: 5200, z: 2950 },
-        { x: 4650, z: 1950 },
-        { x: 3350, z: 1950 },
+        { x: 4650, z: 1980 },
+        { x: 3350, z: 1980 },
         { x: 2950, z: 2950 },
         { x: 4750, z: 3550 },
         { x: 4550, z: 4300 },
         { x: 1650, z: 4300 },
-        { x: 650,  z: 3650 },
-        { x: 550,  z: 1200 }
+        { x: 700,  z: 3650 },
+        { x: 600,  z: 1200 }
       ],
       tunnels: [
-        { x: 4000, z: 1950, angle: 0, length: 540 }
+        { x: 4000, z: 1980 }
       ],
       boosts: [
-        { x: 4600, z: 520, angle: 0 },
-        { x: 600,  z: 2450, angle: -Math.PI / 2 },
-        { x: 3100, z: 4300, angle: Math.PI }
+        { x: 4600, z: 520 },
+        { x: 640,  z: 2450 },
+        { x: 3100, z: 4300 }
       ],
       boxes: [
         { x: 2650, z: 520 },
-        { x: 6400, z: 1950 },
-        { x: 4000, z: 1950 },
+        { x: 6350, z: 1950 },
+        { x: 4000, z: 1980 },
         { x: 3850, z: 3250 },
         { x: 2350, z: 4300 },
-        { x: 600,  z: 1850 }
+        { x: 640,  z: 1850 }
       ]
     },
     {
@@ -991,25 +993,25 @@
         { x: 1900, z: 610, angle: 0 }
       ],
       controlPoints: [
-        { x: 950,  z: 520 },
+        { x: 1050, z: 520 },
         { x: 5450, z: 520 },
-        { x: 6450, z: 1100 },
+        { x: 6400, z: 1100 },
         { x: 5150, z: 2150 },
-        { x: 6450, z: 3250 },
+        { x: 6400, z: 3250 },
         { x: 5350, z: 4300 },
         { x: 3650, z: 3250 },
         { x: 2150, z: 4300 },
-        { x: 650,  z: 3650 },
+        { x: 700,  z: 3650 },
         { x: 1650, z: 2450 },
-        { x: 550,  z: 1350 }
+        { x: 620,  z: 1350 }
       ],
       tunnels: [
-        { x: 5900, z: 3780, angle: -0.75, length: 520 }
+        { x: 5900, z: 3780 }
       ],
       boosts: [
-        { x: 4600, z: 520, angle: 0 },
-        { x: 1100, z: 3050, angle: -0.9 },
-        { x: 2900, z: 3780, angle: Math.PI }
+        { x: 4600, z: 520 },
+        { x: 1150, z: 3050 },
+        { x: 2900, z: 3780 }
       ],
       boxes: [
         { x: 2650, z: 520 },
@@ -1017,7 +1019,7 @@
         { x: 5900, z: 3780 },
         { x: 3650, z: 3250 },
         { x: 1400, z: 3980 },
-        { x: 1100, z: 1900 }
+        { x: 1150, z: 1900 }
       ]
     },
     {
@@ -1047,35 +1049,35 @@
         { x: 1900, z: 610, angle: 0 }
       ],
       controlPoints: [
-        { x: 850,  z: 520 },
+        { x: 950,  z: 520 },
         { x: 5750, z: 520 },
-        { x: 6450, z: 1150 },
-        { x: 6450, z: 3650 },
+        { x: 6400, z: 1180 },
+        { x: 6400, z: 3620 },
         { x: 5750, z: 4300 },
-        { x: 4250, z: 4300 },
-        { x: 4250, z: 2450 },
-        { x: 2750, z: 2450 },
-        { x: 2750, z: 4300 },
-        { x: 850,  z: 4300 },
-        { x: 520,  z: 3650 },
-        { x: 520,  z: 1150 }
+        { x: 4300, z: 4300 },
+        { x: 4300, z: 2480 },
+        { x: 2700, z: 2480 },
+        { x: 2700, z: 4300 },
+        { x: 950,  z: 4300 },
+        { x: 580,  z: 3620 },
+        { x: 580,  z: 1180 }
       ],
       tunnels: [
-        { x: 6450, z: 2400, angle: Math.PI / 2, length: 620 },
-        { x: 520,  z: 2400, angle: Math.PI / 2, length: 620 }
+        { x: 6400, z: 2400 },
+        { x: 580,  z: 2400 }
       ],
       boosts: [
-        { x: 4850, z: 520, angle: 0 },
-        { x: 1800, z: 4300, angle: Math.PI },
-        { x: 3500, z: 2450, angle: Math.PI }
+        { x: 4850, z: 520 },
+        { x: 1800, z: 4300 },
+        { x: 3500, z: 2480 }
       ],
       boxes: [
         { x: 2700, z: 520 },
-        { x: 6450, z: 1650 },
+        { x: 6400, z: 1650 },
         { x: 5000, z: 4300 },
-        { x: 3500, z: 2450 },
+        { x: 3500, z: 2480 },
         { x: 1800, z: 4300 },
-        { x: 520,  z: 1650 }
+        { x: 580,  z: 1650 }
       ]
     },
     {
@@ -1105,41 +1107,60 @@
         { x: 1930, z: 620, angle: 0 }
       ],
       controlPoints: [
-        { x: 850,  z: 520 },
-        { x: 5900, z: 520 },
-        { x: 6550, z: 1150 },
-        { x: 6250, z: 2150 },
-        { x: 4750, z: 1950 },
+        { x: 950,  z: 520 },
+        { x: 5850, z: 520 },
+        { x: 6500, z: 1180 },
+        { x: 6200, z: 2150 },
+        { x: 4750, z: 1980 },
         { x: 4450, z: 2850 },
-        { x: 6150, z: 3650 },
+        { x: 6100, z: 3650 },
         { x: 5650, z: 4350 },
         { x: 3350, z: 4350 },
         { x: 2850, z: 3250 },
         { x: 2150, z: 4350 },
-        { x: 750,  z: 4150 },
-        { x: 520,  z: 2450 },
-        { x: 580,  z: 1050 }
+        { x: 800,  z: 4150 },
+        { x: 580,  z: 2450 },
+        { x: 640,  z: 1080 }
       ],
       tunnels: [
-        { x: 520, z: 1750, angle: Math.PI / 2, length: 580 }
+        { x: 580, z: 1750 }
       ],
       boosts: [
-        { x: 4950, z: 520, angle: 0 },
-        { x: 1450, z: 4250, angle: Math.PI },
-        { x: 4500, z: 4350, angle: Math.PI }
+        { x: 4950, z: 520 },
+        { x: 1450, z: 4250 },
+        { x: 4500, z: 4350 }
       ],
       boxes: [
         { x: 2750, z: 520 },
-        { x: 6400, z: 1650 },
+        { x: 6350, z: 1650 },
         { x: 4600, z: 2400 },
         { x: 4500, z: 4350 },
         { x: 1450, z: 4250 },
-        { x: 550,  z: 2950 }
+        { x: 600,  z: 2950 }
       ]
     }
   ];
 
-  // Escala ampliada (+68% de longitud en todos los mapas para carreras épicas sin atajos)
+  // Función auxiliar para alinear cualquier objeto a la tangente exacta de la pista más cercana
+  function getTrackTangentAt(x, z, points) {
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < points.length; i++) {
+      const d = Math.hypot(x - points[i].x, z - points[i].z);
+      if (d < bestDist) {
+        bestDist = d;
+        bestIdx = i;
+      }
+    }
+    const p1 = points[bestIdx];
+    const p2 = points[(bestIdx + 1) % points.length];
+    return {
+      point: p1,
+      angle: Math.atan2(p2.z - p1.z, p2.x - p1.x)
+    };
+  }
+
+  // Escala ampliada (+68% de longitud) y muestreo suavizado de alta precisión
   const WORLD_SCALE = 1.68;
   MAPS.forEach(m => {
     m.roadHalf = Math.round(m.roadHalf * 1.15);
@@ -1154,26 +1175,37 @@
     });
 
     const vectors = m.controlPoints.map(p => new THREE.Vector3(p.x * WORLD_SCALE, 0, p.z * WORLD_SCALE));
-    const curve = new THREE.CatmullRomCurve3(vectors, true, "catmullrom", 0.35);
-    const sampled = curve.getSpacedPoints(520);
+    const curve = new THREE.CatmullRomCurve3(vectors, true, "catmullrom", 0.45);
+    const sampled = curve.getSpacedPoints(720);
     m.points = sampled.map(v => ({ x: v.x, z: v.z }));
 
     if (m.tunnels) {
       m.tunnels.forEach(t => {
         t.x *= WORLD_SCALE;
         t.z *= WORLD_SCALE;
-        t.length *= WORLD_SCALE;
+        t.length = (t.length || 540) * WORLD_SCALE;
+        const snap = getTrackTangentAt(t.x, t.z, m.points);
+        t.x = snap.point.x;
+        t.z = snap.point.z;
+        t.angle = snap.angle;
       });
     }
 
     m.boosts.forEach(b => {
       b.x *= WORLD_SCALE;
       b.z *= WORLD_SCALE;
+      const snap = getTrackTangentAt(b.x, b.z, m.points);
+      b.x = snap.point.x;
+      b.z = snap.point.z;
+      b.angle = snap.angle;
     });
 
     m.boxes.forEach(bx => {
       bx.x *= WORLD_SCALE;
       bx.z *= WORLD_SCALE;
+      const snap = getTrackTangentAt(bx.x, bx.z, m.points);
+      bx.x = snap.point.x;
+      bx.z = snap.point.z;
     });
   });
 
@@ -1181,7 +1213,7 @@
   const targetRoom = params.get("room");
 
   // =========================================================================
-  // MODO 1: CELULAR (JOYSTICK + CÁMARA POV EN PRIMERA PERSONA + PODERES)
+  // MODO 1: CELULAR (JOYSTICK + CÁMARA POV HD EN PRIMERA PERSONA + PODERES)
   // =========================================================================
   if (targetRoom) {
     document.body.classList.add("is-controller");
@@ -1194,13 +1226,11 @@
     let currentLaps = 3;
     let menuConfirmTimer = null;
 
-    // Estado recibido de la TV para renderizar la vista en Primera Persona (POV)
     let povState = {
       me: null,
       rivals: [],
       hazards: [],
-      boxes: [],
-      boosts: []
+      boxes: []
     };
     let povFlashTimer = 0;
     let povFlashColor = "rgba(56, 189, 248, 0.35)";
@@ -1351,6 +1381,7 @@
           document.getElementById("hudLapMobile").textContent = `VUELTA 1/${currentLaps}`;
           document.getElementById("padLobbyWait").style.display = "none";
           document.getElementById("padControls").style.display = "flex";
+          resizePovCanvas();
         }
 
         if (msg.type === "POV_STATE") {
@@ -1401,59 +1432,114 @@
     });
 
     // =====================================================================
-    // RENDERIZADO EN TIEMPO REAL DE LA CÁMARA POV (PRIMERA PERSONA EN CELULAR)
+    // RENDERIZADO HD DE LA CÁMARA POV EN EL CELULAR (RETINA + NEAR-PLANE CLIPPING)
     // =====================================================================
+    const povFrame = document.getElementById("povFrame");
     const povCanvas = document.getElementById("povCanvas");
-    const povCtx = povCanvas.getContext("2d");
+    const povCtx = povCanvas.getContext("2d", { alpha: false });
+    let povW = 280;
+    let povH = 118;
+
+    function resizePovCanvas() {
+      const rect = povFrame.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      povW = rect.width;
+      povH = rect.height;
+      povCanvas.width = Math.round(povW * dpr);
+      povCanvas.height = Math.round(povH * dpr);
+      povCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      povCtx.imageSmoothingEnabled = true;
+    }
+    window.addEventListener("resize", resizePovCanvas);
 
     function hexToCss(num) {
       return "#" + num.toString(16).padStart(6, "0");
+    }
+
+    // Recorte exacto en el plano cercano (z = nearZ) para evitar distorsiones de perspectiva
+    function clipSegmentToNearPlane(pA, pB, nearZ) {
+      const aIn = pA.z >= nearZ;
+      const bIn = pB.z >= nearZ;
+      if (!aIn && !bIn) return null;
+      if (aIn && bIn) return [pA, pB];
+      const t = (nearZ - pA.z) / (pB.z - pA.z);
+      const inter = {
+        x: pA.x + (pB.x - pA.x) * t,
+        z: nearZ
+      };
+      return aIn ? [pA, inter] : [inter, pB];
     }
 
     function renderMobilePOV() {
       requestAnimationFrame(renderMobilePOV);
       if (document.getElementById("padControls").style.display === "none") return;
 
-      const w = povCanvas.width;
-      const h = povCanvas.height;
+      const w = povW;
+      const h = povH;
       const m = MAPS.find(mp => mp.id === currentMapId) || MAPS[0];
 
-      povCtx.clearRect(0, 0, w, h);
-
-      // 1. Cielo degradado del circuito actual
-      const skyGrad = povCtx.createLinearGradient(0, 0, 0, h * 0.45);
+      // 1. Cielo degradado HD
+      const horizonY = h * 0.42;
+      const skyGrad = povCtx.createLinearGradient(0, 0, 0, horizonY);
       skyGrad.addColorStop(0, hexToCss(m.skyTop));
       skyGrad.addColorStop(1, hexToCss(m.skyHorizon));
       povCtx.fillStyle = skyGrad;
-      povCtx.fillRect(0, 0, w, h * 0.45);
+      povCtx.fillRect(0, 0, w, horizonY + 1);
 
-      // 2. Terreno del circuito actual
-      povCtx.fillStyle = hexToCss(m.groundColor);
-      povCtx.fillRect(0, h * 0.45, w, h * 0.55);
+      // Montañas suaves en el horizonte para mayor profundidad visual
+      povCtx.fillStyle = m.id === "volcano" ? "#1c1917" : (m.id === "glacier" ? "#cbd5e1" : "rgba(15, 23, 42, 0.22)");
+      const yawOffset = povState.me ? ((povState.me.angle * 90) % w) : 0;
+      for (let k = -1; k <= 3; k++) {
+        const baseX = k * (w * 0.45) - yawOffset;
+        povCtx.beginPath();
+        povCtx.moveTo(baseX, horizonY);
+        povCtx.lineTo(baseX + w * 0.22, horizonY - 14);
+        povCtx.lineTo(baseX + w * 0.45, horizonY);
+        povCtx.closePath();
+        povCtx.fill();
+      }
+
+      // 2. Terreno con degradado de profundidad
+      const groundGrad = povCtx.createLinearGradient(0, horizonY, 0, h);
+      groundGrad.addColorStop(0, hexToCss(m.groundAccent));
+      groundGrad.addColorStop(1, hexToCss(m.groundColor));
+      povCtx.fillStyle = groundGrad;
+      povCtx.fillRect(0, horizonY, w, h - horizonY);
 
       const me = povState.me;
-      const horizonY = h * 0.44;
-      const focal = 175;
-      const camH = 26;
+      const focal = w * 0.68;
+      const camH = 30;
+      const nearZ = 22;
 
-      // Función de proyección 3D -> 2D Primera Persona (POV desde el capó)
-      function projectPOV(wx, wz) {
+      function toCamSpace(wx, wz) {
         const dx = wx - me.x;
         const dz = wz - me.z;
         const cosA = Math.cos(me.angle);
         const sinA = Math.sin(me.angle);
-        // Adelante (forward) y derecha (right) respecto al rumbo del kart
-        const forward = dx * cosA + dz * sinA;
-        const right = -dx * sinA + dz * cosA;
-        if (forward <= 18) return null;
-        const scale = focal / forward;
-        const sx = w / 2 + right * scale;
-        const sy = horizonY + camH * scale;
-        return { sx, sy, scale, forward };
+        return {
+          x: -dx * sinA + dz * cosA,
+          z: dx * cosA + dz * sinA
+        };
+      }
+
+      function camToScreen(cx, cz) {
+        const scale = focal / cz;
+        return {
+          sx: w * 0.5 + cx * scale,
+          sy: horizonY + camH * scale,
+          scale,
+          forward: cz
+        };
+      }
+
+      function projectPOV(wx, wz) {
+        const cam = toCamSpace(wx, wz);
+        if (cam.z < nearZ) return null;
+        return camToScreen(cam.x, cam.z);
       }
 
       if (me) {
-        // Encontrar el punto más cercano de la pista para dibujar los próximos 42 segmentos en 3D POV
         let closestIdx = 0;
         let bestDist = Infinity;
         for (let i = 0; i < m.points.length; i++) {
@@ -1464,9 +1550,9 @@
         const roadHalf = m.roadHalf;
         const curbHalf = roadHalf + 30;
         const nPts = m.points.length;
+        const drawSteps = 64;
 
-        // Dibujar segmentos de atrás hacia adelante para perspectiva limpia
-        for (let step = 42; step >= 0; step--) {
+        for (let step = drawSteps; step >= 0; step--) {
           const idx1 = (closestIdx + step - 1 + nPts) % nPts;
           const idx2 = (closestIdx + step) % nPts;
           const p1 = m.points[idx1];
@@ -1478,139 +1564,184 @@
           const nx = -tz / len;
           const nz = tx / len;
 
-          const c1L = projectPOV(p1.x - nx * curbHalf, p1.z - nz * curbHalf);
-          const c1R = projectPOV(p1.x + nx * curbHalf, p1.z + nz * curbHalf);
-          const c2L = projectPOV(p2.x - nx * curbHalf, p2.z - nz * curbHalf);
-          const c2R = projectPOV(p2.x + nx * curbHalf, p2.z + nz * curbHalf);
+          const c1L = toCamSpace(p1.x - nx * curbHalf, p1.z - nz * curbHalf);
+          const c1R = toCamSpace(p1.x + nx * curbHalf, p1.z + nz * curbHalf);
+          const c2L = toCamSpace(p2.x - nx * curbHalf, p2.z - nz * curbHalf);
+          const c2R = toCamSpace(p2.x + nx * curbHalf, p2.z + nz * curbHalf);
 
-          const r1L = projectPOV(p1.x - nx * roadHalf, p1.z - nz * roadHalf);
-          const r1R = projectPOV(p1.x + nx * roadHalf, p1.z + nz * roadHalf);
-          const r2L = projectPOV(p2.x - nx * roadHalf, p2.z - nz * roadHalf);
-          const r2R = projectPOV(p2.x + nx * roadHalf, p2.z + nz * roadHalf);
+          const clipCL = clipSegmentToNearPlane(c1L, c2L, nearZ);
+          const clipCR = clipSegmentToNearPlane(c1R, c2R, nearZ);
 
-          if (!c1L || !c1R || !c2L || !c2R || !r1L || !r1R || !r2L || !r2R) continue;
+          if (clipCL && clipCR) {
+            const sc1L = camToScreen(clipCL[0].x, clipCL[0].z);
+            const sc2L = camToScreen(clipCL[1].x, clipCL[1].z);
+            const sc1R = camToScreen(clipCR[0].x, clipCR[0].z);
+            const sc2R = camToScreen(clipCR[1].x, clipCR[1].z);
 
-          // Bordillos alternos
-          povCtx.fillStyle = (idx1 % 2 === 0) ? hexToCss(m.curbA) : hexToCss(m.curbB);
-          povCtx.beginPath();
-          povCtx.moveTo(c1L.sx, c1L.sy);
-          povCtx.lineTo(c1R.sx, c1R.sy);
-          povCtx.lineTo(c2R.sx, c2R.sy);
-          povCtx.lineTo(c2L.sx, c2L.sy);
-          povCtx.closePath();
-          povCtx.fill();
+            // Bordillos limpios
+            povCtx.fillStyle = (Math.floor(idx1 / 2) % 2 === 0) ? hexToCss(m.curbA) : hexToCss(m.curbB);
+            povCtx.beginPath();
+            povCtx.moveTo(sc1L.sx, sc1L.sy);
+            povCtx.lineTo(sc1R.sx, sc1R.sy);
+            povCtx.lineTo(sc2R.sx, sc2R.sy);
+            povCtx.lineTo(sc2L.sx, sc2L.sy);
+            povCtx.closePath();
+            povCtx.fill();
+          }
 
-          // Asfalto gris limpio
-          povCtx.fillStyle = hexToCss(m.asphaltColor);
-          povCtx.beginPath();
-          povCtx.moveTo(r1L.sx, r1L.sy);
-          povCtx.lineTo(r1R.sx, r1R.sy);
-          povCtx.lineTo(r2R.sx, r2R.sy);
-          povCtx.lineTo(r2L.sx, r2L.sy);
-          povCtx.closePath();
-          povCtx.fill();
+          const r1L = toCamSpace(p1.x - nx * roadHalf, p1.z - nz * roadHalf);
+          const r1R = toCamSpace(p1.x + nx * roadHalf, p1.z + nz * roadHalf);
+          const r2L = toCamSpace(p2.x - nx * roadHalf, p2.z - nz * roadHalf);
+          const r2R = toCamSpace(p2.x + nx * roadHalf, p2.z + nz * roadHalf);
 
-          // Línea central discontinua
-          if (idx1 % 2 === 0) {
-            const m1 = projectPOV(p1.x, p1.z);
-            const m2 = projectPOV(p2.x, p2.z);
-            if (m1 && m2) {
-              povCtx.strokeStyle = "#facc15";
-              povCtx.lineWidth = Math.max(1.2, m1.scale * 10);
-              povCtx.beginPath();
-              povCtx.moveTo(m1.sx, m1.sy);
-              povCtx.lineTo(m2.sx, m2.sy);
-              povCtx.stroke();
+          const clipRL = clipSegmentToNearPlane(r1L, r2L, nearZ);
+          const clipRR = clipSegmentToNearPlane(r1R, r2R, nearZ);
+
+          if (clipRL && clipRR) {
+            const sr1L = camToScreen(clipRL[0].x, clipRL[0].z);
+            const sr2L = camToScreen(clipRL[1].x, clipRL[1].z);
+            const sr1R = camToScreen(clipRR[0].x, clipRR[0].z);
+            const sr2R = camToScreen(clipRR[1].x, clipRR[1].z);
+
+            // Asfalto gris limpio sin grietas ni costuras
+            povCtx.fillStyle = hexToCss(m.asphaltColor);
+            povCtx.beginPath();
+            povCtx.moveTo(sr1L.sx, sr1L.sy);
+            povCtx.lineTo(sr1R.sx, sr1R.sy);
+            povCtx.lineTo(sr2R.sx, sr2R.sy);
+            povCtx.lineTo(sr2L.sx, sr2L.sy);
+            povCtx.closePath();
+            povCtx.fill();
+
+            // Línea central amarilla discontinua suavizada
+            if (Math.floor(idx1 / 2) % 2 === 0) {
+              const m1Cam = toCamSpace(p1.x, p1.z);
+              const m2Cam = toCamSpace(p2.x, p2.z);
+              const clipM = clipSegmentToNearPlane(m1Cam, m2Cam, nearZ);
+              if (clipM) {
+                const sm1 = camToScreen(clipM[0].x, clipM[0].z);
+                const sm2 = camToScreen(clipM[1].x, clipM[1].z);
+                povCtx.strokeStyle = m.id === "glacier" ? "#7dd3fc" : "#facc15";
+                povCtx.lineWidth = Math.max(1.2, sm1.scale * 11);
+                povCtx.beginPath();
+                povCtx.moveTo(sm1.sx, sm1.sy);
+                povCtx.lineTo(sm2.sx, sm2.sy);
+                povCtx.stroke();
+              }
             }
           }
         }
 
-        // Proyectar cajas misteriosas, barriles de aceite y rivales delante
+        // Proyectar elementos 3D en pista (Boosts, Cajas, Barriles, Rivales)
         const worldSprites = [];
+        m.boosts.forEach(pad => {
+          const pr = projectPOV(pad.x, pad.z);
+          if (pr && pr.forward < 3200) worldSprites.push({ type: "BOOST", pr });
+        });
         (povState.boxes || []).forEach(b => {
           const pr = projectPOV(b.x, b.z);
-          if (pr && pr.forward < 2600) worldSprites.push({ type: "BOX", pr });
+          if (pr && pr.forward < 3200) worldSprites.push({ type: "BOX", pr });
         });
         (povState.hazards || []).forEach(hz => {
           const pr = projectPOV(hz.x, hz.z);
-          if (pr && pr.forward < 2600) worldSprites.push({ type: "OIL", pr });
+          if (pr && pr.forward < 3200) worldSprites.push({ type: "OIL", pr });
         });
         (povState.rivals || []).forEach(rv => {
           const pr = projectPOV(rv.x, rv.z);
-          if (pr && pr.forward < 3200) worldSprites.push({ type: "KART", pr, color: rv.color, name: rv.name, shield: rv.shield });
+          if (pr && pr.forward < 3800) worldSprites.push({ type: "KART", pr, color: rv.color, shield: rv.shield });
         });
 
         worldSprites.sort((a, b) => b.pr.forward - a.pr.forward);
 
         worldSprites.forEach(item => {
           const { sx, sy, scale } = item.pr;
-          if (item.type === "BOX") {
-            const sz = Math.max(4, scale * 44);
+          if (item.type === "BOOST") {
+            const bw = Math.max(6, scale * 95);
+            const bh = Math.max(2, scale * 18);
+            povCtx.fillStyle = "#38bdf8";
+            povCtx.beginPath();
+            povCtx.moveTo(sx - bw * 0.5, sy);
+            povCtx.lineTo(sx, sy - bh);
+            povCtx.lineTo(sx + bw * 0.5, sy);
+            povCtx.closePath();
+            povCtx.fill();
+          } else if (item.type === "BOX") {
+            const sz = Math.max(5, scale * 46);
             povCtx.fillStyle = "#f59e0b";
             povCtx.fillRect(sx - sz / 2, sy - sz, sz, sz);
-            povCtx.strokeStyle = "#fff";
-            povCtx.lineWidth = 1;
+            povCtx.strokeStyle = "#ffffff";
+            povCtx.lineWidth = 1.2;
             povCtx.strokeRect(sx - sz / 2, sy - sz, sz, sz);
           } else if (item.type === "OIL") {
-            const sz = Math.max(4, scale * 38);
-            povCtx.fillStyle = "#111827";
+            const sz = Math.max(5, scale * 38);
+            povCtx.fillStyle = "#090d16";
             povCtx.beginPath();
-            povCtx.ellipse(sx, sy - 2, sz, sz * 0.35, 0, 0, Math.PI * 2);
+            povCtx.ellipse(sx, sy - 1, sz, sz * 0.34, 0, 0, Math.PI * 2);
             povCtx.fill();
             povCtx.fillStyle = "#facc15";
-            povCtx.fillRect(sx - sz * 0.3, sy - sz * 0.95, sz * 0.6, sz * 0.85);
+            povCtx.fillRect(sx - sz * 0.32, sy - sz * 0.95, sz * 0.64, sz * 0.85);
           } else if (item.type === "KART") {
-            const kw = Math.max(8, scale * 46);
-            const kh = Math.max(5, scale * 24);
+            const kw = Math.max(10, scale * 48);
+            const kh = Math.max(6, scale * 25);
+            // Llantas del rival
+            povCtx.fillStyle = "#18181b";
+            povCtx.fillRect(sx - kw * 0.58, sy - kh * 0.6, kw * 1.16, kh * 0.6);
+            // Carrocería
             povCtx.fillStyle = item.color;
             povCtx.fillRect(sx - kw / 2, sy - kh, kw, kh);
-            // Alerón trasero del rival
+            // Alerón
             povCtx.fillStyle = "#ffffff";
-            povCtx.fillRect(sx - kw * 0.55, sy - kh * 1.25, kw * 1.1, kh * 0.25);
+            povCtx.fillRect(sx - kw * 0.54, sy - kh * 1.26, kw * 1.08, kh * 0.24);
             if (item.shield) {
               povCtx.strokeStyle = "#4ade80";
               povCtx.lineWidth = 2;
               povCtx.beginPath();
-              povCtx.arc(sx, sy - kh * 0.5, kw * 0.75, 0, Math.PI * 2);
+              povCtx.arc(sx, sy - kh * 0.5, kw * 0.78, 0, Math.PI * 2);
               povCtx.stroke();
             }
           }
         });
 
-        // Trompa del propio Kart en la parte inferior del POV (inclina al girar)
-        const tiltX = (me.steer || 0) * 14;
+        // Trompa del propio Kart con ruedas delanteras que giran con el joystick
+        const tiltX = (me.steer || 0) * 16;
+        const wheelTurn = (me.steer || 0) * 6;
+
+        // Ruedas delanteras visibles en las esquinas inferiores
+        povCtx.fillStyle = "#18181b";
+        povCtx.fillRect(w * 0.26 + tiltX + wheelTurn, h - 16, 16, 16);
+        povCtx.fillRect(w * 0.74 - 16 + tiltX + wheelTurn, h - 16, 16, 16);
+
+        // Capó central del kart
         povCtx.fillStyle = me.color || "#ef4444";
         povCtx.beginPath();
-        povCtx.moveTo(w * 0.33 + tiltX, h);
-        povCtx.lineTo(w * 0.42 + tiltX, h - 18);
-        povCtx.lineTo(w * 0.58 + tiltX, h - 18);
-        povCtx.lineTo(w * 0.67 + tiltX, h);
+        povCtx.moveTo(w * 0.34 + tiltX, h);
+        povCtx.lineTo(w * 0.43 + tiltX, h - 20);
+        povCtx.lineTo(w * 0.57 + tiltX, h - 20);
+        povCtx.lineTo(w * 0.66 + tiltX, h);
         povCtx.closePath();
         povCtx.fill();
 
         povCtx.fillStyle = "#ffffff";
-        povCtx.fillRect(w * 0.48 + tiltX, h - 18, w * 0.04, 18);
+        povCtx.fillRect(w * 0.485 + tiltX, h - 20, w * 0.03, 20);
 
-        // Aura de escudo o líneas de velocidad en el POV
         if (me.shield) {
-          povCtx.strokeStyle = "rgba(74, 222, 128, 0.75)";
+          povCtx.strokeStyle = "rgba(74, 222, 128, 0.8)";
           povCtx.lineWidth = 4;
           povCtx.strokeRect(2, 2, w - 4, h - 4);
         }
         if (me.turbo) {
-          povCtx.strokeStyle = "rgba(56, 189, 248, 0.8)";
-          povCtx.lineWidth = 2;
+          povCtx.strokeStyle = "rgba(56, 189, 248, 0.85)";
+          povCtx.lineWidth = 2.2;
           for (let l = 0; l < 6; l++) {
-            const lx = (l % 2 === 0) ? 10 + l * 6 : w - 10 - l * 6;
+            const lx = (l % 2 === 0) ? 10 + l * 7 : w - 10 - l * 7;
             povCtx.beginPath();
             povCtx.moveTo(lx, 12);
-            povCtx.lineTo(lx + (l % 2 === 0 ? -8 : 8), h - 10);
+            povCtx.lineTo(lx + (l % 2 === 0 ? -10 : 10), h - 10);
             povCtx.stroke();
           }
         }
       }
 
-      // Destello visual al usar o recibir un poder
       if (povFlashTimer > 0) {
         povFlashTimer--;
         povCtx.fillStyle = povFlashColor;
@@ -1768,7 +1899,7 @@
   }
 
   // =========================================================================
-  // MODO 2: TELEVISIÓN (PISTA CONTINUA DE ASFALTO + ESCENOGRAFÍA LOW POLY + PODERES 3D)
+  // MODO 2: TELEVISIÓN (PISTA CONTINUA DE ASFALTO + ESCENOGRAFÍA LOW POLY)
   // =========================================================================
   else {
     document.getElementById("tvView").style.display = "block";
@@ -1822,20 +1953,23 @@
       ctx.fillStyle = `#${baseColor.getHexString()}`;
       ctx.fillRect(0, 0, 512, 512);
 
-      for (let i = 0; i < 4500; i++) {
+      // Granulado sutil uniforme sin líneas ni costuras horizontales
+      for (let i = 0; i < 4000; i++) {
         const x = Math.random() * 512;
         const y = Math.random() * 512;
-        ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.04)";
+        ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.025)" : "rgba(0,0,0,0.035)";
         ctx.fillRect(x, y, 2, 2);
       }
 
+      // Líneas blancas continuas de arcén perfectamente alineadas
       ctx.fillStyle = "#f8fafc";
-      ctx.fillRect(14, 0, 10, 512);
-      ctx.fillRect(488, 0, 10, 512);
+      ctx.fillRect(16, 0, 10, 512);
+      ctx.fillRect(486, 0, 10, 512);
 
+      // Línea central discontinua simétrica (4 bloques exactos de 64px cada 128px para repetición perfecta)
       ctx.fillStyle = mapId === "glacier" ? "#7dd3fc" : "#facc15";
-      for (let y = 16; y < 512; y += 128) {
-        ctx.fillRect(251, y, 10, 68);
+      for (let y = 32; y < 512; y += 128) {
+        ctx.fillRect(251, y, 10, 64);
       }
 
       const tex = new THREE.CanvasTexture(c);
@@ -1864,7 +1998,8 @@
       return tex;
     }
 
-    function createContinuousRibbonGeometry(points, halfWidth, yHeight, closed = true, uvRepeatLen = 360) {
+    // Geometría de cinta continua con protección contra pliegues en curvas y UV uniforme
+    function createContinuousRibbonGeometry(points, halfWidth, yHeight, closed = true, uvRepeatLen = 380) {
       const n = points.length;
       const count = closed ? n + 1 : n;
       const positions = [];
@@ -1872,16 +2007,22 @@
       const uvs = [];
       const indices = [];
 
-      let accDist = 0;
+      let totalPerimeter = 0;
+      const cumDist = [0];
+      for (let i = 1; i < count; i++) {
+        const curr = points[i % n];
+        const prev = points[(i - 1) % n];
+        totalPerimeter += Math.hypot(curr.x - prev.x, curr.z - prev.z);
+        cumDist.push(totalPerimeter);
+      }
+
+      // Ajustar repeticiones a un entero exacto para que la costura de cierre coincida al milímetro
+      const totalRepeats = Math.max(1, Math.round(totalPerimeter / uvRepeatLen));
 
       for (let i = 0; i < count; i++) {
         const curr = points[i % n];
         const prev = closed ? points[(i - 1 + n) % n] : points[Math.max(0, i - 1)];
         const next = closed ? points[(i + 1) % n] : points[Math.min(n - 1, i + 1)];
-
-        if (i > 0) {
-          accDist += Math.hypot(curr.x - prev.x, curr.z - prev.z);
-        }
 
         let tx1 = curr.x - prev.x, tz1 = curr.z - prev.z;
         const l1 = Math.hypot(tx1, tz1) || 1;
@@ -1898,16 +2039,17 @@
         const nx = -tz;
         const nz = tx;
 
+        // Miter limitado para evitar picos que sobresalgan en curvas cerradas
         const pNormX = -tz1, pNormZ = tx1;
-        const dot = Math.max(0.65, nx * pNormX + nz * pNormZ);
-        const offset = halfWidth / dot;
+        const dot = Math.max(0.82, nx * pNormX + nz * pNormZ);
+        const offset = Math.min(halfWidth * 1.15, halfWidth / dot);
 
         positions.push(curr.x - nx * offset, yHeight, curr.z - nz * offset);
         positions.push(curr.x + nx * offset, yHeight, curr.z + nz * offset);
 
         normals.push(0, 1, 0, 0, 1, 0);
 
-        const vCoord = accDist / uvRepeatLen;
+        const vCoord = (cumDist[i] / (totalPerimeter || 1)) * totalRepeats;
         uvs.push(0, vCoord);
         uvs.push(1, vCoord);
 
@@ -1955,12 +2097,13 @@
         const vx = pos.getX(i);
         const vz = pos.getZ(i);
         const distCenter = Math.hypot(vx, vz);
-        const yJitter = distCenter > 6500 ? (Math.sin(vx * 0.002) * Math.cos(vz * 0.002)) * 28 : 0;
+        // Mantener completamente plano en toda el área de pistas para que nunca atraviese el asfalto
+        const yJitter = distCenter > 8200 ? (Math.sin(vx * 0.002) * Math.cos(vz * 0.002)) * 28 : 0;
         pos.setY(i, yJitter);
 
         const mix = ((Math.sin(vx * 0.0017 + vz * 0.0013) + 1) * 0.5);
         const c = col1.clone().lerp(col2, mix * 0.65);
-        if (mapId === "volcano" && (i % 19 === 0) && distCenter > 5600) {
+        if (mapId === "volcano" && (i % 19 === 0) && distCenter > 6800) {
           c.copy(lavaCol);
         }
         colors.push(c.r, c.g, c.b);
@@ -2103,7 +2246,7 @@
     }
 
     // =========================================================================
-    // KART 3D CON EFECTOS VISUALES MEJORADOS PARA CADA PODER (NITRO, ESCUDO, RAYO)
+    // KART 3D CON EFECTOS VISUALES PARA CADA PODER
     // =========================================================================
     function createKartMesh3D(hexColor) {
       const group = new THREE.Group();
@@ -2205,7 +2348,6 @@
         wheels.push(wGroup);
       });
 
-      // 1. Llamas de Nitro Turbo Supersónico (doble núcleo cian + fuego naranja)
       const turboGroup = new THREE.Group();
       const outerFlameGeo = new THREE.ConeGeometry(6.5, 36, 6);
       outerFlameGeo.rotateX(-Math.PI / 2);
@@ -2232,7 +2374,6 @@
       turboGroup.visible = false;
       bodyTilt.add(turboGroup);
 
-      // 2. Escudo Energético Geodésico con anillos orbitales
       const shieldGroup = new THREE.Group();
       const shieldSphere = new THREE.Mesh(
         new THREE.IcosahedronGeometry(38, 1),
@@ -2252,7 +2393,6 @@
       shieldGroup.visible = false;
       group.add(shieldGroup);
 
-      // 3. Aura de Electrocución (cuando recibe Rayo Tormenta)
       const zapGroup = new THREE.Group();
       const zapMat = new THREE.MeshBasicMaterial({ color: 0xc084fc });
       for (let z = 0; z < 4; z++) {
@@ -2268,7 +2408,6 @@
       return group;
     }
 
-    // Construir Túneles Low Poly 3D sobre la pista
     function buildTunnels3D(m) {
       if (!m.tunnels) return;
       const tunnelRadius = m.roadHalf + 26;
@@ -2302,9 +2441,6 @@
       });
     }
 
-    // =========================================================================
-    // ESCENOGRAFÍA LOW POLY 3D
-    // =========================================================================
     function addMapProps(m) {
       animatedProps = [];
 
@@ -2391,7 +2527,7 @@
       const lampBulbMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
       const bannerColors = [0xdc2626, 0x2563eb, 0xf59e0b, 0x16a34a];
 
-      for (let idx = 0; idx < m.points.length; idx += 16) {
+      for (let idx = 0; idx < m.points.length; idx += 22) {
         const p1 = m.points[idx];
         const p2 = m.points[(idx + 1) % m.points.length];
         const dx = p2.x - p1.x;
@@ -2400,15 +2536,15 @@
         const nx = Math.cos(angle);
         const nz = -Math.sin(angle);
 
-        const side = (idx / 16) % 2 === 0 ? 1 : -1;
-        const distOut = m.roadHalf + 78;
+        const side = (idx / 22) % 2 === 0 ? 1 : -1;
+        const distOut = m.roadHalf + 92;
         const px = p1.x + nx * distOut * side;
         const pz = p1.z + nz * distOut * side;
 
         const check = getClosestTrackInfo(px, pz, m.points);
-        if (check.dist < m.roadHalf + 52) continue;
+        if (check.dist < m.roadHalf + 65) continue;
 
-        if ((idx / 16) % 3 === 0) {
+        if ((idx / 22) % 3 === 0) {
           const stand = new THREE.Group();
           const deck = new THREE.Mesh(new THREE.BoxGeometry(260, 82, 100), lowPolyMat(0x334155));
           deck.position.y = 41;
@@ -2428,7 +2564,7 @@
           stand.position.set(px, 0, pz);
           stand.rotation.y = angle + (side > 0 ? -Math.PI / 2 : Math.PI / 2);
           worldGroup.add(stand);
-        } else if ((idx / 16) % 3 === 1) {
+        } else if ((idx / 22) % 3 === 1) {
           const board = new THREE.Mesh(
             new THREE.BoxGeometry(195, 42, 14),
             lowPolyMat(bannerColors[idx % bannerColors.length])
@@ -2447,12 +2583,11 @@
         }
       }
 
-      // 620 elementos Low Poly distribuidos en todo el mundo ampliado
       for (let i = 0; i < 620; i++) {
         const px = ((i * 1193) % 14800) - 1400;
         const pz = ((i * 1481) % 11000) - 1400;
         const info = getClosestTrackInfo(px, pz, m.points);
-        if (info.dist < m.roadHalf + 210) continue;
+        if (info.dist < m.roadHalf + 230) continue;
 
         if (m.id === "tropical") {
           if (i % 5 === 0) {
@@ -2717,33 +2852,39 @@
         worldGroup.add(ocean);
       }
 
+      // 1. Bordillos continuos a y = 0.8 (sin parpadeo ni solapamiento)
       const curbTex = makeCurbTexture(m.curbA, m.curbB);
       const curbMat = new THREE.MeshStandardMaterial({
         map: curbTex,
         roughness: 0.65,
         polygonOffset: true,
-        polygonOffsetFactor: -1
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1
       });
-      const curbGeo = createContinuousRibbonGeometry(m.points, m.roadHalf + 28, 0.6, true, 160);
+      const curbGeo = createContinuousRibbonGeometry(m.points, m.roadHalf + 28, 0.8, true, 160);
       const curbMesh = new THREE.Mesh(curbGeo, curbMat);
       curbMesh.receiveShadow = true;
       worldGroup.add(curbMesh);
 
+      // 2. Asfalto continuo a y = 1.6 (claramente por encima de los bordillos)
       const roadTex = makeCleanAsphaltTexture(m.asphaltColor, m.id);
       const roadMat = new THREE.MeshStandardMaterial({
         map: roadTex,
         roughness: 0.78,
         metalness: 0.04,
         polygonOffset: true,
-        polygonOffsetFactor: -2
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2
       });
-      const roadGeo = createContinuousRibbonGeometry(m.points, m.roadHalf, 1.25, true, 380);
+      const roadGeo = createContinuousRibbonGeometry(m.points, m.roadHalf, 1.6, true, 380);
       const roadMesh = new THREE.Mesh(roadGeo, roadMat);
       roadMesh.receiveShadow = true;
       worldGroup.add(roadMesh);
 
       const roadWidth = m.roadHalf * 2;
 
+      // 3. Arco de Meta alineado perfectamente con la pista
+      const finishSnap = getTrackTangentAt(m.finishLine.x, m.finishLine.z, m.points);
       const archGroup = new THREE.Group();
       const pillarMat = lowPolyMat(0xdc2626);
       const pL = new THREE.Mesh(new THREE.BoxGeometry(34, 225, 34), pillarMat);
@@ -2759,20 +2900,26 @@
       topBar.castShadow = true;
       const checkerStrip = new THREE.Mesh(
         new THREE.PlaneGeometry(64, roadWidth),
-        new THREE.MeshBasicMaterial({ map: checkerTex })
+        new THREE.MeshBasicMaterial({ map: checkerTex, polygonOffset: true, polygonOffsetFactor: -4 })
       );
       checkerStrip.rotation.x = -Math.PI / 2;
-      checkerStrip.position.set(0, 2.1, 0);
+      checkerStrip.position.set(0, 2.5, 0);
       archGroup.add(pL, pR, topBar, checkerStrip);
-      archGroup.position.set(m.finishLine.x, 0, m.finishLine.z);
+      archGroup.position.set(finishSnap.point.x, 0, finishSnap.point.z);
+      archGroup.rotation.y = -finishSnap.angle;
       worldGroup.add(archGroup);
 
-      const boostMat = new THREE.MeshBasicMaterial({ map: boostPadTex });
+      // 4. Almohadillas Turbo alineadas con el trazado exacto de cada pista
+      const boostMat = new THREE.MeshBasicMaterial({
+        map: boostPadTex,
+        polygonOffset: true,
+        polygonOffsetFactor: -3
+      });
       m.boosts.forEach(pad => {
         const boostMesh = new THREE.Mesh(new THREE.PlaneGeometry(135, 118), boostMat);
         boostMesh.rotation.x = -Math.PI / 2;
         boostMesh.rotation.z = -(Math.PI / 2 - pad.angle);
-        boostMesh.position.set(pad.x, 2.0, pad.z);
+        boostMesh.position.set(pad.x, 2.3, pad.z);
         worldGroup.add(boostMesh);
       });
 
@@ -2981,14 +3128,13 @@
       });
     }
 
-    // Construir Barril de Aceite 3D detallado
     function createOilBarrelMesh3D() {
       const group = new THREE.Group();
       const puddle = new THREE.Mesh(
         new THREE.CylinderGeometry(42, 46, 2, 10),
         lowPolyMat(0x090d16, { roughness: 0.15, metalness: 0.4 })
       );
-      puddle.position.y = 1.5;
+      puddle.position.y = 1.8;
 
       const barrelBody = new THREE.Mesh(
         new THREE.CylinderGeometry(16, 16, 36, 8),
@@ -3013,9 +3159,6 @@
       return group;
     }
 
-    // =====================================================================
-    // ACTIVACIÓN DE PODERES CON INTERACCIONES AVANZADAS Y EFECTOS 3D
-    // =====================================================================
     function activatePower(player) {
       const power = player.item.id;
       player.item = null;
@@ -3026,7 +3169,6 @@
         player.conn.send({ type: "POWER_EFFECT", color: "rgba(56, 189, 248, 0.42)" });
         player.conn.send({ type: "VIBRATE", ms: 160 });
 
-        // Onda expansiva cian en la pista
         const shockRing = new THREE.Mesh(
           new THREE.RingGeometry(15, 32, 16),
           new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
@@ -3045,7 +3187,7 @@
         const hzMesh = createOilBarrelMesh3D();
         const hx = player.x - Math.cos(player.angle) * 76;
         const hz = player.z - Math.sin(player.angle) * 76;
-        hzMesh.position.set(hx, 1.5, hz);
+        hzMesh.position.set(hx, 1.8, hz);
         scene.add(hzMesh);
         hazards.push({ x: hx, z: hz, owner: player.id, life: 1200, mesh: hzMesh });
 
@@ -3053,7 +3195,6 @@
         player.conn.send({ type: "POWER_EFFECT", color: "rgba(192, 132, 252, 0.45)" });
         players.forEach(other => {
           if (other.id !== player.id) {
-            // Rayo vertical desde el cielo sobre cada rival
             const boltMesh = new THREE.Mesh(
               new THREE.CylinderGeometry(6, 18, 420, 6),
               new THREE.MeshBasicMaterial({ color: 0xe879f9, transparent: true, opacity: 0.92 })
@@ -3288,7 +3429,6 @@
           p.z += Math.sin(p.angle) * p.speed;
           spawnExhaustParticle(p);
 
-          // Límite suave de borde de pista principal (sin atajos)
           const maxOffset = m.roadHalf - 28;
           const trackInfo = getClosestTrackInfo(p.x, p.z, m.points);
           if (trackInfo.dist > maxOffset) {
@@ -3299,14 +3439,12 @@
             p.speed *= 0.86;
           }
 
-          // Almohadillas Turbo
           m.boosts.forEach(pad => {
             if (Math.hypot(p.x - pad.x, p.z - pad.z) < 82) {
               p.turboTimer = Math.max(p.turboTimer, 65);
             }
           });
 
-          // Cajas Misteriosas
           itemBoxes.forEach(box => {
             if (box.active && Math.hypot(p.x - box.x, p.z - box.z) < 66) {
               box.active = false;
@@ -3319,7 +3457,6 @@
             }
           });
 
-          // Barriles de Aceite
           hazards.forEach((h, idx) => {
             if (h.owner !== p.id && Math.hypot(p.x - h.x, p.z - h.z) < 52) {
               scene.remove(h.mesh);
@@ -3332,7 +3469,6 @@
             }
           });
 
-          // Interacción de Escudo Embestida / Choque entre Karts
           players.forEach(other => {
             if (other.id !== p.id) {
               const distKarts = Math.hypot(p.x - other.x, p.z - other.z);
@@ -3350,7 +3486,6 @@
             }
           });
 
-          // Vueltas configurables
           if (p.z > m.checkpointZ) p.checkpoint = true;
           if (p.checkpoint && p.z < m.finishMaxZ && Math.abs(p.x - m.finishLine.x) < 280) {
             p.checkpoint = false;
@@ -3365,8 +3500,7 @@
           }
         }
 
-        // Sincronizar modelo 3D del Kart
-        p.mesh.position.set(p.x, 1.6, p.z);
+        p.mesh.position.set(p.x, 1.9, p.z);
         p.mesh.rotation.y = Math.PI / 2 - p.angle;
         p.mesh.userData.bodyTilt.rotation.z = p.smoothSteer * 0.14;
         p.mesh.userData.bodyTilt.rotation.x = 0;
@@ -3394,7 +3528,6 @@
         }
       });
 
-      // Enviar telemetría POV en Primera Persona a cada celular (30 FPS)
       povBroadcastTick++;
       if (povBroadcastTick % 2 === 0) {
         const activeBoxes = itemBoxes.filter(b => b.active).map(b => ({ x: b.x, z: b.z }));
